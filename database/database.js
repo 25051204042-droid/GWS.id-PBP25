@@ -4,7 +4,7 @@ const db = mysql.createPool({
   host: 'localhost',
   user: 'root',
   password: '',
-  database: 'gws.id'
+  database: 'gwsid'
 });
 
 module.exports = db;
