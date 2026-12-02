@@ -250,3 +250,75 @@ body {
     padding: 2.5rem 1.75rem;
   }
 }
+
+/* Search & Highlight Hub di dalam Banner */
+.hero-highlight-hub {
+  max-width: 620px;
+}
+
+.banner-right .stat-value {
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  color: var(--yellow);
+  line-height: 1.15;
+  margin-bottom: 0.2rem;
+}
+
+.banner-right .stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.banner-right .search-box {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  padding: 0.72rem 1.05rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.banner-right .search-box:focus-within {
+  border-color: var(--yellow);
+  box-shadow: 0 10px 26px rgba(240, 228, 66, 0.25);
+}
+
+.banner-right .search-icon {
+  color: var(--muted);
+  margin-right: 0.7rem;
+}
+
+.banner-right .search-input {
+  font-size: 0.95rem;
+  color: var(--black);
+  outline: none;
+}
+
+.banner-right .search-input::placeholder {
+  color: var(--muted);
+}
+
+.banner-right .popular-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.banner-right .topic-pill {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.banner-right .topic-pill:hover,
+.banner-right .topic-pill.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+  font-weight: 600;
+}

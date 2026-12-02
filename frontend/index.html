@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar navbar-expand-lg bg-white border-bottom py-0">
+ <header class="navbar navbar-expand-lg bg-white border-bottom py-0">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
         <img src="logo_gws.id.png" alt="logo" class="brand-logo">
@@ -49,16 +49,48 @@
             <h1 class="fw-bold mb-3">Teman sehatmu di setiap langkah</h1>
             <p class="banner-subtitle mb-4">Kapan saja Anda membutuhkan.</p>
 
-            <ul class="banner-features list-unstyled d-flex flex-wrap gap-4 mb-4 p-0">
-              <li>Akses Layanan</li>
-              <li>Tim medis terverifikasi</li>
-            </ul>
+            <div class="hero-highlight-hub mb-4">
+              <div class="row g-3 align-items-center mb-3 stats-row">
+                <div class="col-4">
+                  <div class="stat-value fw-bold">24/7</div>
+                  <div class="stat-label text-uppercase">Akses Layanan</div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-value fw-bold">100%</div>
+                  <div class="stat-label text-uppercase">Ramah Disabilitas</div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-value fw-bold">Terverifikasi</div>
+                  <div class="stat-label text-uppercase">Sumber Medis</div>
+                </div>
+              </div>
 
-            <button type="button" class="btn-cta-yellow" id="btn-cta">WhatsApp Us Now</button>
-          </div>
+              <form class="search-box d-flex align-items-center bg-white mb-2" role="search" id="search-form">
+                <span class="search-icon d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  id="search-input"
+                  class="search-input border-0 bg-transparent w-100"
+                  placeholder="Cari topik kesehatan, artikel, atau layanan"
+                  aria-label="Cari topik kesehatan, artikel, atau layanan"
+                >
+              </form>
+
+              <div class="popular-tags d-flex align-items-center flex-wrap gap-2">
+                <span class="popular-label text-uppercase me-1">Populer:</span>
+                <button type="button" class="topic-pill" data-topic="Kesehatan mental">Kesehatan mental</button>
+                <button type="button" class="topic-pill" data-topic="Gizi">Gizi</button>
+                <button type="button" class="topic-pill" data-topic="Pertolongan pertama">Pertolongan pertama</button>
+              </div>
+            </div>
         </div>
       </div>
-    </section>
+    
 
     <section id="informasi" class="why-section text-center py-5">
       <div class="container">
