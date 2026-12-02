@@ -1,0 +1,252 @@
+:root {
+  --black: #000000;
+  --orange: #E69F00;
+  --sky-blue: #56B4E9;
+  --bluish-green: #009E73;
+  --yellow: #F0E442;
+  --yellow-deep: #e6c929;
+  --blue: #0072B2;
+  --blue-dark: #005587;
+  --vermilion: #D55E00;
+  --reddish-purple: #CC79A7;
+
+  --white: #ffffff;
+  --surface-soft: #e7f3ef;
+  --body: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+}
+
+body.high-contrast {
+  --white: #ffffff;
+  --black: #000000;
+  --body: #000000;
+  --border: #000000;
+  --bluish-green: #006b4e;
+  --blue: #004c78;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--black);
+  background-color: var(--white);
+}
+
+.container {
+  width: min(1280px, 92%);
+}
+
+/* Navbar */
+.nav-inner {
+  min-height: 60px;
+}
+
+.brand-logo {
+  height: 100px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.brand-logo[src=""] {
+  display: none;
+}
+
+.nav-links {
+  gap: 2.1rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--body);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.btn-mental {
+  background: linear-gradient(135deg, rgba(0, 158, 115, 0.14), rgba(0, 114, 178, 0.14));
+  color: var(--blue-dark);
+  border: 1px solid rgba(0, 114, 178, 0.35);
+  border-radius: 999px;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-mental:hover {
+  background: linear-gradient(135deg, var(--bluish-green), var(--blue));
+  color: var(--white);
+  border-color: transparent;
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--blue-dark);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  background: var(--surface-soft);
+}
+
+.btn-solid {
+  background: linear-gradient(135deg, var(--bluish-green) 0%, var(--blue) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 0.62rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn-solid:hover {
+  filter: brightness(0.95);
+}
+
+/* Split Banner */
+.split-banner {
+  min-height: 550px;
+}
+
+.banner-left {
+  background: linear-gradient(180deg, #f4faf8 0%, var(--surface-soft) 100%);
+}
+
+.care-photo {
+  height: 100%;
+  min-height: 550px;
+  object-fit: cover;
+}
+
+.care-photo[src=""] {
+  opacity: 0;
+}
+
+.badge-247 {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  background: linear-gradient(135deg, var(--bluish-green), var(--blue));
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+}
+
+.banner-right {
+  background: linear-gradient(145deg, var(--bluish-green) 0%, #00826b 52%, var(--blue) 100%);
+  padding: 3.5rem 4.5rem;
+}
+
+.pulse-line {
+  top: 12px;
+  height: 75px;
+  overflow: hidden;
+}
+
+.pulse-line svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pulse-track {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.pulse-beam {
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-dasharray: 180 860;
+  stroke-dashoffset: 1040;
+  animation: pulse-travel 3.8s linear infinite;
+}
+
+@keyframes pulse-travel {
+  0% {
+    stroke-dashoffset: 1040;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-beam {
+    animation: none;
+    stroke-dasharray: none;
+    stroke: rgba(255, 255, 255, 0.45);
+  }
+}
+
+.banner-content h1 {
+  font-size: clamp(2.15rem, 3.3vw, 2.9rem);
+  line-height: 1.2;
+}
+
+.banner-subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.banner-features {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.banner-features li::before {
+  content: "✓ ";
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.btn-cta-yellow {
+  background: linear-gradient(135deg, #fff066 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
+  color: var(--black);
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem 1.65rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.btn-cta-yellow:hover {
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+}
+
+/* Bagian Bawah */
+.why-section h2 {
+  font-size: 1.95rem;
+  color: var(--blue-dark);
+}
+
+.why-section p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 991px) {
+  .split-banner {
+    min-height: auto;
+  }
+
+  .care-photo {
+    min-height: 320px;
+  }
+
+  .banner-right {
+    padding: 2.5rem 1.75rem;
+  }
+}

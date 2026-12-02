@@ -1,11 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gws.id — Layanan Kesehatan Inklusif</title>
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <header class="navbar navbar-expand-lg bg-white border-bottom py-0">
+    <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+      <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
+        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#informasi">Informasi Kesehatan</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+
+      <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="btn-mental" id="btn-mental">Kesehatan Mental</button>
+        <button type="button" class="btn-outline" id="btn-login">Masuk</button>
+        <button type="button" class="btn-solid" id="btn-register">Daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="container-fluid p-0 overflow-hidden">
+      <div class="row g-0 split-banner">
+        <div class="col-lg-6 banner-left position-relative d-flex align-items-center justify-content-center overflow-hidden">
+          <img src="" alt="" class="care-photo w-100">
+          <span class="badge-247">AVAILABLE 24/7</span>
+        </div>
+
+        <div class="col-lg-6 banner-right position-relative d-flex flex-column justify-content-center text-white">
+          <div class="pulse-line position-absolute start-0 w-100" aria-hidden="true">
+            <svg viewBox="0 0 800 80" preserveAspectRatio="none">
+              <polyline class="pulse-track" fill="none" stroke-width="2" points="0,44 210,44 232,32 246,50 268,12 288,62 308,44 540,44 562,32 576,50 598,12 618,62 638,44 800,44"></polyline>
+              <polyline class="pulse-beam" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,44 210,44 232,32 246,50 268,12 288,62 308,44 540,44 562,32 576,50 598,12 618,62 638,44 800,44"></polyline>
+            </svg>
+          </div>
+
+          <div class="banner-content position-relative">
+            <h1 class="fw-bold mb-3">Teman sehatmu di setiap langkah</h1>
+            <p class="banner-subtitle mb-4">Kapan saja Anda membutuhkan.</p>
+
+            <ul class="banner-features list-unstyled d-flex flex-wrap gap-4 mb-4 p-0">
+              <li>Akses Layanan</li>
+              <li>Tim medis terverifikasi</li>
+            </ul>
+
+            <button type="button" class="btn-cta-yellow" id="btn-cta">WhatsApp Us Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="informasi" class="why-section text-center py-5">
+      <div class="container">
+        <h2 class="mb-2">Mengapa Memilih Gws.id?</h2>
+        <p class="m-0">Informasi dan layanan kesehatan inklusif, kredibel, dan mudah diakses kapan saja.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="platform.js"></script>
 </body>
 </html>
