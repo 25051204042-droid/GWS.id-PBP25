@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - GWS.id</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+    <!-- Hubungkan ke file CSS utama milikmu -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-vh-100 m-0">
+
+    <div class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+            
+            <!-- Kiri (Sama persis dengan halaman Login GWS.id) -->
+            <div class="col-lg-6 d-none d-lg-flex bg-image-side position-relative align-items-center justify-content-center">
+                <div class="logo-card-wrap">
+                    <img src="logo_gws.id.png" alt="Logo GWS.id" height="250px" class="login-side-logo">
+                </div>
+            </div>
+            
+            <!-- Kanan (Form Pendaftaran 2 Kolom) -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-sm-5 bg-white">
+                <div class="register-wrapper w-100">
+                    <p class="subtitle-top fw-bold text-uppercase mb-1">BUAT AKUN BARU</p>
+                    <h1 class="h2 fw-bold text-dark-navy mb-2" style="letter-spacing: -0.5px;">Daftar ke GWS.id</h1>
+                
+                    <form action="#" method="POST">
+                        <div class="row g-3">
+                            <!-- Nama Lengkap -->
+                            <div class="col-md-6">
+                                <label for="nama_lengkap" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Nama lengkap</label>
+                                <input type="text" class="form-control form-control-custom px-3" id="nama_lengkap" name="nama_lengkap" placeholder="Masukkan Nama lengkap" autofocus required>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="col-md-6">
+                                <label for="username" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Username</label>
+                                <input type="text" class="form-control form-control-custom px-3" id="username" name="username" placeholder="Masukkan Username" required>
+                            </div>
+
+                            <!-- Nomor Telepon -->
+                            <div class="col-md-6">
+                                <label for="telepon" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Nomor telepon</label>
+                                <input type="tel" class="form-control form-control-custom px-3" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" required>
+                            </div>
+
+                            <!-- Tanggal Lahir -->
+                            <div class="col-md-6">
+                                <label for="tanggal_lahir" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Tanggal lahir</label>
+                                <input type="date" class="form-control form-control-custom px-3" id="tanggal_lahir" name="tanggal_lahir" required>
+                            </div>
+
+                            <!-- Jenis Kelamin -->
+                            <div class="col-md-6">
+                                <label for="jenis_kelamin" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Jenis kelamin</label>
+                                <select class="form-select form-control-custom px-3" id="jenis_kelamin" name="jenis_kelamin" required>
+                                    <option value="Laki-laki" selected>Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+
+                            <!-- Alamat Email -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Alamat email</label>
+                                <input type="email" class="form-control form-control-custom px-3" id="email" name="email" placeholder="nama@email.com" required>
+                            </div>
+
+                            <!-- Kata Sandi -->
+                            <div class="col-md-6">
+                                <label for="password" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Kata sandi</label>
+                                <div class="position-relative">
+                                    <input type="password" class="form-control form-control-custom px-3 pe-5" id="password" name="password" placeholder="Min. 6 karakter" minlength="6" required>
+                                    <button type="button" class="btn border-0 position-absolute top-50 end-0 translate-middle-y text-muted-custom me-1 toggle-password" data-target="password" aria-label="Tampilkan kata sandi">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Konfirmasi Kata Sandi -->
+                            <div class="col-md-6">
+                                <label for="confirm_password" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Konfirmasi</label>
+                                <div class="position-relative">
+                                    <input type="password" class="form-control form-control-custom px-3 pe-5" id="confirm_password" name="confirm_password" placeholder="Ulangi sandi" minlength="6" required>
+                                    <button type="button" class="btn border-0 position-absolute top-50 end-0 translate-middle-y text-muted-custom me-1 toggle-password" data-target="confirm_password" aria-label="Tampilkan konfirmasi kata sandi">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkbox Kebijakan Privasi -->
+                        <div class="form-check mt-3 mb-4">
+                            <input class="form-check-input checkbox-custom" type="checkbox" id="privacy_policy" required>
+                            <label class="form-check-label text-muted-custom" for="privacy_policy" style="font-size: 13.5px; line-height: 1.5;">
+                                Saya menyetujui pemrosesan data pribadi dan telah membaca <a href="#" class="link-blue-custom fw-semibold text-decoration-none">Kebijakan Privasi GWS.id</a>.
+                            </label>
+                        </div>
+
+                        <!-- Tombol Daftar Sekarang -->
+                        <button type="submit" class="btn btn-primary-custom w-100 fw-semibold">
+                            Daftar sekarang
+                        </button>
+                    </form>
+
+                    <!-- Teks Sudah Punya Akun -->
+                    <p class="text-center text-muted-custom mt-4 pt-1 mb-0" style="font-size: 14px;">
+                        Sudah ingat akun Anda? <a href="login.html" class="fw-bold link-blue-custom text-decoration-none">Masuk</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script sederhana untuk tombol mata (show/hide password) -->
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = document.getElementById(this.getAttribute('data-target'));
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('bi-eye', 'bi-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('bi-eye-slash', 'bi-eye');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
