@@ -6,7 +6,6 @@
     <title>Daftar Akun - GWS.id</title>
     <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
-    <!-- Hubungkan ke file CSS utama milikmu -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-vh-100 m-0">
@@ -14,7 +13,7 @@
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
             
-            <!-- Kiri (Sama persis dengan halaman Login GWS.id) -->
+            <!-- Kiri (Background Gradasi + Logo) -->
             <div class="col-lg-6 d-none d-lg-flex bg-image-side position-relative align-items-center justify-content-center">
                 <div class="logo-card-wrap">
                     <img src="logo_gws.id.png" alt="Logo GWS.id" height="250px" class="login-side-logo">
@@ -27,7 +26,7 @@
                     <p class="subtitle-top fw-bold text-uppercase mb-1">BUAT AKUN BARU</p>
                     <h1 class="h2 fw-bold text-dark-navy mb-2" style="letter-spacing: -0.5px;">Daftar ke GWS.id</h1>
                 
-                    <form action="#" method="POST">
+                    <form id="formRegister" action="#" method="POST">
                         <div class="row g-3">
                             <!-- Nama Lengkap -->
                             <div class="col-md-6">
@@ -117,6 +116,70 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-    
+
+    <!-- Script Pendaftaran & Toggle Password -->
+    <script>
+        // Fitur ikon mata untuk lihat/sembunyikan kata sandi
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = document.getElementById(this.dataset.target);
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('bi-eye', 'bi-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('bi-eye-slash', 'bi-eye');
+                }
+            });
+        });
+
+        // Proses kirim form pendaftaran ke backend
+        document.getElementById('formRegister').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+
+            if (password !== confirmPassword) {
+                alert('Konfirmasi kata sandi tidak cocok!');
+                return;
+            }
+
+            const payload = {
+                nama_lengkap: document.getElementById('nama_lengkap').value,
+                username: document.getElementById('username').value,
+                telepon: document.getElementById('telepon').value,
+                tanggal_lahir: document.getElementById('tanggal_lahir').value,
+                jenis_kelamin: document.getElementById('jenis_kelamin').value,
+                email: document.getElementById('email').value,
+                password: password
+            };
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                // 1. Simpan sesi login ke browser
+                localStorage.setItem('gws_user', JSON.stringify(data.user));
+                // 2. Langsung pindah ke beranda
+                window.location.href = 'index.html';
+                    } else {
+                        alert(data.pesan || 'Pendaftaran gagal!');
+                }
+            }
+                catch (error) {
+                    alert('Error detail: ' + error.message);
+                     console.error(error);
+                }
+            
+        });
+    </script>
 </body>
 </html>
