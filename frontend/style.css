@@ -26,10 +26,16 @@ body.high-contrast {
   --blue: #004c78;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--black);
   background-color: var(--white);
+  padding-bottom: 84px;
 }
 
 .container {
@@ -101,7 +107,11 @@ body {
   box-shadow: 0 0 0 0.22rem rgba(86, 180, 233, 0.28);
 }
 
-/* Tombol Utama (Senada dengan .btn-solid) */
+input[type="date"].form-control-custom {
+  color: var(--body);
+}
+
+/* Tombol Utama & Checkbox */
 .btn-primary-custom {
   background: linear-gradient(135deg, var(--bluish-green) 0%, var(--blue) 100%);
   color: var(--white);
@@ -122,7 +132,6 @@ body {
   max-width: 560px;
 }
 
-/* Warna checkbox saat dicentang mengikuti palet GWS.id */
 .checkbox-custom {
   border: 1.5px solid var(--border);
   border-radius: 5px;
@@ -139,12 +148,11 @@ body {
   box-shadow: 0 0 0 0.2rem rgba(86, 180, 233, 0.28);
 }
 
-/* Penyesuaian warna teks input tanggal */
-input[type="date"].form-control-custom {
-  color: var(--body);
+/* Navbar */
+.navbar.sticky-top {
+  z-index: 1030;
 }
 
-/* Navbar */
 .nav-inner {
   min-height: 60px;
 }
@@ -174,17 +182,18 @@ input[type="date"].form-control-custom {
 }
 
 .btn-mental {
-  background: linear-gradient(135deg, rgba(0, 158, 115, 0.14), rgba(0, 114, 178, 0.14));
+  background: linear-gradient(135deg, rgba(86, 180, 233, 0.16) 0%, rgba(0, 114, 178, 0.16) 100%);
   color: var(--blue-dark);
-  border: 1px solid rgba(0, 114, 178, 0.35);
+  border: 1px solid rgba(0, 114, 178, 0.32);
   border-radius: 999px;
   padding: 0.62rem 1.15rem;
   font-size: 0.88rem;
   font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .btn-mental:hover {
-  background: linear-gradient(135deg, var(--bluish-green), var(--blue));
+  background: linear-gradient(135deg, var(--sky-blue) 0%, var(--blue) 52%, var(--blue-dark) 100%);
   color: var(--white);
   border-color: transparent;
 }
@@ -200,12 +209,13 @@ input[type="date"].form-control-custom {
 }
 
 .btn-outline:hover {
-  border-color: var(--blue);
-  background: var(--surface-soft);
+  background: linear-gradient(135deg, var(--bluish-green) 0%, #00826b 52%, var(--blue) 100%);
+  color: var(--white);
+  border-color: transparent;
 }
 
 .btn-solid {
-  background: linear-gradient(135deg, var(--yellow));
+  background: linear-gradient(135deg, #fff066 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
   color: var(--black);
   border: none;
   border-radius: 10px;
@@ -215,7 +225,8 @@ input[type="date"].form-control-custom {
 }
 
 .btn-solid:hover {
-  filter: brightness(0.95);
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+  color: var(--black);
 }
 
 /* Split Banner */
@@ -231,10 +242,6 @@ input[type="date"].form-control-custom {
   height: 100%;
   min-height: 550px;
   object-fit: cover;
-}
-
-.care-photo[src=""] {
-  opacity: 0;
 }
 
 .badge-247 {
@@ -416,7 +423,7 @@ input[type="date"].form-control-custom {
   font-weight: 600;
 }
 
-/* Hero Banner atas dengan nuansa biru gelap & gradasi brand */
+/* Halaman Artikel */
 .article-hero {
   background: linear-gradient(135deg, #042b44 0%, var(--blue-dark) 55%, var(--blue) 100%);
   padding: 4.25rem 1.5rem;
@@ -447,12 +454,10 @@ input[type="date"].form-control-custom {
   color: rgba(255, 255, 255, 0.88);
 }
 
-/* Area Daftar Artikel */
 .article-list-section {
   background-color: #f8fafc;
 }
 
-/* Kartu Artikel */
 .article-card {
   background-color: var(--white);
   border-radius: 16px;
@@ -467,7 +472,6 @@ input[type="date"].form-control-custom {
   box-shadow: 0 14px 32px rgba(0, 114, 178, 0.12);
 }
 
-/* Thumbnail Gambar & Watermark Logo di Kanan Atas */
 .article-thumb-wrap {
   height: 215px;
   background-color: var(--surface-soft);
@@ -492,7 +496,6 @@ input[type="date"].form-control-custom {
   object-fit: contain;
 }
 
-/* Meta Tanggal & Badge Kategori */
 .article-date {
   font-size: 0.8rem;
   color: var(--muted);
@@ -507,7 +510,6 @@ input[type="date"].form-control-custom {
   border-radius: 6px;
 }
 
-/* Judul, Ringkasan, dan Tautan Selengkapnya */
 .article-card-title {
   font-size: 1.12rem;
   line-height: 1.4;
@@ -529,7 +531,7 @@ input[type="date"].form-control-custom {
   align-items: center;
   font-size: 0.88rem;
   color: var(--bluish-green);
-  transition: color 0.2s ease, gap 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .article-read-more:hover {
@@ -544,7 +546,6 @@ input[type="date"].form-control-custom {
   transform: translateX(4px);
 }
 
-/* Dukungan High Contrast Mode */
 body.high-contrast .article-hero {
   background: var(--black);
   border-bottom: 2px solid var(--border);
@@ -561,9 +562,198 @@ body.high-contrast .article-date {
   color: var(--black);
 }
 
+/* Ringkasan Informasi Kesehatan di Beranda */
+.info-badge {
+  background-color: rgba(0, 114, 178, 0.1);
+  color: var(--blue-dark);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.info-heading,
+.info-card-title {
+  color: var(--blue-dark);
+}
+
+.info-highlight-card {
+  border-radius: 14px;
+  border-left: 4px solid var(--bluish-green) !important;
+}
+
+/* Bagian Layanan Kesehatan Mental di Beranda */
+.mental-section {
+  background: linear-gradient(135deg, var(--sky-blue) 0%, var(--blue) 52%, var(--blue-dark) 100%);
+}
+
+.mental-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mental-title {
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+  line-height: 1.2;
+}
+
+.mental-desc {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+.mental-btn-primary,
+.mental-btn-primary:active,
+.mental-btn-primary:focus {
+  background-color: var(--white) !important;
+  color: var(--blue-dark) !important;
+  border: 1.5px solid var(--white);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  box-shadow: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mental-btn-primary:hover {
+  background-color: #f4faf8;
+  color: var(--blue-dark);
+  border-color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.mental-btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.mental-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.mental-disclaimer {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mental-card-header {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+.mental-step-num {
+  width: 34px;
+  height: 34px;
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, rgba(86, 180, 233, 0.2), rgba(0, 114, 178, 0.2));
+  color: var(--blue-dark);
+}
+
+.mental-item-title {
+  color: var(--blue-dark);
+}
+
+.mental-help-box {
+  background-color: rgba(86, 180, 233, 0.1);
+  border: 1px solid rgba(0, 114, 178, 0.2);
+}
+
+.mental-code-pill {
+  background: linear-gradient(135deg, var(--sky-blue) 0%, var(--blue) 52%, var(--blue-dark) 100%);
+  color: var(--white);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+}
+
+.mental-code-pill:hover {
+  color: var(--white);
+  filter: brightness(0.94);
+}
+
+/* Bagian Grid Layanan di Beranda */
+#layanan,
+#kesehatan-mental {
+  scroll-margin-top: -20px;
+}
+
+.services-section {
+  background-color: #f5f7f9;
+  position: relative;
+  z-index: 1;
+}
+
+.services-title {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  color: #0f172a;
+}
+
+.services-subtitle {
+  font-size: 0.98rem;
+  color: #5b6b7f;
+}
+
+.service-card {
+  background-color: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 114, 178, 0.08);
+  border-color: rgba(0, 114, 178, 0.25);
+}
+
+.service-num {
+  width: 36px;
+  height: 36px;
+  font-size: 0.82rem;
+  background-color: rgba(86, 180, 233, 0.16);
+  color: var(--blue-dark);
+}
+
+.service-card-title {
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.service-card-desc {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #5b6b7f;
+}
+
+.service-link {
+  font-size: 0.9rem;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.service-link:hover {
+  color: var(--blue-dark);
+}
+
+.service-link:hover span {
+  transform: translateX(3px);
+}
+
 /* Emergency Call Strip */
-.emergency-strip {
-  background: linear-gradient(90deg, #003e63 0%, var(--blue-dark) 55%, #004c78 100%);
+.emergency-strip.fixed-bottom {
+  z-index: 1020;
+  background: linear-gradient(90deg, #0b7a5e 0%, #006699 55%, var(--blue-dark) 100%);
 }
 
 .emergency-icon {
@@ -578,10 +768,6 @@ body.high-contrast .article-date {
   width: 24px;
   height: 24px;
   object-fit: contain;
-}
-
-.emergency-logo[src=""] {
-  display: none;
 }
 
 .emergency-title {
@@ -612,17 +798,4 @@ body.high-contrast .article-date {
 .btn-emergency-secondary:hover {
   background-color: rgba(255, 255, 255, 0.16);
   color: var(--white);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 112px;
-}
-
-.navbar.sticky-top {
-  z-index: 1030;
-}
-
-.emergency-strip.sticky-bottom {
-  z-index: 1020;
 }
