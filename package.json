@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/25051204042-droid/GWS.id-PBP25#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "express": "^5.3.0",
     "mysql2": "^3.26.1"
   }

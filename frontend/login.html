@@ -28,7 +28,8 @@
                     <h1 class="h2 fw-bold text-dark-navy mb-2" style="letter-spacing: -0.5px;">Masuk ke akun Anda</h1>
                     <p class="text-muted-custom mb-4 pb-2" style="font-size: 15px;">Gunakan email atau username yang telah terdaftar</p>
 
-                    <form action="#" method="POST">
+                    <!-- Ditambahkan id="formLogin" -->
+                    <form id="formLogin" action="#" method="POST">
                         <!-- Input Email / Username -->
                         <div class="mb-3 pb-1">
                             <label for="username" class="form-label fw-semibold text-dark-navy" style="font-size: 14px;">Email atau username</label>
@@ -68,5 +69,41 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Proses Login & Cek Role Admin -->
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Simpan data user ke localStorage browser
+                    localStorage.setItem('gws_user', JSON.stringify(data.user));
+
+                    // Cek peran user (admin atau pengguna biasa)
+                    if (data.user.peran === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    alert(data.pesan || 'Email atau kata sandi salah!');
+                }
+            } catch (error) {
+                alert('Gagal terhubung ke server backend.');
+            }
+        });
+    </script>
 </body>
 </html>

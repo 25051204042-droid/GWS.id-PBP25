@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Admin — Gws.id</title>
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-success px-4">
+  <span class="navbar-brand fw-bold">Panel Admin GWS.id</span>
+  <button class="btn btn-outline-light btn-sm" onclick="logout()">Keluar</button>
+</nav>
+
+<div class="container my-4">
+  <div class="row">
+    <!-- Form Tambah Artikel -->
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">Tambah Artikel Kesehatan</div>
+        <div class="card-body">
+          <form id="formArtikel">
+            <div class="mb-2">
+              <label class="form-label">Judul Artikel</label>
+              <input type="text" id="judul" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Kategori</label>
+              <select id="id_kategori" class="form-select" required></select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Isi Artikel</label>
+              <textarea id="isi" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Tautan Sumber Medis (URL)</label>
+              <input type="url" id="tautan_sumber" class="form-control" placeholder="https://..." required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select id="status" class="form-select">
+                <option value="terbit">Terbit</option>
+                <option value="draf">Draf</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Simpan Artikel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daftar Artikel -->
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">Daftar Artikel</div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelArtikel"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Proteksi Halaman: Tendang keluar jika bukan admin
+  const user = JSON.parse(localStorage.getItem('gws_user'));
+  if (!user || user.peran !== 'admin') {
+    alert('Akses ditolak! Halaman ini khusus Admin.');
+    window.location.href = 'masuk.html';
+  }
+
+  function logout() {
+    localStorage.removeItem('gws_user');
+    window.location.href = 'index.html';
+  }
+
+  // Muat pilihan kategori ke dropdown
+  async function muatKategori() {
+    const res = await fetch('/api/kategori');
+    const data = await res.json();
+    const select = document.getElementById('id_kategori');
+    select.innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join('');
+  }
+
+  // Muat daftar artikel ke tabel
+  async function muatArtikel() {
+    const res = await fetch('/api/artikel');
+    const data = await res.json();
+    const tbody = document.getElementById('tabelArtikel');
+    tbody.innerHTML = data.map(a => `
+      <tr>
+        <td>${a.judul}</td>
+        <td>${a.nama_kategori}</td>
+        <td><span class="badge bg-${a.status === 'terbit' ? 'success' : 'secondary'}">${a.status}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="hapusArtikel(${a.id})">Hapus</button></td>
+      </tr>
+    `).join('');
+  }
+
+  // Simpan artikel baru
+  document.getElementById('formArtikel').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      id_penulis: user.id,
+      id_kategori: document.getElementById('id_kategori').value,
+      judul: document.getElementById('judul').value,
+      isi: document.getElementById('isi').value,
+      tautan_sumber: document.getElementById('tautan_sumber').value,
+      status: document.getElementById('status').value
+    };
+    const res = await fetch('/api/artikel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      e.target.reset();
+      muatArtikel();
+    }
+  });
+
+  async function hapusArtikel(id) {
+    if (!confirm('Hapus artikel ini?')) return;
+    await fetch(`/api/artikel/${id}`, { method: 'DELETE' });
+    muatArtikel();
+  }
+
+  muatKategori();
+  muatArtikel();
+</script>
+</body>
+</html>

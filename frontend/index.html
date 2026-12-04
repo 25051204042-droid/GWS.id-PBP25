@@ -16,15 +16,15 @@
 
       <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
         <a href="#beranda" class="active">Beranda</a>
-        <a href="#informasi">Informasi Kesehatan</a>
+        <a href="artikel.html">Informasi Kesehatan</a>
         <a href="#layanan">Layanan</a>
         <a href="#tentang">Tentang</a>
       </nav>
 
       <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
         <button type="button" class="btn-mental" id="btn-mental">Kesehatan Mental</button>
-        <button type="button" class="btn-outline" id="btn-login">Masuk</button>
-        <button type="button" class="btn-solid" id="btn-register">Daftar</button>
+        <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
+        <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
       </div>
     </div>
   </header>
@@ -113,5 +113,29 @@
 
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="platform.js"></script>
+
+  <script>
+        const userLogin = JSON.parse(localStorage.getItem('gws_user'));
+        const areaAuth = document.getElementById('areaAuthNavbar');
+
+        if (userLogin && areaAuth) {
+            if (userLogin.peran === 'admin') {
+                areaAuth.innerHTML = `
+                    <a href="admin.html" class="btn btn-success rounded-pill px-3 fw-semibold">Panel Admin</a>
+                    <button onclick="logoutUser()" class="btn btn-outline-danger rounded-pill px-3">Keluar</button>
+                `;
+            } else {
+                areaAuth.innerHTML = `
+                    <span class="fw-semibold text-success me-2">Halo, ${userLogin.nama}</span>
+                    <button onclick="logoutUser()" class="btn btn-outline-danger rounded-pill px-3">Keluar</button>
+                `;
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('gws_user');
+            window.location.reload();
+        }
+    </script>
 </body>
 </html>

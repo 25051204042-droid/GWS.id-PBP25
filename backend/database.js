@@ -1,19 +1,12 @@
 const mysql = require('mysql2');
 
-const db = mysql.createConnection({
+const pool = mysql.createPool({
     host: 'localhost',
-    user: 'root',          
-    password: '',          
-    database: 'db_gwsid'     
+    user: 'root',
+    password: '',
+    database: 'db_gwsid',
+    waitForConnections: true,
+    connectionLimit: 10
 });
 
-// Cek apakah koneksi berhasil
-db.connect((err) => {
-    if (err) {
-        console.error('Gagal terhubung ke MySQL:', err.message);
-        return;
-    }
-    console.log('Berhasil terhubung ke database MySQL!');
-});
-
-module.exports = db;
+module.exports = pool.promise();
