@@ -798,4 +798,131 @@ body.high-contrast .article-date {
 .btn-emergency-secondary:hover {
   background-color: rgba(255, 255, 255, 0.16);
   color: var(--white);
+<<<<<<< HEAD
+=======
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+.navbar.sticky-top {
+  z-index: 1030;
+}
+
+.emergency-strip.sticky-bottom {
+  z-index: 1020;
+}
+
+/* Navbar Admin */
+    .navbar-admin {
+      background: linear-gradient(135deg, var(--gws-primary) 0%, var(--gws-primary-dark) 100%);
+      padding: 0.85rem 1.5rem;
+    }
+
+    /* Kartu Statistik */
+    .stat-card {
+      border-radius: 16px;
+      border: 1px solid rgba(13, 138, 106, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(16, 42, 67, 0.08) !important;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* Tab Navigasi */
+    .nav-tabs {
+      border-bottom: 2px solid #dce6e3;
+      gap: 0.5rem;
+    }
+    .nav-tabs .nav-link {
+      color: #52606d;
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 8px 8px 0 0;
+      padding: 0.75rem 1.25rem;
+      transition: all 0.2s;
+    }
+    .nav-tabs .nav-link:hover {
+      color: var(--gws-primary);
+      background-color: rgba(13, 138, 106, 0.05);
+    }
+    .nav-tabs .nav-link.active {
+      color: var(--gws-primary);
+      background-color: #ffffff;
+      border-bottom: 3px solid var(--gws-primary);
+    }
+
+    /* Card & Form */
+    .card {
+      border: none;
+      border-radius: 16px;
+    }
+    .card-header {
+      border-bottom: 1px solid #edf2f1;
+      border-radius: 16px 16px 0 0 !important;
+      padding: 1rem 1.25rem;
+      color: var(--gws-navy);
+    }
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 1px solid #d9e2ec;
+      padding: 0.55rem 0.85rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--gws-primary);
+      box-shadow: 0 0 0 0.2rem rgba(13, 138, 106, 0.15);
+    }
+
+    /* Tombol Utama GWS */
+    .btn-gws {
+      background-color: var(--gws-primary);
+      border-color: var(--gws-primary);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      transition: background-color 0.2s;
+    }
+    .btn-gws:hover {
+      background-color: var(--gws-primary-dark);
+      border-color: var(--gws-primary-dark);
+      color: #ffffff;
+    }
+
+    /* Tabel Data */
+    .table thead th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #627d98;
+      border-bottom-width: 1px;
+    }
+    .table tbody td {
+      font-size: 0.92rem;
+    }
+    
+.btn-lihat-web {
+  color: #00875A;
+  background-color: #ffffff;
+  border: 1.5px solid #00875A;
+  transition: all 0.25s ease;
+}
+
+.btn-lihat-web:hover {
+  color: #ffffff !important;
+  background: linear-gradient(90deg, #008a60 0%, #0b649f 100%) !important;
+  border-color: transparent !important;
+>>>>>>> 09c45a5f5ab12255c9701b2ef5f0cb0e0dfce917
 }
