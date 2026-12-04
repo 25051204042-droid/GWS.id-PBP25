@@ -156,10 +156,6 @@ input[type="date"].form-control-custom {
   object-fit: contain;
 }
 
-.brand-logo[src=""] {
-  display: none;
-}
-
 .nav-links {
   gap: 2.1rem;
 }
@@ -332,17 +328,6 @@ input[type="date"].form-control-custom {
 
 .btn-cta-yellow:hover {
   background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
-}
-
-/* Bagian Bawah */
-.why-section h2 {
-  font-size: 1.95rem;
-  color: var(--blue-dark);
-}
-
-.why-section p {
-  color: var(--muted);
-  font-size: 1rem;
 }
 
 @media (max-width: 991px) {
@@ -574,4 +559,57 @@ body.high-contrast .article-card-title,
 body.high-contrast .article-card-excerpt,
 body.high-contrast .article-date {
   color: var(--black);
+}
+
+/* Emergency Call Strip */
+.emergency-strip {
+  background: linear-gradient(90deg, #003e63 0%, var(--blue-dark) 55%, #004c78 100%);
+}
+
+.emergency-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--yellow);
+}
+
+.emergency-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.emergency-logo[src=""] {
+  display: none;
+}
+
+.emergency-title {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.emergency-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.btn-emergency-primary {
+  color: var(--blue-dark);
+  padding: 0.5rem 1rem;
+}
+
+.btn-emergency-primary:hover {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+
+.btn-emergency-secondary {
+  padding: 0.5rem 1rem;
+}
+
+.btn-emergency-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
 }
