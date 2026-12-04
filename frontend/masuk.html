@@ -118,21 +118,5 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- Script sederhana untuk tombol mata (show/hide password) -->
-    <script>
-        document.querySelectorAll('.toggle-password').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const input = document.getElementById(this.getAttribute('data-target'));
-                const icon = this.querySelector('i');
-                if (input.type === 'password') {
-                    input.type = 'text';
-                    icon.classList.replace('bi-eye', 'bi-eye-slash');
-                } else {
-                    input.type = 'password';
-                    icon.classList.replace('bi-eye-slash', 'bi-eye');
-                }
-            });
-        });
-    </script>
 </body>
 </html>
