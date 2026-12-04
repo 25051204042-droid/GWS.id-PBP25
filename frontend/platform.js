@@ -25,44 +25,85 @@ class PlatformStorage {
 }
 
 /**
- * Layanan Inti Platform Gws.id
- */
-class GwsIdService {
-  constructor(storage) {
-    this.storage = storage;
-    this.platformName = "Gws.id";
-  }
-
-  getBannerSummary() {
-    return {
-      platform: this.platformName,
-      availability: "24/7",
-      responseTarget: "< 15 menit"
-    };
-  }
-}
-
-/**
  * Kontrol Antarmuka (UI)
  */
 document.addEventListener("DOMContentLoaded", () => {
   const storage = new PlatformStorage();
-  const service = new GwsIdService(storage);
 
-  document.getElementById("btn-start-care").addEventListener("click", () => {
-    const info = service.getBannerSummary();
-    alert(`Layanan ${info.platform} (${info.availability}) — target respon ${info.responseTarget}.`);
+  const routes = {
+    home: "index.html",
+    info: "artikel.html",
+    login: "login.html",
+    register: "masuk.html",
+    mental: ""
+  };
+
+  function bindNavigation(id, targetUrl) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.addEventListener("click", () => {
+      window.location.href = targetUrl;
+    });
+  }
+
+  // Tombol aksi di navbar
+  bindNavigation("btn-mental", routes.mental);
+  bindNavigation("btn-login", routes.login);
+  bindNavigation("btn-register", routes.register);
+
+  // Link navigasi navbar (aman dipakai di index.html maupun artikel.html)
+  const infoNavLink = document.querySelector('.nav-links a[href="#informasi"], .nav-links a[href="artikel.html"]');
+  if (infoNavLink && !window.location.pathname.endsWith("artikel.html")) {
+    infoNavLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.href = routes.info;
+    });
+  }
+
+  function goToHealthInfo(params) {
+    const url = new URL(routes.info, window.location.href);
+    Object.entries(params).forEach(([key, val]) => {
+      if (val && val.trim() !== "") {
+        url.searchParams.set(key, val.trim());
+      }
+    });
+    storage.set("last_search", params);
+    window.location.href = url.toString();
+  }
+
+  // Pencarian & topik populer (di index.html)
+  const searchForm = document.getElementById("search-form");
+  const searchInput = document.getElementById("search-input");
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      goToHealthInfo({ q: searchInput.value });
+    });
+  }
+
+  document.querySelectorAll(".topic-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const topic = pill.dataset.topic || pill.textContent.trim();
+      if (searchInput) {
+        searchInput.value = topic;
+      }
+      goToHealthInfo({ topik: topic });
+    });
   });
 
-  document.getElementById("btn-mental").addEventListener("click", () => {
-    alert("Modul Kesehatan Mental Gws.id (progres tahap awal).");
-  });
+  // Jika sedang di artikel.html, baca parameter ?q= atau ?topik= (atau fallback terakhir)
+  if (window.location.pathname.endsWith("artikel.html")) {
+    const params = new URLSearchParams(window.location.search);
+    const queryText = (params.get("q") || params.get("topik") || "").trim().toLowerCase();
 
-  document.getElementById("btn-login").addEventListener("click", () => {
-    alert("Fitur Masuk akan dihubungkan ke layanan autentikasi platform.");
-  });
-
-  document.getElementById("btn-register").addEventListener("click", () => {
-    alert("Fitur Daftar akan dihubungkan ke layanan registrasi platform.");
-  });
+    if (queryText) {
+      const cards = document.querySelectorAll(".article-card");
+      cards.forEach((card) => {
+        const cardText = card.textContent.toLowerCase();
+        const colWrapper = card.closest('[class*="col-"]') || card;
+        colWrapper.classList.toggle("d-none", !cardText.includes(queryText));
+      });
+    }
+  }
 });
