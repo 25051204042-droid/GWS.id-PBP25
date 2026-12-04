@@ -798,8 +798,6 @@ body.high-contrast .article-date {
 .btn-emergency-secondary:hover {
   background-color: rgba(255, 255, 255, 0.16);
   color: var(--white);
-<<<<<<< HEAD
-=======
 }
 
 html {
@@ -924,5 +922,4 @@ html {
   color: #ffffff !important;
   background: linear-gradient(90deg, #008a60 0%, #0b649f 100%) !important;
   border-color: transparent !important;
->>>>>>> 09c45a5f5ab12255c9701b2ef5f0cb0e0dfce917
 }
