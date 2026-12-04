@@ -1,5 +1,7 @@
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
+const multer = require('multer');
 const bcrypt = require('bcrypt');
 const db = require('./database');
 const app = express();
@@ -7,7 +9,22 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-// === 1. BUAT AKUN ADMIN PERTAMA ===
+// KONFIGURASI PENYIMPANAN GAMBAR UPLOAD
+const uploadDir = path.join(__dirname, '../frontend/uploads');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadDir),
+  filename: (req, file, cb) => {
+    const namaUnik = Date.now() + '-' + Math.round(Math.random() * 1E9) + path.extname(file.originalname);
+    cb(null, namaUnik);
+  }
+});
+const upload = multer({ storage });
+
+// 1. BUAT AKUN ADMIN PERTAMA
 app.get('/api/buat-admin', async (req, res) => {
   try {
     const hash = await bcrypt.hash('admin123', 10);
@@ -21,7 +38,7 @@ app.get('/api/buat-admin', async (req, res) => {
   }
 });
 
-// Urutan 2: API DAFTAR AKUN BARU (REGISTER) -> GANTI YANG LAMA DENGAN INI
+// 2. API DAFTAR AKUN BARU (REGISTER)
 app.post('/api/register', async (req, res) => {
   const { nama_lengkap, username, telepon, tanggal_lahir, jenis_kelamin, email, password } = req.body;
   const conn = await db.getConnection();
@@ -41,7 +58,6 @@ app.post('/api/register', async (req, res) => {
     );
 
     await conn.commit();
-    // Mengirim data user agar langsung login otomatis
     res.status(201).json({
       pesan: 'Pendaftaran berhasil!',
       user: {
@@ -60,7 +76,7 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-// === 3. API LOGIN ===
+// 3. API LOGIN
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -83,35 +99,117 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// === 4. API KATEGORI & ARTIKEL ===
+// 4. API KATEGORI & ARTIKEL
 app.get('/api/kategori', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM kategori');
   res.json(rows);
 });
 
 app.get('/api/artikel', async (req, res) => {
-  const [rows] = await db.query(
-    'SELECT artikel.*, kategori.nama AS nama_kategori FROM artikel JOIN kategori ON artikel.id_kategori = kategori.id ORDER BY artikel.dibuat_pada DESC'
-  );
-  res.json(rows);
+  try {
+    const [rows] = await db.query(`
+      SELECT a.*, k.nama AS nama_kategori
+      FROM artikel a
+      JOIN kategori k ON a.id_kategori = k.id
+      ORDER BY a.dibuat_pada DESC
+    `);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat artikel: ' + err.message });
+  }
 });
 
-app.post('/api/artikel', async (req, res) => {
+// TAMBAH ARTIKEL BARU + GAMBAR
+app.post('/api/artikel', upload.single('gambar'), async (req, res) => {
   const { id_penulis, id_kategori, judul, isi, tautan_sumber, status } = req.body;
+  const pathGambar = req.file ? `uploads/${req.file.filename}` : 'artikel-1.jpg';
+
   try {
     await db.execute(
-      'INSERT INTO artikel (id_penulis, id_kategori, judul, isi, tautan_sumber, status) VALUES (?, ?, ?, ?, ?, ?)',
-      [id_penulis, id_kategori, judul, isi, tautan_sumber, status]
+      'INSERT INTO artikel (id_penulis, id_kategori, judul, isi, tautan_sumber, gambar, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [id_penulis, id_kategori, judul, isi, tautan_sumber, pathGambar, status]
     );
-    res.status(201).json({ pesan: 'Artikel berhasil disimpan' });
+    res.status(201).json({ pesan: 'Artikel & gambar berhasil disimpan' });
   } catch (err) {
     res.status(400).json({ pesan: 'Gagal menyimpan artikel: ' + err.message });
+  }
+});
+
+// EDIT ARTIKEL + OPSIONAL GANTI GAMBAR
+app.put('/api/artikel/:id', upload.single('gambar'), async (req, res) => {
+  const { id_kategori, judul, isi, tautan_sumber, status } = req.body;
+
+  try {
+    if (req.file) {
+      const pathGambar = `uploads/${req.file.filename}`;
+      await db.execute(
+        'UPDATE artikel SET id_kategori=?, judul=?, isi=?, tautan_sumber=?, gambar=?, status=? WHERE id=?',
+        [id_kategori, judul, isi, tautan_sumber, pathGambar, status, req.params.id]
+      );
+    } else {
+      await db.execute(
+        'UPDATE artikel SET id_kategori=?, judul=?, isi=?, tautan_sumber=?, status=? WHERE id=?',
+        [id_kategori, judul, isi, tautan_sumber, status, req.params.id]
+      );
+    }
+    res.json({ pesan: 'Artikel berhasil diperbarui' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal memperbarui artikel: ' + err.message });
   }
 });
 
 app.delete('/api/artikel/:id', async (req, res) => {
   await db.execute('DELETE FROM artikel WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Artikel dihapus' });
+});
+
+// 5. TAMBAH KATEGORI BARU
+app.post('/api/kategori', async (req, res) => {
+  const { nama } = req.body;
+  if (!nama) return res.status(400).json({ pesan: 'Nama kategori wajib diisi' });
+  try {
+    await db.execute('INSERT INTO kategori (nama) VALUES (?)', [nama]);
+    res.status(201).json({ pesan: 'Kategori ditambahkan' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Kategori sudah ada' });
+  }
+});
+
+// 6. KELOLA FASILITAS KESEHATAN (GET, POST, DELETE)
+app.get('/api/fasilitas', async (req, res) => {
+  const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
+  res.json(rows);
+});
+
+app.post('/api/fasilitas', async (req, res) => {
+  const { nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd } = req.body;
+  try {
+    await db.execute(
+      'INSERT INTO fasilitas_kesehatan (nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [nama, jenis, alamat, garis_lintang || 0, garis_bujur || 0, telepon || '', jam_buka || '', ada_igd ? 1 : 0]
+    );
+    res.status(201).json({ pesan: 'Fasilitas kesehatan berhasil ditambahkan' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal menambah fasilitas: ' + err.message });
+  }
+});
+
+app.delete('/api/fasilitas/:id', async (req, res) => {
+  await db.execute('DELETE FROM fasilitas_kesehatan WHERE id = ?', [req.params.id]);
+  res.json({ pesan: 'Fasilitas kesehatan dihapus' });
+});
+
+// 7. DATA PENGGUNA & REKAP SKRINING MENTAL UNTUK ADMIN 
+app.get('/api/admin/ringkasan', async (req, res) => {
+  try {
+    const [[{ total_pengguna }]] = await db.query('SELECT COUNT(*) AS total_pengguna FROM pengguna');
+    const [[{ total_artikel }]] = await db.query('SELECT COUNT(*) AS total_artikel FROM artikel');
+    const [[{ total_faskes }]] = await db.query('SELECT COUNT(*) AS total_faskes FROM fasilitas_kesehatan');
+    const [daftar_pengguna] = await db.query('SELECT id, nama, username, email, telepon, peran, dibuat_pada FROM pengguna ORDER BY dibuat_pada DESC');
+    res.json({ total_pengguna, total_artikel, total_faskes, daftar_pengguna });
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat ringkasan' });
+  }
 });
 
 app.listen(3000, () => console.log('Port 3000 aktif'));

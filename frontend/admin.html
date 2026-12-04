@@ -2,68 +2,265 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Admin — Gws.id</title>
   <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-success px-4">
-  <span class="navbar-brand fw-bold">Panel Admin GWS.id</span>
-  <button class="btn btn-outline-light btn-sm" onclick="logout()">Keluar</button>
-</nav>
+<header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
+  <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+    
+    <!-- KIRI: Logo + Label Panel Admin (ukuran huruf normal bawaan navbar) -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="admin.html" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
+        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+      </a>
+      <span class="fw-semibold text-dark d-none d-sm-inline-block">Panel Admin</span>
+    </div>
 
-<div class="container my-4">
-  <div class="row">
-    <!-- Form Tambah Artikel -->
-    <div class="col-md-5">
-      <div class="card shadow-sm">
-        <div class="card-header fw-bold">Tambah Artikel Kesehatan</div>
-        <div class="card-body">
-          <form id="formArtikel">
-            <div class="mb-2">
-              <label class="form-label">Judul Artikel</label>
-              <input type="text" id="judul" class="form-control" required>
+    <!-- KANAN: Menu & Tombol dengan ukuran huruf normal (tanpa small / btn-sm) -->
+    <div class="d-flex align-items-center gap-3">
+      <nav class="nav-links d-none d-md-flex align-items-center m-0 p-0">
+        <a href="artikel.html" class="btn btn-lihat-web rounded-pill fw-semibold px-4">
+          <i class="bi bi-globe me-1"></i> Lihat Website
+        </a>
+      </nav>
+      
+      <span id="namaAdmin" class="fw-semibold text-dark d-none d-md-inline-block"></span>
+      
+      <button type="button" class="btn btn-danger fw-semibold rounded-pill px-4" onclick="logout()">Keluar</button>
+    </div>
+
+  </div>
+</header>
+
+<br>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card shadow-sm">
+      <div class="card-body d-flex align-items-center justify-content-between p-4">
+        <div>
+          <div class="text-muted small fw-semibold">Total Pengguna Terdaftar</div>
+          <h3 class="fw-bold mb-0 mt-1" id="statPengguna">0</h3>
+        </div>
+        <div class="stat-icon bg-success bg-opacity-10 text-success">
+          <i class="bi bi-people-fill"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card shadow-sm">
+      <div class="card-body d-flex align-items-center justify-content-between p-4">
+        <div>
+          <div class="text-muted small fw-semibold">Total Artikel Kesehatan</div>
+          <h3 class="fw-bold mb-0 mt-1" id="statArtikel">0</h3>
+        </div>
+        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+          <i class="bi bi-journal-medical"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card shadow-sm">
+      <div class="card-body d-flex align-items-center justify-content-between p-4">
+        <div>
+          <div class="text-muted small fw-semibold">Fasilitas Kesehatan</div>
+          <h3 class="fw-bold mb-0 mt-1" id="statFaskes">0</h3>
+        </div>
+        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+          <i class="bi bi-hospital-fill"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Navigasi Tab Admin -->
+  <ul class="nav nav-tabs mb-3" id="adminTab" role="tablist">
+    <li class="nav-item">
+      <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArtikel" type="button">Kelola Artikel & Kategori</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabFaskes" type="button">Fasilitas Kesehatan</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabPengguna" type="button">Data Pengguna</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- TAB 1: ARTIKEL & KATEGORI -->
+    <div class="tab-pane fade show active" id="tabArtikel">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <!-- Form Tambah Kategori Singkat -->
+          <div class="card shadow-sm mb-3">
+            <div class="card-header fw-bold bg-white">Tambah Kategori Baru</div>
+            <div class="card-body">
+              <form id="formKategori" class="d-flex gap-2">
+                <input type="text" id="namaKategori" class="form-control" placeholder="Nama kategori baru..." required>
+                <button type="submit" class="btn btn-outline-success">Tambah</button>
+              </form>
             </div>
-            <div class="mb-2">
-              <label class="form-label">Kategori</label>
-              <select id="id_kategori" class="form-select" required></select>
+          </div>
+
+          <!-- Form Tambah / Edit Artikel -->
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center">
+              <span id="judulFormArtikel">Tambah Artikel Kesehatan</span>
+              <button type="button" id="btnBatalEdit" class="btn btn-sm btn-secondary d-none" onclick="resetFormArtikel()">Batal Edit</button>
             </div>
-            <div class="mb-2">
-              <label class="form-label">Isi Artikel</label>
-              <textarea id="isi" class="form-control" rows="4" required></textarea>
+            <div class="card-body">
+              <form id="formArtikel">
+                <input type="hidden" id="edit_id_artikel">
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Judul Artikel</label>
+                  <input type="text" id="judul" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Kategori</label>
+                  <select id="id_kategori" class="form-select" required></select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Isi Artikel</label>
+                  <textarea id="isi" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Tautan Sumber Medis (URL)</label>
+                  <input type="url" id="tautan_sumber" class="form-control" placeholder="https://..." required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Gambar Artikel (Opsional)</label>
+                  <input type="file" id="gambar" class="form-control" accept="image/*">
+                  <div id="infoGambarEdit" class="form-text text-muted d-none">Biarkan kosong jika tidak ingin mengganti gambar lama.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Status Publikasi</label>
+                  <select id="status" class="form-select">
+                    <option value="terbit">Terbit (Tampil di Website)</option>
+                    <option value="draf">Draf (Disimpan Sementara)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-semibold">Simpan Artikel</button>
+              </form> 
             </div>
-            <div class="mb-2">
-              <label class="form-label">Tautan Sumber Medis (URL)</label>
-              <input type="url" id="tautan_sumber" class="form-control" placeholder="https://..." required>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white">Daftar Artikel</div>
+            <div class="card-body table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelArtikel"></tbody>
+              </table>
             </div>
-            <div class="mb-3">
-              <label class="form-label">Status</label>
-              <select id="status" class="form-select">
-                <option value="terbit">Terbit</option>
-                <option value="draf">Draf</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-success w-100">Simpan Artikel</button>
-          </form>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Daftar Artikel -->
-    <div class="col-md-7">
+    <!-- TAB 2: FASILITAS KESEHATAN -->
+    <div class="tab-pane fade" id="tabFaskes">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white">Tambah Fasilitas Kesehatan</div>
+            <div class="card-body">
+              <form id="formFaskes">
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Nama Fasilitas</label>
+                  <input type="text" id="faskes_nama" class="form-control" placeholder="RSUD Dr. Soetomo" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Jenis</label>
+                  <select id="faskes_jenis" class="form-select">
+                    <option value="Rumah Sakit">Rumah Sakit</option>
+                    <option value="Puskesmas">Puskesmas</option>
+                    <option value="Ambulans">Ambulans</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Alamat Lengkap</label>
+                  <textarea id="faskes_alamat" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Latitude</label>
+                    <input type="number" step="any" id="faskes_lat" class="form-control" placeholder="-7.268" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Longitude</label>
+                    <input type="number" step="any" id="faskes_lng" class="form-control" placeholder="112.758" required>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Telepon & Jam Buka</label>
+                  <input type="text" id="faskes_telepon" class="form-control mb-1" placeholder="No. Telepon (031-xxxx)">
+                  <input type="text" id="faskes_jam" class="form-control" placeholder="Jam Buka (24 Jam / 08.00-16.00)">
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="faskes_igd">
+                  <label class="form-check-label small" for="faskes_igd">Tersedia Layanan IGD 24 Jam</label>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-semibold">Simpan Fasilitas</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white">Daftar Fasilitas Kesehatan</div>
+            <div class="card-body table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nama</th>
+                    <th>Jenis</th>
+                    <th>Alamat</th>
+                    <th>IGD</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelFaskes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DATA PENGGUNA -->
+    <div class="tab-pane fade" id="tabPengguna">
       <div class="card shadow-sm">
-        <div class="card-header fw-bold">Daftar Artikel</div>
+        <div class="card-header fw-bold bg-white">Daftar Akun Terdaftar</div>
         <div class="card-body table-responsive">
-          <table class="table table-bordered align-middle">
-            <thead>
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
               <tr>
-                <th>Judul</th>
-                <th>Kategori</th>
-                <th>Status</th>
-                <th>Aksi</th>
+                <th>Nama</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Telepon</th>
+                <th>Peran</th>
               </tr>
             </thead>
-            <tbody id="tabelArtikel"></tbody>
+            <tbody id="tabelPengguna"></tbody>
           </table>
         </div>
       </div>
@@ -71,63 +268,139 @@
   </div>
 </div>
 
+<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Proteksi Halaman: Tendang keluar jika bukan admin
+  // 1. Proteksi Role Admin
   const user = JSON.parse(localStorage.getItem('gws_user'));
   if (!user || user.peran !== 'admin') {
     alert('Akses ditolak! Halaman ini khusus Admin.');
-    window.location.href = 'masuk.html';
+    window.location.href = 'login.html';
   }
+  document.getElementById('namaAdmin').textContent = `Halo, ${user.nama}`;
 
   function logout() {
     localStorage.removeItem('gws_user');
     window.location.href = 'index.html';
   }
 
-  // Muat pilihan kategori ke dropdown
-  async function muatKategori() {
-    const res = await fetch('/api/kategori');
-    const data = await res.json();
-    const select = document.getElementById('id_kategori');
-    select.innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join('');
-  }
+  let daftarArtikelCache = [];
 
-  // Muat daftar artikel ke tabel
-  async function muatArtikel() {
-    const res = await fetch('/api/artikel');
+  // 2. Muat Statistik & Daftar Pengguna
+  async function muatRingkasan() {
+    const res = await fetch('/api/admin/ringkasan');
     const data = await res.json();
-    const tbody = document.getElementById('tabelArtikel');
-    tbody.innerHTML = data.map(a => `
+    document.getElementById('statPengguna').textContent = data.total_pengguna;
+    document.getElementById('statArtikel').textContent = data.total_artikel;
+    document.getElementById('statFaskes').textContent = data.total_faskes;
+
+    document.getElementById('tabelPengguna').innerHTML = data.daftar_pengguna.map(u => `
       <tr>
-        <td>${a.judul}</td>
-        <td>${a.nama_kategori}</td>
-        <td><span class="badge bg-${a.status === 'terbit' ? 'success' : 'secondary'}">${a.status}</span></td>
-        <td><button class="btn btn-danger btn-sm" onclick="hapusArtikel(${a.id})">Hapus</button></td>
+        <td>${u.nama}</td>
+        <td>${u.username || '-'}</td>
+        <td>${u.email}</td>
+        <td>${u.telepon || '-'}</td>
+        <td><span class="badge bg-${u.peran === 'admin' ? 'danger' : 'primary'}">${u.peran}</span></td>
       </tr>
     `).join('');
   }
 
-  // Simpan artikel baru
-  document.getElementById('formArtikel').addEventListener('submit', async (e) => {
+  // 3. Kelola Kategori & Artikel (Tambah, Edit, Hapus)
+  async function muatKategori() {
+    const res = await fetch('/api/kategori');
+    const data = await res.json();
+    document.getElementById('id_kategori').innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join('');
+  }
+
+  document.getElementById('formKategori').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const payload = {
-      id_penulis: user.id,
-      id_kategori: document.getElementById('id_kategori').value,
-      judul: document.getElementById('judul').value,
-      isi: document.getElementById('isi').value,
-      tautan_sumber: document.getElementById('tautan_sumber').value,
-      status: document.getElementById('status').value
-    };
-    const res = await fetch('/api/artikel', {
+    const nama = document.getElementById('namaKategori').value;
+    const res = await fetch('/api/kategori', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ nama })
     });
     if (res.ok) {
       e.target.reset();
-      muatArtikel();
+      muatKategori();
+    } else {
+      alert('Kategori sudah ada!');
     }
   });
+
+  async function muatArtikel() {
+    const res = await fetch('/api/artikel');
+    daftarArtikelCache = await res.json();
+    document.getElementById('tabelArtikel').innerHTML = daftarArtikelCache.map(a => `
+      <tr>
+        <td>${a.judul}</td>
+        <td>${a.nama_kategori}</td>
+        <td><span class="badge bg-${a.status === 'terbit' ? 'success' : 'secondary'}">${a.status}</span></td>
+        <td class="text-nowrap">
+          <button class="btn btn-warning btn-sm" onclick="siapkanEditArtikel(${a.id})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="hapusArtikel(${a.id})">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+    muatRingkasan();
+  }
+
+  function siapkanEditArtikel(id) {
+  const art = daftarArtikelCache.find(item => item.id === id);
+  if (!art) return;
+  document.getElementById('edit_id_artikel').value = art.id;
+  document.getElementById('judul').value = art.judul;
+  document.getElementById('id_kategori').value = art.id_kategori;
+  document.getElementById('isi').value = art.isi;
+  document.getElementById('tautan_sumber').value = art.tautan_sumber;
+  document.getElementById('status').value = art.status;
+  document.getElementById('judulFormArtikel').textContent = 'Edit Artikel';
+  document.getElementById('btnBatalEdit').classList.remove('d-none');
+  document.getElementById('infoGambarEdit').classList.remove('d-none');
+}
+
+function resetFormArtikel() {
+  document.getElementById('formArtikel').reset();
+  document.getElementById('edit_id_artikel').value = '';
+  document.getElementById('judulFormArtikel').textContent = 'Tambah Artikel Kesehatan';
+  document.getElementById('btnBatalEdit').classList.add('d-none');
+  document.getElementById('infoGambarEdit').classList.add('d-none');
+}
+
+document.getElementById('formArtikel').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const editId = document.getElementById('edit_id_artikel').value;
+
+  // Gunakan FormData agar file gambar ikut terkirim
+  const formData = new FormData();
+  formData.append('id_penulis', user.id);
+  formData.append('id_kategori', document.getElementById('id_kategori').value);
+  formData.append('judul', document.getElementById('judul').value);
+  formData.append('isi', document.getElementById('isi').value);
+  formData.append('tautan_sumber', document.getElementById('tautan_sumber').value);
+  formData.append('status', document.getElementById('status').value);
+
+  const fileGambar = document.getElementById('gambar').files[0];
+  if (fileGambar) {
+    formData.append('gambar', fileGambar);
+  }
+
+  const url = editId ? `/api/artikel/${editId}` : '/api/artikel';
+  const method = editId ? 'PUT' : 'POST';
+
+  // PENTING: Jangan pasang header 'Content-Type': 'application/json' saat memakai FormData
+  const res = await fetch(url, {
+    method,
+    body: formData
+  });
+
+  if (res.ok) {
+    resetFormArtikel();
+    muatArtikel();
+  } else {
+    const errData = await res.json();
+    alert(errData.pesan || 'Gagal menyimpan artikel');
+  }
+});
 
   async function hapusArtikel(id) {
     if (!confirm('Hapus artikel ini?')) return;
@@ -135,8 +408,55 @@
     muatArtikel();
   }
 
+  // 4. Kelola Fasilitas Kesehatan
+  async function muatFaskes() {
+    const res = await fetch('/api/fasilitas');
+    const data = await res.json();
+    document.getElementById('tabelFaskes').innerHTML = data.map(f => `
+      <tr>
+        <td class="fw-semibold">${f.nama}</td>
+        <td>${f.jenis}</td>
+        <td class="small">${f.alamat}</td>
+        <td>${f.ada_igd ? '<span class="badge bg-danger">IGD</span>' : '-'}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="hapusFaskes(${f.id})">Hapus</button></td>
+      </tr>
+    `).join('');
+    muatRingkasan();
+  }
+
+  document.getElementById('formFaskes').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      nama: document.getElementById('faskes_nama').value,
+      jenis: document.getElementById('faskes_jenis').value,
+      alamat: document.getElementById('faskes_alamat').value,
+      garis_lintang: document.getElementById('faskes_lat').value,
+      garis_bujur: document.getElementById('faskes_lng').value,
+      telepon: document.getElementById('faskes_telepon').value,
+      jam_buka: document.getElementById('faskes_jam').value,
+      ada_igd: document.getElementById('faskes_igd').checked
+    };
+    const res = await fetch('/api/fasilitas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      e.target.reset();
+      muatFaskes();
+    }
+  });
+
+  async function hapusFaskes(id) {
+    if (!confirm('Hapus fasilitas ini?')) return;
+    await fetch(`/api/fasilitas/${id}`, { method: 'DELETE' });
+    muatFaskes();
+  }
+
+  // Jalankan saat halaman dibuka
   muatKategori();
   muatArtikel();
+  muatFaskes();
 </script>
 </body>
 </html>

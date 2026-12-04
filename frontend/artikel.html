@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Artikel Kesehatan — GWS.id</title>
     <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,20 +17,22 @@
 
             <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
                 <a href="index.html#beranda">Beranda</a>
-                <a href="artikel.html" class="active">Informasi Kesehatan</a>
                 <a href="index.html#layanan">Layanan</a>
                 <a href="index.html#tentang">Tentang</a>
+                <a href="artikel.html" class="active">Informasi Kesehatan</a>
             </nav>
 
             <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
                 <button type="button" class="btn-mental" id="btn-mental">Kesehatan Mental</button>
-                <button type="button" class="btn-outline" id="btn-login">Masuk</button>
-                <button type="button" class="btn-solid" id="btn-register">Daftar</button>
+                <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
+                    <a href="login.html" class="btn-outline text-decoration-none" id="btn-login">Masuk</a>
+                    <a href="masuk.html" class="btn-solid text-decoration-none" id="btn-register">Daftar</a>
+                </div>
             </div>
         </div>
     </header>
 
-  <main>
+    <main>
         <!-- Hero Banner Artikel -->
         <section class="article-hero text-center text-white">
             <div class="container">
@@ -44,96 +47,193 @@
         <!-- Daftar Kartu Artikel -->
         <section class="article-list-section py-5">
             <div class="container py-2">
-                <div class="row g-4 justify-content-center">
+                
+                <!-- Area Baca Detail Artikel Penuh (Muncul saat "Baca Selengkapnya" diklik) -->
+                <div id="detailArtikel" class="mb-5 d-none"></div>
 
-                    <!-- Kartu Artikel 1 -->
-                    <div class="col-md-6 col-lg-4">
-                        <article class="card article-card h-100 border-0">
-                            <div class="article-thumb-wrap position-relative">
-                                <!-- Ganti src dengan gambar artikelmu -->
-                                <img src="artikel-1.jpg" class="card-img-top article-thumb" alt="Abu Vulkanik di Indonesia dan Cara Melindungi Kesehatan">
-                                <img src="logo_gws.id.png" class="article-watermark" alt="GWS.id">
-                            </div>
-                            <div class="card-body d-flex flex-column p-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="article-date">
-                                        <i class="bi bi-calendar3 me-1"></i> 2026-09-07
-                                    </span>
-                                    <span class="article-category-badge">Kesehatan</span>
-                                </div>
-                                <h2 class="article-card-title fw-bold mb-2">
-                                    Abu Vulkanik di Indonesia dan Cara Melindungi Kesehatan
-                                </h2>
-                                <p class="article-card-excerpt mb-4">
-                                    Abu vulkanik dari erupsi gunung berapi di Indonesia dapat menyebabkan gangguan pernapasan dan iritasi mata jika tidak diantisipasi...
-                                </p>
-                                <a href="#" class="article-read-more mt-auto text-decoration-none fw-semibold">
-                                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
-                        </article>
+                <!-- Bar Pencarian & Filter Kategori -->
+                <div class="row g-3 justify-content-between align-items-center mb-4">
+                    <div class="col-md-5">
+                        <input type="text" id="cariArtikel" class="form-control rounded-pill px-4" placeholder="Cari judul atau topik artikel...">
                     </div>
-
-                    <!-- Kartu Artikel 2 -->
-                    <div class="col-md-6 col-lg-4">
-                        <article class="card article-card h-100 border-0">
-                            <div class="article-thumb-wrap position-relative">
-                                <img src="artikel-2.jpg" class="card-img-top article-thumb" alt="Peran Terapi Infus dalam Mendukung Kesehatan">
-                                <img src="logo_gws.id.png" class="article-watermark" alt="GWS.id">
-                            </div>
-                            <div class="card-body d-flex flex-column p-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="article-date">
-                                        <i class="bi bi-calendar3 me-1"></i> 2026-09-07
-                                    </span>
-                                    <span class="article-category-badge">Kesehatan</span>
-                                </div>
-                                <h2 class="article-card-title fw-bold mb-2">
-                                    Peran Terapi Infus dalam Mendukung Kesehatan
-                                </h2>
-                                <p class="article-card-excerpt mb-4">
-                                    Terapi infus atau IV infusion therapy merupakan salah satu metode pemberian cairan, elektrolit, obat-obatan, atau nutrisi secara langsung...
-                                </p>
-                                <a href="#" class="article-read-more mt-auto text-decoration-none fw-semibold">
-                                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
-                        </article>
+                    <div class="col-md-3">
+                        <select id="filterKategori" class="form-select rounded-pill px-4">
+                            <option value="semua">Semua Kategori</option>
+                        </select>
                     </div>
-
-                    <!-- Kartu Artikel 3 -->
-                    <div class="col-md-6 col-lg-4">
-                        <article class="card article-card h-100 border-0">
-                            <div class="article-thumb-wrap position-relative">
-                                <img src="artikel-3.jpg" class="card-img-top article-thumb" alt="Infus untuk Mengatasi Masalah Lambung">
-                                <img src="logo_gws.id.png" class="article-watermark" alt="GWS.id">
-                            </div>
-                            <div class="card-body d-flex flex-column p-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="article-date">
-                                        <i class="bi bi-calendar3 me-1"></i> 2026-09-07
-                                    </span>
-                                    <span class="article-category-badge">Kesehatan</span>
-                                </div>
-                                <h2 class="article-card-title fw-bold mb-2">
-                                    Infus untuk Mengatasi Masalah Lambung
-                                </h2>
-                                <p class="article-card-excerpt mb-4">
-                                    Masalah lambung dan gangguan pencernaan dapat menyebabkan berbagai keluhan, seperti mual muntah, nyeri perut, hingga kehilangan nafsu makan...
-                                </p>
-                                <a href="#" class="article-read-more mt-auto text-decoration-none fw-semibold">
-                                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-
                 </div>
+
+                <!-- Wadah Grid Kartu Artikel Dinamis dari Database -->
+                <div class="row g-4 justify-content-center" id="daftarArtikelContainer">
+                    <p class="text-center text-muted py-4">Memuat artikel kesehatan...</p>
+                </div>
+
             </div>
         </section>
     </main>
 
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-    <script src="platform.js"></script>    
+    <script src="platform.js"></script>
+
+    <script>
+        // 1. Sinkronisasi Navbar Login (Pengguna / Admin)
+        const userLogin = JSON.parse(localStorage.getItem('gws_user'));
+        const areaAuth = document.getElementById('areaAuthNavbar');
+        if (userLogin && areaAuth) {
+            if (userLogin.peran === 'admin') {
+                areaAuth.innerHTML = `
+                    <a href="admin.html" class="btn-solid text-decoration-none">Panel Admin</a>
+                    <button type="button" onclick="logoutUser()" class="btn-outline">Keluar</button>
+                `;
+            } else {
+                areaAuth.innerHTML = `
+                    <span class="fw-semibold text-success me-1">Halo, ${userLogin.nama}</span>
+                    <button type="button" onclick="logoutUser()" class="btn-outline">Keluar</button>
+                `;
+            }
+        }
+        function logoutUser() {
+            localStorage.removeItem('gws_user');
+            window.location.reload();
+        }
+
+        // 2. Muat Kategori & Artikel dari Database
+        let semuaArtikelTerbit = [];
+
+        async function muatKategori() {
+            try {
+                const res = await fetch('/api/kategori');
+                const data = await res.json();
+                const select = document.getElementById('filterKategori');
+                data.forEach(k => {
+                    select.innerHTML += `<option value="${k.id}">${k.nama}</option>`;
+                });
+            } catch (err) {
+                console.error('Gagal memuat kategori:', err);
+            }
+        }
+
+        async function muatArtikel() {
+            try {
+                const res = await fetch('/api/artikel');
+                const data = await res.json();
+                
+                // Hanya tampilkan artikel berstatus 'terbit'
+                semuaArtikelTerbit = data.filter(a => a.status === 'terbit');
+
+                // Cek jika dibuka dengan ?id=... dari halaman Beranda
+                const params = new URLSearchParams(window.location.search);
+                const idParam = params.get('id');
+                if (idParam) {
+                    bukaDetailArtikel(Number(idParam));
+                }
+
+                renderArtikel(semuaArtikelTerbit);
+            } catch (err) {
+                document.getElementById('daftarArtikelContainer').innerHTML =
+                    '<p class="text-center text-danger py-4">Gagal terhubung ke server untuk memuat artikel.</p>';
+            }
+        }
+
+        function renderArtikel(daftar) {
+            const container = document.getElementById('daftarArtikelContainer');
+            if (daftar.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted py-4">Belum ada artikel kesehatan yang diterbitkan.</p>';
+                return;
+            }
+
+            // Menggunakan persis struktur class HTML & desain kartu asli Anda
+            container.innerHTML = daftar.map((artikel, index) => {
+                const tanggal = new Date(artikel.dibuat_pada).toISOString().split('T')[0];
+                const ringkasan = artikel.isi.length > 130
+                    ? artikel.isi.substring(0, 130) + '...'
+                    : artikel.isi;
+                // Rotasi gambar fallback artikel-1.jpg s/d artikel-3.jpg jika belum ada kolom gambar
+                const gambarArtikel = artikel.gambar || 'artikel-1.jpg';
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card article-card h-100 border-0">
+                            <div class="article-thumb-wrap position-relative">
+                               <img src="${gambarArtikel}" class="card-img-top article-thumb" alt="${artikel.judul}">
+                                <img src="logo_gws.id.png" class="article-watermark" alt="GWS.id">
+                            </div>
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="article-date">
+                                        <i class="bi bi-calendar3 me-1"></i> ${tanggal}
+                                    </span>
+                                    <span class="article-category-badge">${artikel.nama_kategori}</span>
+                                </div>
+                                <h2 class="article-card-title fw-bold mb-2">
+                                    ${artikel.judul}
+                                </h2>
+                                <p class="article-card-excerpt mb-4">
+                                    ${ringkasan}
+                                </p>
+                                <a href="javascript:void(0)" onclick="bukaDetailArtikel(${artikel.id})" class="article-read-more mt-auto text-decoration-none fw-semibold">
+                                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function bukaDetailArtikel(id) {
+            const artikel = semuaArtikelTerbit.find(a => a.id === id);
+            const wadah = document.getElementById('detailArtikel');
+            if (!artikel) return;
+
+            const tanggal = new Date(artikel.dibuat_pada).toISOString().split('T')[0];
+            wadah.classList.remove('d-none');
+            wadah.innerHTML = `
+                <article class="card article-card border-0 p-4 p-md-5 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="article-category-badge">${artikel.nama_kategori}</span>
+                            <span class="article-date"><i class="bi bi-calendar3 me-1"></i> ${tanggal}</span>
+                        </div>
+                        <button type="button" onclick="tutupDetailArtikel()" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                            Tutup Artikel
+                        </button>
+                    </div>
+                    <h1 class="fw-bold mb-4">${artikel.judul}</h1>
+                    <div class="lh-lg mb-4" style="white-space: pre-line;">${artikel.isi}</div>
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="text-muted small">Sumber referensi medis:</span>
+                        <a href="${artikel.tautan_sumber}" target="_blank" class="article-read-more text-decoration-none fw-semibold">
+                            Kunjungi Sumber Asli <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+                </article>
+            `;
+            wadah.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function tutupDetailArtikel() {
+            document.getElementById('detailArtikel').classList.add('d-none');
+            window.history.replaceState({}, '', 'artikel.html');
+        }
+
+        function filterDaftarArtikel() {
+            const kataKunci = document.getElementById('cariArtikel').value.toLowerCase();
+            const kategoriId = document.getElementById('filterKategori').value;
+
+            const hasil = semuaArtikelTerbit.filter(a => {
+                const cocokTeks = a.judul.toLowerCase().includes(kataKunci) || a.isi.toLowerCase().includes(kataKunci);
+                const cocokKategori = kategoriId === 'semua' || String(a.id_kategori) === kategoriId;
+                return cocokTeks && cocokKategori;
+            });
+            renderArtikel(hasil);
+        }
+
+        document.getElementById('cariArtikel').addEventListener('input', filterDaftarArtikel);
+        document.getElementById('filterKategori').addEventListener('change', filterDaftarArtikel);
+
+        muatKategori();
+        muatArtikel();
+    </script>
 </body>
 </html>

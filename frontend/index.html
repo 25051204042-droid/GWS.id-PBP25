@@ -15,14 +15,10 @@
       </a>
 
       <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
-<<<<<<< HEAD
         <a href="index.html#beranda" class="active">Beranda</a>
-=======
-        <a href="#beranda" class="active">Beranda</a>
->>>>>>> c6e25de478a7eb7ca46263a2cec5931f16b28661
-        <a href="artikel.html">Informasi Kesehatan</a>
         <a href="#layanan">Layanan</a>
         <a href="#tentang">Tentang</a>
+        <a href="artikel.html">Informasi Kesehatan</a>
       </nav>
 
       <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
@@ -85,7 +81,7 @@
                 >
               </form>
 
-              <div class="popular-tags d-flex align-items-center flex-wrap gap-2">
+              <div class="popular-tags d-flex align-items-center flex-wrap gap-2 id="daftarArtikelBeranda">
                 <span class="popular-label text-uppercase me-1">Populer:</span>
                 <button type="button" class="topic-pill" data-topic="Kesehatan mental">Kesehatan mental</button>
                 <button type="button" class="topic-pill" data-topic="Gizi">Gizi</button>
@@ -140,6 +136,62 @@
             localStorage.removeItem('gws_user');
             window.location.reload();
         }
+
+        async function muatArtikelBeranda() {
+        const wadah = document.getElementById('daftarArtikelBeranda');
+        if (!wadah) return;
+
+        try {
+          const response = await fetch('/api/artikel');
+          const semuaArtikel = await response.json();
+
+          // Hanya tampilkan artikel yang statusnya 'terbit' (maksimal 3 atau 6 artikel terbaru)
+          const artikelTerbit = semuaArtikel
+          .filter(item => item.status === 'terbit')
+          .slice(0, 6);
+
+        if (artikelTerbit.length === 0) {
+        wadah.innerHTML = '<p class="text-center text-muted">Belum ada artikel kesehatan yang diterbitkan.</p>';
+        return;
+      }
+
+        wadah.innerHTML = artikelTerbit.map(artikel => {
+        // Potong isi artikel maksimal 110 karakter untuk ringkasan kartu
+          const ringkasan = artikel.isi.length > 110 
+            ? artikel.isi.substring(0, 110) + '...' 
+            : artikel.isi;
+
+          return `
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+              <div class="card-body d-flex flex-column p-4">
+                <div class="mb-2">
+                  <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-1">
+                    ${artikel.nama_kategori}
+                  </span>
+                </div>
+                <h5 class="card-title fw-bold text-dark mb-2">${artikel.judul}</h5>
+                <p class="card-text text-muted small flex-grow-1">${ringkasan}</p>
+                <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
+                  <a href="artikel.html?id=${artikel.id}" class="fw-semibold text-success text-decoration-none small">
+                    Baca selengkapnya <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <a href="${artikel.tautan_sumber}" target="_blank" class="text-muted small text-decoration-none" title="Sumber Medis">
+                    <i class="bi bi-link-45deg"></i> Sumber
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } catch (error) {
+      console.error('Gagal memuat artikel:', error);
+    }
+  }
+
+  // Panggil fungsi saat halaman beranda dibuka
+  muatArtikelBeranda();
     </script>
 </body>
 </html>
