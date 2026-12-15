@@ -7,14 +7,13 @@
   <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
-    <script src="app.js"></script>
+  <script src="app.js"></script>
 </head>
 <body class="bg-light">
 
 <header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
   <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
-    
-    <!-- KIRI: Logo + Label Panel Admin (ukuran huruf normal bawaan navbar) -->
+    <!-- KIRI: Logo + Label Panel Admin -->
     <div class="d-flex align-items-center gap-3">
       <a href="admin.html" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
         <img src="logo_gws.id.png" alt="logo" class="brand-logo">
@@ -22,70 +21,68 @@
       <span class="fw-semibold text-dark d-none d-sm-inline-block">Panel Admin</span>
     </div>
 
-    <!-- KANAN: Menu & Tombol dengan ukuran huruf normal (tanpa small / btn-sm) -->
+    <!-- KANAN: Menu & Tombol -->
     <div class="d-flex align-items-center gap-3">
       <nav class="nav-links d-none d-md-flex align-items-center m-0 p-0">
-        <a href="artikel.html" class="btn btn-lihat-web rounded-pill fw-semibold px-4">
+        <a href="index.html#beranda" class="btn btn-lihat-web rounded-pill fw-semibold px-4">
           <i class="bi bi-globe me-1"></i> Lihat Website
         </a>
       </nav>
-      
+
       <span id="namaAdmin" class="fw-semibold text-dark d-none d-md-inline-block"></span>
-      
+
       <button type="button" class="btn btn-danger fw-semibold rounded-pill px-4" onclick="logout()">Keluar</button>
     </div>
-
   </div>
 </header>
 
-<br>
-
-<div class="row g-3 mb-4">
-  <div class="col-md-4">
-    <div class="card stat-card shadow-sm">
-      <div class="card-body d-flex align-items-center justify-content-between p-4">
-        <div>
-          <div class="text-muted small fw-semibold">Total Pengguna Terdaftar</div>
-          <h3 class="fw-bold mb-0 mt-1" id="statPengguna">0</h3>
+<main class="container py-4 admin-panel">
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card stat-card shadow-sm">
+        <div class="card-body d-flex align-items-center justify-content-between p-4">
+          <div>
+            <div class="text-muted small fw-semibold">Total Pengguna Terdaftar</div>
+            <h3 class="fw-bold mb-0 mt-1" id="statPengguna">0</h3>
+          </div>
+          <div class="stat-icon bg-success bg-opacity-10 text-success">
+            <i class="bi bi-people-fill"></i>
+          </div>
         </div>
-        <div class="stat-icon bg-success bg-opacity-10 text-success">
-          <i class="bi bi-people-fill"></i>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat-card shadow-sm">
+        <div class="card-body d-flex align-items-center justify-content-between p-4">
+          <div>
+            <div class="text-muted small fw-semibold">Total Artikel Kesehatan</div>
+            <h3 class="fw-bold mb-0 mt-1" id="statArtikel">0</h3>
+          </div>
+          <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+            <i class="bi bi-journal-medical"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat-card shadow-sm">
+        <div class="card-body d-flex align-items-center justify-content-between p-4">
+          <div>
+            <div class="text-muted small fw-semibold">Fasilitas Kesehatan</div>
+            <h3 class="fw-bold mb-0 mt-1" id="statFaskes">0</h3>
+          </div>
+          <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+            <i class="bi bi-hospital-fill"></i>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-md-4">
-    <div class="card stat-card shadow-sm">
-      <div class="card-body d-flex align-items-center justify-content-between p-4">
-        <div>
-          <div class="text-muted small fw-semibold">Total Artikel Kesehatan</div>
-          <h3 class="fw-bold mb-0 mt-1" id="statArtikel">0</h3>
-        </div>
-        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
-          <i class="bi bi-journal-medical"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card stat-card shadow-sm">
-      <div class="card-body d-flex align-items-center justify-content-between p-4">
-        <div>
-          <div class="text-muted small fw-semibold">Fasilitas Kesehatan</div>
-          <h3 class="fw-bold mb-0 mt-1" id="statFaskes">0</h3>
-        </div>
-        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
-          <i class="bi bi-hospital-fill"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
   <!-- Navigasi Tab Admin -->
   <ul class="nav nav-tabs mb-3" id="adminTab" role="tablist">
     <li class="nav-item">
-      <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArtikel" type="button">Kelola Artikel & Kategori</button>
+      <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArtikel" type="button">Kelola Artikel &amp; Kategori</button>
     </li>
     <li class="nav-item">
       <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabFaskes" type="button">Fasilitas Kesehatan</button>
@@ -149,7 +146,7 @@
                   </select>
                 </div>
                 <button type="submit" class="btn btn-success w-100 fw-semibold">Simpan Artikel</button>
-              </form> 
+              </form>
             </div>
           </div>
         </div>
@@ -180,9 +177,13 @@
       <div class="row g-4">
         <div class="col-md-4">
           <div class="card shadow-sm">
-            <div class="card-header fw-bold bg-white">Tambah Fasilitas Kesehatan</div>
+            <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center">
+              <span id="judulFormFaskes">Tambah Fasilitas Kesehatan</span>
+              <span id="badgeModeFaskes" class="badge bg-success-subtle text-success d-none">Mode Edit</span>
+            </div>
             <div class="card-body">
               <form id="formFaskes">
+                <input type="hidden" id="idFaskesEdit" value="">
                 <div class="mb-2">
                   <label class="form-label small fw-semibold">Nama Fasilitas</label>
                   <input type="text" id="faskes_nama" class="form-control" placeholder="RSUD Dr. Soetomo" required>
@@ -197,7 +198,7 @@
                 </div>
                 <div class="mb-2">
                   <label class="form-label small fw-semibold">Alamat Lengkap</label>
-                  <textarea id="faskes_alamat" class="form-control" rows="2" required></textarea>
+                  <textarea id="faskes_alamat" class="form-control" rows="2" placeholder="Jl. Prof. Dr. Moestopo No. 6-8..." required></textarea>
                 </div>
                 <div class="row g-2 mb-2">
                   <div class="col-6">
@@ -210,7 +211,7 @@
                   </div>
                 </div>
                 <div class="mb-2">
-                  <label class="form-label small fw-semibold">Telepon & Jam Buka</label>
+                  <label class="form-label small fw-semibold">Telepon &amp; Jam Buka</label>
                   <input type="text" id="faskes_telepon" class="form-control mb-1" placeholder="No. Telepon (031-xxxx)">
                   <input type="text" id="faskes_jam" class="form-control" placeholder="Jam Buka (24 Jam / 08.00-16.00)">
                 </div>
@@ -218,7 +219,15 @@
                   <input class="form-check-input" type="checkbox" id="faskes_igd">
                   <label class="form-check-label small" for="faskes_igd">Tersedia Layanan IGD 24 Jam</label>
                 </div>
-                <button type="submit" class="btn btn-success w-100 fw-semibold">Simpan Fasilitas</button>
+
+                <div class="d-flex gap-2 mt-3">
+                  <button type="submit" id="btnSimpanFasilitas" class="btn btn-success fw-semibold flex-grow-1">
+                    Simpan Fasilitas
+                  </button>
+                  <button type="button" id="btnBatalEditFasilitas" onclick="resetFormFasilitas()" class="btn btn-outline-secondary d-none">
+                    Batal
+                  </button>
+                </div>
               </form>
             </div>
           </div>
@@ -267,7 +276,7 @@
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -285,6 +294,7 @@
   }
 
   let daftarArtikelCache = [];
+  let daftarFaskesCache = [];
 
   // 2. Muat Statistik & Daftar Pengguna
   async function muatRingkasan() {
@@ -337,8 +347,8 @@
         <td>${a.nama_kategori}</td>
         <td><span class="badge bg-${a.status === 'terbit' ? 'success' : 'secondary'}">${a.status}</span></td>
         <td class="text-nowrap">
-          <button class="btn btn-warning btn-sm" onclick="siapkanEditArtikel(${a.id})">Edit</button>
-          <button class="btn btn-danger btn-sm" onclick="hapusArtikel(${a.id})">Hapus</button>
+          <button type="button" class="btn btn-warning btn-sm" onclick="siapkanEditArtikel(${a.id})">Edit</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="hapusArtikel(${a.id})">Hapus</button>
         </td>
       </tr>
     `).join('');
@@ -346,62 +356,60 @@
   }
 
   function siapkanEditArtikel(id) {
-  const art = daftarArtikelCache.find(item => item.id === id);
-  if (!art) return;
-  document.getElementById('edit_id_artikel').value = art.id;
-  document.getElementById('judul').value = art.judul;
-  document.getElementById('id_kategori').value = art.id_kategori;
-  document.getElementById('isi').value = art.isi;
-  document.getElementById('tautan_sumber').value = art.tautan_sumber;
-  document.getElementById('status').value = art.status;
-  document.getElementById('judulFormArtikel').textContent = 'Edit Artikel';
-  document.getElementById('btnBatalEdit').classList.remove('d-none');
-  document.getElementById('infoGambarEdit').classList.remove('d-none');
-}
-
-function resetFormArtikel() {
-  document.getElementById('formArtikel').reset();
-  document.getElementById('edit_id_artikel').value = '';
-  document.getElementById('judulFormArtikel').textContent = 'Tambah Artikel Kesehatan';
-  document.getElementById('btnBatalEdit').classList.add('d-none');
-  document.getElementById('infoGambarEdit').classList.add('d-none');
-}
-
-document.getElementById('formArtikel').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const editId = document.getElementById('edit_id_artikel').value;
-
-  // Gunakan FormData agar file gambar ikut terkirim
-  const formData = new FormData();
-  formData.append('id_penulis', user.id);
-  formData.append('id_kategori', document.getElementById('id_kategori').value);
-  formData.append('judul', document.getElementById('judul').value);
-  formData.append('isi', document.getElementById('isi').value);
-  formData.append('tautan_sumber', document.getElementById('tautan_sumber').value);
-  formData.append('status', document.getElementById('status').value);
-
-  const fileGambar = document.getElementById('gambar').files[0];
-  if (fileGambar) {
-    formData.append('gambar', fileGambar);
+    const art = daftarArtikelCache.find(item => item.id === id);
+    if (!art) return;
+    document.getElementById('edit_id_artikel').value = art.id;
+    document.getElementById('judul').value = art.judul;
+    document.getElementById('id_kategori').value = art.id_kategori;
+    document.getElementById('isi').value = art.isi;
+    document.getElementById('tautan_sumber').value = art.tautan_sumber;
+    document.getElementById('status').value = art.status;
+    document.getElementById('judulFormArtikel').textContent = 'Edit Artikel';
+    document.getElementById('btnBatalEdit').classList.remove('d-none');
+    document.getElementById('infoGambarEdit').classList.remove('d-none');
   }
 
-  const url = editId ? `/api/artikel/${editId}` : '/api/artikel';
-  const method = editId ? 'PUT' : 'POST';
+  function resetFormArtikel() {
+    document.getElementById('formArtikel').reset();
+    document.getElementById('edit_id_artikel').value = '';
+    document.getElementById('judulFormArtikel').textContent = 'Tambah Artikel Kesehatan';
+    document.getElementById('btnBatalEdit').classList.add('d-none');
+    document.getElementById('infoGambarEdit').classList.add('d-none');
+  }
 
-  // PENTING: Jangan pasang header 'Content-Type': 'application/json' saat memakai FormData
-  const res = await fetch(url, {
-    method,
-    body: formData
+  document.getElementById('formArtikel').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('edit_id_artikel').value;
+
+    const formData = new FormData();
+    formData.append('id_penulis', user.id);
+    formData.append('id_kategori', document.getElementById('id_kategori').value);
+    formData.append('judul', document.getElementById('judul').value);
+    formData.append('isi', document.getElementById('isi').value);
+    formData.append('tautan_sumber', document.getElementById('tautan_sumber').value);
+    formData.append('status', document.getElementById('status').value);
+
+    const fileGambar = document.getElementById('gambar').files[0];
+    if (fileGambar) {
+      formData.append('gambar', fileGambar);
+    }
+
+    const url = editId ? `/api/artikel/${editId}` : '/api/artikel';
+    const method = editId ? 'PUT' : 'POST';
+
+    const res = await fetch(url, {
+      method,
+      body: formData
+    });
+
+    if (res.ok) {
+      resetFormArtikel();
+      muatArtikel();
+    } else {
+      const errData = await res.json();
+      alert(errData.pesan || 'Gagal menyimpan artikel');
+    }
   });
-
-  if (res.ok) {
-    resetFormArtikel();
-    muatArtikel();
-  } else {
-    const errData = await res.json();
-    alert(errData.pesan || 'Gagal menyimpan artikel');
-  }
-});
 
   async function hapusArtikel(id) {
     if (!confirm('Hapus artikel ini?')) return;
@@ -409,24 +417,61 @@ document.getElementById('formArtikel').addEventListener('submit', async (e) => {
     muatArtikel();
   }
 
-  // 4. Kelola Fasilitas Kesehatan
+  // 4. Kelola Fasilitas Kesehatan (Tambah, Edit, Hapus)
   async function muatFaskes() {
     const res = await fetch('/api/fasilitas');
-    const data = await res.json();
-    document.getElementById('tabelFaskes').innerHTML = data.map(f => `
+    daftarFaskesCache = await res.json();
+
+    document.getElementById('tabelFaskes').innerHTML = daftarFaskesCache.map(f => `
       <tr>
         <td class="fw-semibold">${f.nama}</td>
         <td>${f.jenis}</td>
         <td class="small">${f.alamat}</td>
         <td>${f.ada_igd ? '<span class="badge bg-danger">IGD</span>' : '-'}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="hapusFaskes(${f.id})">Hapus</button></td>
+        <td>
+          <div class="aksi-faskes-group">
+            <button type="button" class="btn-edit-faskes" onclick="siapkanEditFaskes(${f.id})">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="hapusFaskes(${f.id})">Hapus</button>
+          </div>
+        </td>
       </tr>
     `).join('');
     muatRingkasan();
   }
 
+  function siapkanEditFaskes(id) {
+    const faskes = daftarFaskesCache.find(item => Number(item.id) === Number(id));
+    if (!faskes) return;
+
+    document.getElementById('idFaskesEdit').value = faskes.id;
+    document.getElementById('faskes_nama').value = faskes.nama || '';
+    document.getElementById('faskes_jenis').value = faskes.jenis || 'Rumah Sakit';
+    document.getElementById('faskes_alamat').value = faskes.alamat || '';
+    document.getElementById('faskes_lat').value = faskes.garis_lintang ?? '';
+    document.getElementById('faskes_lng').value = faskes.garis_bujur ?? '';
+    document.getElementById('faskes_telepon').value = faskes.telepon || '';
+    document.getElementById('faskes_jam').value = faskes.jam_buka || '';
+    document.getElementById('faskes_igd').checked = Boolean(faskes.ada_igd);
+
+    document.getElementById('judulFormFaskes').textContent = 'Edit Fasilitas Kesehatan';
+    document.getElementById('badgeModeFaskes').classList.remove('d-none');
+    document.getElementById('btnSimpanFasilitas').textContent = 'Perbarui Fasilitas';
+    document.getElementById('btnBatalEditFasilitas').classList.remove('d-none');
+    document.getElementById('faskes_nama').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetFormFasilitas() {
+    document.getElementById('formFaskes').reset();
+    document.getElementById('idFaskesEdit').value = '';
+    document.getElementById('judulFormFaskes').textContent = 'Tambah Fasilitas Kesehatan';
+    document.getElementById('badgeModeFaskes').classList.add('d-none');
+    document.getElementById('btnSimpanFasilitas').textContent = 'Simpan Fasilitas';
+    document.getElementById('btnBatalEditFasilitas').classList.add('d-none');
+  }
+
   document.getElementById('formFaskes').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const editId = document.getElementById('idFaskesEdit').value;
     const payload = {
       nama: document.getElementById('faskes_nama').value,
       jenis: document.getElementById('faskes_jenis').value,
@@ -437,14 +482,22 @@ document.getElementById('formArtikel').addEventListener('submit', async (e) => {
       jam_buka: document.getElementById('faskes_jam').value,
       ada_igd: document.getElementById('faskes_igd').checked
     };
-    const res = await fetch('/api/fasilitas', {
-      method: 'POST',
+
+    const url = editId ? `/api/fasilitas/${editId}` : '/api/fasilitas';
+    const method = editId ? 'PUT' : 'POST';
+
+    const res = await fetch(url, {
+      method,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
+
     if (res.ok) {
-      e.target.reset();
+      resetFormFasilitas();
       muatFaskes();
+    } else {
+      const errData = await res.json().catch(() => ({}));
+      alert(errData.pesan || 'Gagal menyimpan data fasilitas kesehatan');
     }
   });
 

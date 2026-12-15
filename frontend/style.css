@@ -153,7 +153,7 @@ input[type="date"].form-control-custom {
   color: var(--body);
 }
 
-/* Navbar Ramping */
+/* Navbar Proporsional */
 .navbar.sticky-top {
   z-index: 1030;
 }
@@ -831,15 +831,18 @@ body.high-contrast .article-date {
 
 /* Card & Form Admin */
 .admin-panel .card {
-  border: none;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
 }
 
 .admin-panel .card-header {
+  background-color: var(--white);
   border-bottom: 1px solid #edf2f1;
   border-radius: 16px 16px 0 0 !important;
   padding: 1rem 1.25rem;
   color: var(--gws-navy);
+  font-weight: 700;
 }
 
 .form-control,
@@ -871,17 +874,61 @@ body.high-contrast .article-date {
   color: var(--white);
 }
 
-/* Tabel Data */
+/* Tabel Data Admin & Perapihan Kolom */
+.admin-panel .table-responsive {
+  overflow-x: auto;
+}
+
 .table thead th {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: #627d98;
   border-bottom-width: 1px;
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
 .table tbody td {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  color: var(--body);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.admin-panel .table tbody td:nth-child(1) {
+  white-space: normal;
+  min-width: 170px;
+}
+
+.admin-panel .table tbody td:nth-child(3) {
+  white-space: normal;
+  min-width: 240px;
+}
+
+.aksi-faskes-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+
+.btn-edit-faskes {
+  background-color: var(--yellow);
+  color: var(--black);
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-edit-faskes:hover {
+  background-color: var(--yellow-deep);
+  color: var(--black);
+  transform: translateY(-1px);
 }
 
 .btn-lihat-web {

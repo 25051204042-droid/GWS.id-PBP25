@@ -184,7 +184,7 @@ app.post('/api/kategori', wajibAdmin, async (req, res) => {
   }
 });
 
-// 6. KELOLA FASILITAS KESEHATAN (GET, POST, DELETE)
+// 6. KELOLA FASILITAS KESEHATAN (GET, POST, PUT, DELETE)
 app.get('/api/fasilitas', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
   res.json(rows);
@@ -203,12 +203,30 @@ app.post('/api/fasilitas', wajibAdmin, async (req, res) => {
   }
 });
 
+app.put('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
+  const { nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd } = req.body;
+  try {
+    const [result] = await db.execute(
+      `UPDATE fasilitas_kesehatan
+       SET nama = ?, jenis = ?, alamat = ?, garis_lintang = ?, garis_bujur = ?, telepon = ?, jam_buka = ?, ada_igd = ?
+       WHERE id = ?`,
+      [nama, jenis, alamat, garis_lintang || 0, garis_bujur || 0, telepon || '', jam_buka || '', ada_igd ? 1 : 0, req.params.id]
+    );
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ pesan: 'Fasilitas kesehatan tidak ditemukan' });
+    }
+    res.json({ pesan: 'Fasilitas kesehatan berhasil diperbarui' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal memperbarui fasilitas: ' + err.message });
+  }
+});
+
 app.delete('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   await db.execute('DELETE FROM fasilitas_kesehatan WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Fasilitas kesehatan dihapus' });
 });
 
-// 7. DATA PENGGUNA & REKAP SKRINING MENTAL UNTUK ADMIN 
+// 7. DATA PENGGUNA & REKAP SKRINING MENTAL UNTUK ADMIN
 app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
   try {
     const [[{ total_pengguna }]] = await db.query('SELECT COUNT(*) AS total_pengguna FROM pengguna');
