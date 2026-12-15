@@ -544,6 +544,110 @@ input[type="date"].form-control-custom {
   transform: translateX(4px);
 }
 
+.mental-section {
+  background: linear-gradient(135deg, var(--bluish-green) 0%, #00826b 50%, var(--blue) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.mental-section::before {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  top: -160px; right: -120px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mental-section .container { position: relative; z-index: 1; }
+
+.mental-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+}
+.mental-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.mental-desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+}
+.mental-disclaimer {
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 540px;
+}
+
+.mental-btn-primary {
+  background-color: var(--yellow);
+  color: var(--black);
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.mental-btn-primary:hover {
+  background-color: var(--yellow-deep);
+  border-color: var(--yellow-deep);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+.mental-btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.mental-btn-secondary:hover {
+  background-color: var(--white);
+  color: var(--blue-dark);
+}
+.mental-btn-primary:focus-visible,
+.mental-btn-secondary:focus-visible,
+.mental-code-pill:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.mental-card { border: 1px solid rgba(255, 255, 255, 0.4); }
+.mental-card-header {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--bluish-green);
+  border-color: var(--border) !important;
+}
+.mental-step-num {
+  width: 42px; height: 42px;
+  background-color: var(--surface-soft);
+  color: var(--bluish-green);
+  font-size: 0.9rem;
+}
+.mental-item-title { color: var(--blue-dark); }
+
+.mental-help-box {
+  background-color: #fff4ec;
+  border: 1px solid rgba(213, 94, 0, 0.3);
+}
+.mental-code-pill {
+  background-color: var(--vermilion);
+  color: var(--white);
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  transition: background-color .2s ease;
+}
+.mental-code-pill:hover { background-color: #b34d00; color: var(--white); }
+
+body.high-contrast .mental-section { background: var(--black); }
+body.high-contrast .mental-kicker { color: var(--yellow); }
+
+@media (max-width: 575.98px) {
+  .mental-card { padding: 1.5rem !important; }
+}
+
+
 /* Dukungan High Contrast Mode */
 body.high-contrast .article-hero {
   background: var(--black);
