@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasilitas Kesehatan — GWS.id</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
+        <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+    <a href="index.html" class="navbar-brand brand m-0 p-0"><img src="logo_gws.id.png" alt="GWS.id" class="brand-logo"></a>
+    <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0"><a href="index.html#beranda">Beranda</a><a href="index.html#layanan">Layanan</a><a href="index.html#tentang">Tentang</a><a href="artikel.html">Informasi Kesehatan</a><a href="faskes.html" class="active">Faskes</a></nav>
+    <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
+      <a href="mental.html" class="btn-mental text-decoration-none">Kesehatan Mental</a>
+      <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
+        <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
+        <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="py-5"><div class="container">
+  <h1 class="fw-bold">Fasilitas Kesehatan Terdekat</h1>
+  <p class="text-muted">Cari rumah sakit, puskesmas, klinik, atau apotek. Gunakan lokasi Anda untuk mengurutkan berdasarkan jarak.</p>
+  <div class="row g-3 mb-4">
+    <div class="col-md-5"><input id="cari" class="form-control rounded-pill px-4" placeholder="Cari nama atau alamat..."></div>
+    <div class="col-md-3"><select id="jenis" class="form-select rounded-pill px-4"><option value="">Semua jenis</option></select></div>
+    <div class="col-md-2 d-flex align-items-center"><div class="form-check"><input type="checkbox" id="igd" class="form-check-input"><label for="igd" class="form-check-label">Ada IGD</label></div></div>
+    <div class="col-md-2"><button id="btnLokasi" class="btn btn-outline-success rounded-pill w-100">Lokasi saya</button></div>
+  </div>
+  <div id="daftar" class="row g-4"></div>
+</div></section>
+</main>
+<footer class="bg-dark text-white-50 py-4 mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
+    <span>&copy; 2026 GWS.id &mdash; Layanan Kesehatan Inklusif</span>
+    <span>Informasi di situs ini bukan pengganti diagnosis dokter. Darurat: <a href="tel:119" class="text-white">119</a> / <a href="tel:112" class="text-white">112</a></span>
+  </div>
+</footer>
+<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+let data=[],posisi=null;
+function jarak(a,b,c,d){const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function render(){
+  const q=cari.value.toLowerCase(),j=jenis.value;
+  let L=data.filter(f=>(!q||(f.nama+' '+f.alamat).toLowerCase().includes(q))&&(!j||f.jenis===j)&&(!igd.checked||f.ada_igd));
+  if(posisi){L=L.map(f=>({...f,km:jarak(posisi.lat,posisi.lng,+f.garis_lintang,+f.garis_bujur)})).sort((a,b)=>a.km-b.km);}
+  daftar.innerHTML=L.length?L.map(f=>`<div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body">
+    <span class="badge bg-success-subtle text-success rounded-pill">${esc(f.jenis)}</span>${f.ada_igd?' <span class="badge bg-danger rounded-pill">IGD</span>':''}
+    <h5 class="fw-bold mt-2">${esc(f.nama)}</h5><p class="small text-muted mb-1">${esc(f.alamat)}</p>
+    <p class="small mb-1">Jam: ${esc(f.jam_buka)||'-'}</p>${f.km!==undefined?`<p class="small mb-1">±${f.km.toFixed(1)} km dari Anda</p>`:''}
+    <div class="d-flex gap-2 mt-3">${f.telepon?`<a class="btn btn-sm btn-success rounded-pill" href="tel:${esc(f.telepon)}">Telepon</a>`:''}
+    <a class="btn btn-sm btn-outline-secondary rounded-pill" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${f.garis_lintang},${f.garis_bujur}">Peta</a></div>
+  </div></div></div>`).join(''):'<p class="text-center text-muted">Tidak ada fasilitas yang cocok.</p>';
+}
+fetch('/api/fasilitas').then(r=>r.json()).then(d=>{data=d;[...new Set(d.map(f=>f.jenis))].forEach(x=>jenis.innerHTML+=`<option>${esc(x)}</option>`);render();}).catch(()=>daftar.innerHTML='<p class="text-danger text-center">Gagal memuat data.</p>');
+[cari,jenis,igd].forEach(e=>e.addEventListener('input',render));
+btnLokasi.onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{posisi={lat:p.coords.latitude,lng:p.coords.longitude};render();},()=>alert('Izin lokasi ditolak.'));
+</script>
+</body></html>

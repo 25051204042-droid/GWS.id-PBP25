@@ -7,6 +7,15 @@ const db = require('./database');
 const app = express();
 
 app.use(express.json());
+
+// MIDDLEWARE ADMIN (sementara: header x-user-id dicek ke database)
+async function wajibAdmin(req, res, next) {
+  const id = req.header('x-user-id');
+  if (!id) return res.status(401).json({ pesan: 'Harus login' });
+  const [rows] = await db.query('SELECT peran FROM pengguna WHERE id = ?', [id]);
+  if (!rows.length || rows[0].peran !== 'admin') return res.status(403).json({ pesan: 'Khusus admin' });
+  next();
+}
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 // KONFIGURASI PENYIMPANAN GAMBAR UPLOAD
@@ -120,7 +129,7 @@ app.get('/api/artikel', async (req, res) => {
 });
 
 // TAMBAH ARTIKEL BARU + GAMBAR
-app.post('/api/artikel', upload.single('gambar'), async (req, res) => {
+app.post('/api/artikel', wajibAdmin, upload.single('gambar'), async (req, res) => {
   const { id_penulis, id_kategori, judul, isi, tautan_sumber, status } = req.body;
   const pathGambar = req.file ? `uploads/${req.file.filename}` : 'artikel-1.jpg';
 
@@ -136,7 +145,7 @@ app.post('/api/artikel', upload.single('gambar'), async (req, res) => {
 });
 
 // EDIT ARTIKEL + OPSIONAL GANTI GAMBAR
-app.put('/api/artikel/:id', upload.single('gambar'), async (req, res) => {
+app.put('/api/artikel/:id', wajibAdmin, upload.single('gambar'), async (req, res) => {
   const { id_kategori, judul, isi, tautan_sumber, status } = req.body;
 
   try {
@@ -158,13 +167,13 @@ app.put('/api/artikel/:id', upload.single('gambar'), async (req, res) => {
   }
 });
 
-app.delete('/api/artikel/:id', async (req, res) => {
+app.delete('/api/artikel/:id', wajibAdmin, async (req, res) => {
   await db.execute('DELETE FROM artikel WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Artikel dihapus' });
 });
 
 // 5. TAMBAH KATEGORI BARU
-app.post('/api/kategori', async (req, res) => {
+app.post('/api/kategori', wajibAdmin, async (req, res) => {
   const { nama } = req.body;
   if (!nama) return res.status(400).json({ pesan: 'Nama kategori wajib diisi' });
   try {
@@ -181,7 +190,7 @@ app.get('/api/fasilitas', async (req, res) => {
   res.json(rows);
 });
 
-app.post('/api/fasilitas', async (req, res) => {
+app.post('/api/fasilitas', wajibAdmin, async (req, res) => {
   const { nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd } = req.body;
   try {
     await db.execute(
@@ -194,13 +203,13 @@ app.post('/api/fasilitas', async (req, res) => {
   }
 });
 
-app.delete('/api/fasilitas/:id', async (req, res) => {
+app.delete('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   await db.execute('DELETE FROM fasilitas_kesehatan WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Fasilitas kesehatan dihapus' });
 });
 
 // 7. DATA PENGGUNA & REKAP SKRINING MENTAL UNTUK ADMIN 
-app.get('/api/admin/ringkasan', async (req, res) => {
+app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
   try {
     const [[{ total_pengguna }]] = await db.query('SELECT COUNT(*) AS total_pengguna FROM pengguna');
     const [[{ total_artikel }]] = await db.query('SELECT COUNT(*) AS total_artikel FROM artikel');
@@ -210,6 +219,46 @@ app.get('/api/admin/ringkasan', async (req, res) => {
   } catch (err) {
     res.status(500).json({ pesan: 'Gagal memuat ringkasan' });
   }
+});
+
+// 8. PROFIL MEDIS PENGGUNA
+app.get('/api/profil/:id', async (req, res) => {
+  if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+  const [rows] = await db.query(
+    `SELECT p.id, p.nama, p.username, p.email, p.telepon, m.tanggal_lahir, m.jenis_kelamin,
+            m.alergi, m.riwayat_penyakit, m.obat_obatan, m.kontak_darurat
+     FROM pengguna p LEFT JOIN profil_medis m ON m.id_pengguna = p.id WHERE p.id = ?`, [req.params.id]);
+  if (!rows.length) return res.status(404).json({ pesan: 'Pengguna tidak ditemukan' });
+  res.json(rows[0]);
+});
+
+app.put('/api/profil/:id', async (req, res) => {
+  if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+  const { nama, telepon, tanggal_lahir, jenis_kelamin, alergi, riwayat_penyakit, obat_obatan, kontak_darurat } = req.body;
+  try {
+    await db.execute('UPDATE pengguna SET nama=?, telepon=? WHERE id=?', [nama, telepon || '', req.params.id]);
+    await db.execute(
+      `UPDATE profil_medis SET tanggal_lahir=?, jenis_kelamin=?, alergi=?, riwayat_penyakit=?, obat_obatan=?, kontak_darurat=? WHERE id_pengguna=?`,
+      [tanggal_lahir || null, jenis_kelamin || '', alergi || '', riwayat_penyakit || '', obat_obatan || '', kontak_darurat || '', req.params.id]);
+    res.json({ pesan: 'Profil diperbarui' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal memperbarui profil: ' + err.message });
+  }
+});
+
+// 9. SKRINING KESEHATAN MENTAL (PHQ-9)
+app.post('/api/skrining', async (req, res) => {
+  const id = req.header('x-user-id');
+  const { skor, tingkat } = req.body;
+  if (!id) return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
+  await db.execute('INSERT INTO skrining_mental (id_pengguna, skor, tingkat) VALUES (?, ?, ?)', [id, skor, tingkat]);
+  res.status(201).json({ pesan: 'Hasil skrining disimpan' });
+});
+
+app.get('/api/skrining/:idPengguna', async (req, res) => {
+  if (req.header('x-user-id') !== String(req.params.idPengguna)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+  const [rows] = await db.query('SELECT * FROM skrining_mental WHERE id_pengguna = ? ORDER BY dibuat_pada DESC LIMIT 10', [req.params.idPengguna]);
+  res.json(rows);
 });
 
 app.listen(3000, () => console.log('Port 3000 aktif'));

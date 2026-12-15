@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     info: "artikel.html",
     login: "login.html",
     register: "masuk.html",
-    mental: ""
+    mental: "mental.html"
   };
 
   function bindNavigation(id, targetUrl) {
