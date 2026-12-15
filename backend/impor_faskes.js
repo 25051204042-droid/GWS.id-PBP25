@@ -1,0 +1,112 @@
+const fs = require('fs');
+
+const [, , berkas, ...opsi] = process.argv;
+const DRY = opsi.includes('--dry');
+const RESET = opsi.includes('--reset');
+if (!berkas) {
+  console.log('Pemakaian: node backend/impor-faskes.js <file.csv> [--dry] [--reset]');
+  process.exit(1);
+}
+
+const ALIAS = {
+  nama: ['nama', 'namafaskes', 'namarumahsakit', 'namafasilitas', 'name', 'rumahsakit', 'faskes'],
+  jenis: ['jenis', 'jenisfaskes', 'tipe', 'type', 'amenity', 'kategori'],
+  alamat: ['alamat', 'address', 'alamatlengkap', 'addrfull'],
+  garis_lintang: ['lintang', 'garislintang', 'latitude', 'lat', 'y'],
+  garis_bujur: ['bujur', 'garisbujur', 'longitude', 'lon', 'lng', 'long', 'x'],
+  telepon: ['telepon', 'telp', 'notelp', 'nomortelepon', 'phone', 'tel', 'kontak'],
+  jam_buka: ['jambuka', 'jamoperasional', 'openinghours', 'jam'],
+  ada_igd: ['adaigd', 'igd', 'emergency', 'gawatdarurat']
+};
+
+function parseCSV(teks) {
+  teks = teks.replace(/^\uFEFF/, '');
+  const baris1 = teks.split(/\r?\n/, 1)[0];
+  const pemisah = (baris1.match(/;/g) || []).length > (baris1.match(/,/g) || []).length ? ';' : ',';
+  const hasil = [];
+  let baris = [], sel = '', kutip = false;
+  for (let i = 0; i < teks.length; i++) {
+    const c = teks[i];
+    if (kutip) {
+      if (c === '"' && teks[i + 1] === '"') { sel += '"'; i++; }
+      else if (c === '"') kutip = false;
+      else sel += c;
+    } else if (c === '"') kutip = true;
+    else if (c === pemisah) { baris.push(sel); sel = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && teks[i + 1] === '\n') i++;
+      baris.push(sel); sel = '';
+      if (baris.some(x => x.trim() !== '')) hasil.push(baris);
+      baris = [];
+    } else sel += c;
+  }
+  baris.push(sel);
+  if (baris.some(x => x.trim() !== '')) hasil.push(baris);
+  return hasil;
+}
+
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const angka = v => {
+  if (v === undefined || v === null || String(v).trim() === '') return null;
+  const n = Number(String(v).trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+};
+const bool = v => /^(1|ya|y|true|ada|yes)$/i.test(String(v || '').trim());
+
+function petakanKolom(header) {
+  const peta = {};
+  header.forEach((h, i) => {
+    const k = norm(h);
+    for (const [tujuan, daftar] of Object.entries(ALIAS)) {
+      if (peta[tujuan] === undefined && daftar.includes(k)) peta[tujuan] = i;
+    }
+  });
+  return peta;
+}
+
+async function main() {
+  const baris = parseCSV(fs.readFileSync(berkas, 'utf8'));
+  if (baris.length < 2) throw new Error('CSV kosong atau tidak punya baris data.');
+  const peta = petakanKolom(baris[0]);
+  if (peta.nama === undefined) throw new Error('Kolom nama tidak ditemukan. Header CSV: ' + baris[0].join(' | '));
+  console.log('Pemetaan kolom:', Object.fromEntries(Object.entries(peta).map(([k, i]) => [k, baris[0][i]])));
+
+  const data = [];
+  let dilewati = 0;
+  for (const r of baris.slice(1)) {
+    const ambil = k => (peta[k] === undefined ? '' : (r[peta[k]] || '').trim());
+    const nama = ambil('nama');
+    if (!nama) { dilewati++; continue; }
+    const lat = angka(ambil('garis_lintang'));
+    const lng = angka(ambil('garis_bujur'));
+    const koordinatValid = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+    const jenis = ambil('jenis') || 'Fasilitas';
+    data.push([
+      nama.slice(0, 150),
+      jenis.slice(0, 50),
+      ambil('alamat').slice(0, 255),
+      koordinatValid ? lat : 0,
+      koordinatValid ? lng : 0,
+      ambil('telepon').slice(0, 30),
+      ambil('jam_buka').slice(0, 80),
+      peta.ada_igd !== undefined ? (bool(ambil('ada_igd')) ? 1 : 0) : (/rumah\s*sakit|^rs\b|hospital/i.test(jenis + ' ' + nama) ? 1 : 0)
+    ]);
+  }
+  console.log(`Terbaca ${data.length} baris valid, ${dilewati} dilewati (nama kosong).`);
+  console.log('Contoh:', data.slice(0, 3));
+  if (DRY) return console.log('Mode --dry: tidak ada data yang ditulis.');
+
+  const db = require('./database');
+  if (RESET) { await db.query('DELETE FROM fasilitas_kesehatan'); console.log('Tabel dikosongkan.'); }
+  const KOLOM = 'nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd';
+  let masuk = 0;
+  for (let i = 0; i < data.length; i += 500) {
+    const potong = data.slice(i, i + 500);
+    await db.query(`INSERT INTO fasilitas_kesehatan (${KOLOM}) VALUES ?`, [potong]);
+    masuk += potong.length;
+  }
+  console.log(`Selesai: ${masuk} fasilitas diimpor.`);
+  process.exit(0);
+}
+
+main().catch(e => { console.error('Gagal:', e.message); process.exit(1); });
