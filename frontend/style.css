@@ -32,7 +32,7 @@ body.high-contrast {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 112px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -153,31 +153,34 @@ input[type="date"].form-control-custom {
   color: var(--body);
 }
 
-/* Navbar */
-.nav-inner {
-  min-height: 60px;
-}
-
+/* Navbar Ramping */
 .navbar.sticky-top {
   z-index: 1030;
 }
 
+.nav-inner {
+  min-height: 64px;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
 .brand-logo {
-  height: 100px;
+  height: 70px;
   width: auto;
-  max-width: 240px;
+  max-width: 205px;
   object-fit: contain;
 }
 
 .nav-links {
-  gap: 2.1rem;
+  gap: 1.75rem;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--body);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav-links a.active,
@@ -191,9 +194,10 @@ input[type="date"].form-control-custom {
   color: var(--blue-dark);
   border: 1px solid rgba(0, 114, 178, 0.35);
   border-radius: 999px;
-  padding: 0.62rem 1.15rem;
-  font-size: 0.88rem;
+  padding: 0.54rem 1.05rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .btn-mental:hover {
@@ -207,9 +211,10 @@ input[type="date"].form-control-custom {
   color: var(--blue-dark);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.62rem 1.15rem;
-  font-size: 0.88rem;
+  padding: 0.54rem 1.05rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .btn-outline:hover {
@@ -222,9 +227,10 @@ input[type="date"].form-control-custom {
   color: var(--black);
   border: none;
   border-radius: 10px;
-  padding: 0.62rem 1.2rem;
-  font-size: 0.88rem;
+  padding: 0.54rem 1.1rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .btn-solid:hover {
@@ -890,6 +896,7 @@ body.high-contrast .article-date {
   background: linear-gradient(90deg, #008a60 0%, #0b649f 100%) !important;
   border-color: transparent !important;
 }
+
 .mandiri-section {
   background-color: #f8fafc;
   border-top: 1px solid rgba(203, 213, 225, 0.45);
@@ -978,7 +985,7 @@ body.high-contrast .mandiri-feature-card {
   font-size: 0.82rem;
 }
 
-/* Emergency Call Strip - Selaras Biru Terang */
+/* Emergency Call Strip */
 .emergency-strip {
   background-color: var(--blue-dark);
   background-image: none;
@@ -992,6 +999,6 @@ body.high-contrast .emergency-strip {
 
 @media (max-width: 767.98px) {
   .site-footer {
-    padding-bottom: 8.5rem; /* Ruang lebih tinggi di HP karena strip darurat 2 baris */
+    padding-bottom: 8.5rem;
   }
 }
