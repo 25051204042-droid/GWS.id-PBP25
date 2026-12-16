@@ -304,8 +304,16 @@ app.post('/api/skrining', async (req, res) => {
   const id = req.header('x-user-id');
   const { skor, tingkat } = req.body;
   if (!id) return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
-  await db.execute('INSERT INTO skrining_mental (id_pengguna, skor, tingkat) VALUES (?, ?, ?)', [id, skor, tingkat]);
-  res.status(201).json({ pesan: 'Hasil skrining disimpan' });
+  try {
+    const [cek] = await db.query('SELECT id FROM pengguna WHERE id = ?', [id]);
+    if (!cek.length) return res.status(401).json({ pesan: 'Akun tidak ditemukan di database. Keluar lalu masuk kembali.' });
+    await db.execute('INSERT INTO skrining_mental (id_pengguna, skor, tingkat) VALUES (?, ?, ?)', [id, Number(skor), tingkat]);
+    console.log('Skrining tersimpan: pengguna', id, 'skor', skor, tingkat);
+    res.status(201).json({ pesan: 'Hasil skrining disimpan' });
+  } catch (err) {
+    console.error('Gagal simpan skrining:', err.message);
+    res.status(500).json({ pesan: 'Gagal menyimpan skrining: ' + err.message });
+  }
 });
 
 app.get('/api/skrining/:idPengguna', async (req, res) => {

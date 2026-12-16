@@ -50,7 +50,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const h=document.getElementById('hasil');h.classList.remove('d-none');
   h.innerHTML=`<h2 class="h4 fw-bold">Skor: ${skor}/27 — ${t}</h2><p>${saran}</p>${bahaya?'<div class="alert alert-danger">Anda menandai pikiran menyakiti diri sendiri. Mohon segera hubungi 119, 112, atau orang terdekat. Anda tidak sendirian.</div>':''}<small class="text-muted" id="infoSimpan"></small>`;
   h.scrollIntoView({behavior:'smooth'});
-  if(gwsUser){const r=await fetch('/api/skrining',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skor,tingkat:t})});document.getElementById('infoSimpan').textContent=r.ok?'Hasil tersimpan di akun Anda.':'';muatRiwayat();}
+  if(gwsUser){const info=document.getElementById('infoSimpan');try{const r=await fetch('/api/skrining',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skor,tingkat:t})});const j=await r.json().catch(()=>({}));info.textContent=r.ok?'Hasil tersimpan di akun Anda.':'Gagal menyimpan: '+(j.pesan||('status '+r.status));info.className=r.ok?'text-success':'text-danger';}catch(err){info.textContent='Gagal menyimpan: '+err.message;info.className='text-danger';}muatRiwayat();}
   else document.getElementById('infoSimpan').innerHTML='<a href="login.html">Masuk</a> untuk menyimpan riwayat.';
 });
 async function muatRiwayat(){if(!gwsUser)return;const r=await fetch('/api/skrining/'+gwsUser.id);if(!r.ok)return;const d=await r.json();if(!d.length)return;
