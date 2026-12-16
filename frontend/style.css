@@ -730,19 +730,18 @@ body.high-contrast .article-date {
 .emergency-icon {
   width: 42px;
   height: 42px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: var(--yellow);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  padding: 0;
 }
 
 .emergency-logo {
-  width: 24px;
-  height: 24px;
+  width: 95px;
+  height: 95px;
   object-fit: contain;
-}
-
-.emergency-logo[src=""] {
-  display: none;
+  display: block;
+  transform: translateY(1.7px);
 }
 
 .emergency-title {
