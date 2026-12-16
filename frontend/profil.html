@@ -27,6 +27,9 @@
     <div class="col-md-6"><label class="form-label">Telepon</label><input id="telepon" class="form-control"></div>
     <div class="col-md-6"><label class="form-label">Tanggal lahir</label><input type="date" id="tanggal_lahir" class="form-control"></div>
     <div class="col-md-6"><label class="form-label">Jenis kelamin</label><select id="jenis_kelamin" class="form-select"><option value="">-</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+    <div class="col-md-6"><label class="form-label">Golongan Darah</label><select id="golongan_darah" class="form-select"><option value="">-</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></div>
+    <div class="col-md-6"><label class="form-label">Tinggi Badan</label><input type="number" step="any" id="tinggi_badan" class="form-control" placeholder="Contoh: 164"></div>
+    <div class="col-md-6"><label class="form-label">Berat Badan</label><input type="number" step="any" id="berat_badan" class="form-control" placeholder="Contoh: 48"></div>
     <div class="col-12"><label class="form-label">Alergi</label><textarea id="alergi" class="form-control" rows="2"></textarea></div>
     <div class="col-12"><label class="form-label">Riwayat penyakit</label><textarea id="riwayat_penyakit" class="form-control" rows="2"></textarea></div>
     <div class="col-12"><label class="form-label">Obat rutin</label><textarea id="obat_obatan" class="form-control" rows="2"></textarea></div>
@@ -44,12 +47,77 @@
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
-if(!gwsUser)location.href='login.html';
-const K=['nama','telepon','tanggal_lahir','jenis_kelamin','alergi','riwayat_penyakit','obat_obatan','kontak_darurat'];
-fetch('/api/profil/'+gwsUser.id).then(r=>r.json()).then(p=>K.forEach(k=>{const v=p[k]??'';document.getElementById(k).value=k==='tanggal_lahir'&&v?String(v).slice(0,10):v;}));
-f.addEventListener('submit',async e=>{e.preventDefault();const b={};K.forEach(k=>b[k]=document.getElementById(k).value);
-  const r=await fetch('/api/profil/'+gwsUser.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-  msg.textContent=r.ok?'Tersimpan.':'Gagal menyimpan.';msg.className='ms-2 small '+(r.ok?'text-success':'text-danger');
-  if(r.ok){gwsUser.nama=b.nama;localStorage.setItem('gws_user',JSON.stringify(gwsUser));}});
+if (!gwsUser) location.href = 'login.html';
+
+const K = [
+  'nama',
+  'telepon',
+  'tanggal_lahir',
+  'jenis_kelamin',
+  'golongan_darah',
+  'tinggi_badan',
+  'berat_badan',
+  'alergi',
+  'riwayat_penyakit',
+  'obat_obatan',
+  'kontak_darurat'
+];
+
+// 1. Ambil data dari database (sertakan header x-user-id)
+fetch('/api/profil/' + gwsUser.id, {
+  headers: {
+    'x-user-id': gwsUser.id
+  }
+})
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.pesan || 'Gagal memuat data');
+    return data;
+  })
+  .then(p => K.forEach(k => {
+    const v = p[k] ?? '';
+    document.getElementById(k).value = k === 'tanggal_lahir' && v ? String(v).slice(0, 10) : v;
+  }))
+  .catch(err => {
+    msg.textContent = err.message;
+    msg.className = 'ms-2 small text-danger';
+  });
+
+// 2. Simpan data ke database
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.textContent = 'Menyimpan...';
+  msg.className = 'ms-2 small text-muted';
+
+  const b = {};
+  K.forEach(k => b[k] = document.getElementById(k).value);
+
+  try {
+    const r = await fetch('/api/profil/' + gwsUser.id, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-user-id': gwsUser.id
+      },
+      body: JSON.stringify(b)
+    });
+
+    const resData = await r.json();
+
+    if (r.ok) {
+      msg.textContent = 'Tersimpan.';
+      msg.className = 'ms-2 small text-success';
+      gwsUser.nama = b.nama;
+      localStorage.setItem('gws_user', JSON.stringify(gwsUser));
+    } else {
+      // Tampilkan alasan gagal langsung dari server
+      msg.textContent = resData.pesan || 'Gagal menyimpan.';
+      msg.className = 'ms-2 small text-danger';
+    }
+  } catch (err) {
+    msg.textContent = 'Error koneksi: ' + err.message;
+    msg.className = 'ms-2 small text-danger';
+  }
+});
 </script>
 </body></html>

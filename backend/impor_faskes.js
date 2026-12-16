@@ -4,7 +4,7 @@ const [, , berkas, ...opsi] = process.argv;
 const DRY = opsi.includes('--dry');
 const RESET = opsi.includes('--reset');
 if (!berkas) {
-  console.log('Pemakaian: node backend/impor-faskes.js <file.csv> [--dry] [--reset]');
+  console.log('Pemakaian: node backend/impor_faskes.js <file.csv> [--dry] [--reset]');
   process.exit(1);
 }
 
@@ -12,6 +12,7 @@ const ALIAS = {
   nama: ['nama', 'namafaskes', 'namarumahsakit', 'namafasilitas', 'name', 'rumahsakit', 'faskes'],
   jenis: ['jenis', 'jenisfaskes', 'tipe', 'type', 'amenity', 'kategori'],
   alamat: ['alamat', 'address', 'alamatlengkap', 'addrfull'],
+  jalan: ['addrstreet', 'jalan', 'street'],
   garis_lintang: ['lintang', 'garislintang', 'latitude', 'lat', 'y'],
   garis_bujur: ['bujur', 'garisbujur', 'longitude', 'lon', 'lng', 'long', 'x'],
   telepon: ['telepon', 'telp', 'notelp', 'nomortelepon', 'phone', 'tel', 'kontak'],
@@ -51,6 +52,7 @@ const angka = v => {
   const n = Number(String(v).trim().replace(',', '.'));
   return Number.isFinite(n) ? n : null;
 };
+const JENIS = { hospital: 'Rumah Sakit', clinic: 'Klinik', pharmacy: 'Apotek', doctors: 'Dokter', dentist: 'Dokter Gigi', health_post: 'Puskesmas' };
 const bool = v => /^(1|ya|y|true|ada|yes)$/i.test(String(v || '').trim());
 
 function petakanKolom(header) {
@@ -72,6 +74,7 @@ async function main() {
   console.log('Pemetaan kolom:', Object.fromEntries(Object.entries(peta).map(([k, i]) => [k, baris[0][i]])));
 
   const data = [];
+  const sudahAda = new Set();
   let dilewati = 0;
   for (const r of baris.slice(1)) {
     const ambil = k => (peta[k] === undefined ? '' : (r[peta[k]] || '').trim());
@@ -80,11 +83,15 @@ async function main() {
     const lat = angka(ambil('garis_lintang'));
     const lng = angka(ambil('garis_bujur'));
     const koordinatValid = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-    const jenis = ambil('jenis') || 'Fasilitas';
+    const jenis = JENIS[ambil('jenis').toLowerCase()] || ambil('jenis') || 'Fasilitas';
+    const alamat = ambil('alamat') || ambil('jalan');
+    const kunci = `${nama.toLowerCase()}|${lat}|${lng}`;
+    if (sudahAda.has(kunci)) { dilewati++; continue; }
+    sudahAda.add(kunci);
     data.push([
       nama.slice(0, 150),
       jenis.slice(0, 50),
-      ambil('alamat').slice(0, 255),
+      alamat.slice(0, 255),
       koordinatValid ? lat : 0,
       koordinatValid ? lng : 0,
       ambil('telepon').slice(0, 30),
@@ -92,12 +99,18 @@ async function main() {
       peta.ada_igd !== undefined ? (bool(ambil('ada_igd')) ? 1 : 0) : (/rumah\s*sakit|^rs\b|hospital/i.test(jenis + ' ' + nama) ? 1 : 0)
     ]);
   }
-  console.log(`Terbaca ${data.length} baris valid, ${dilewati} dilewati (nama kosong).`);
+  console.log(`Terbaca ${data.length} baris valid, ${dilewati} dilewati (nama kosong atau duplikat).`);
   console.log('Contoh:', data.slice(0, 3));
   if (DRY) return console.log('Mode --dry: tidak ada data yang ditulis.');
 
   const db = require('./database');
   if (RESET) { await db.query('DELETE FROM fasilitas_kesehatan'); console.log('Tabel dikosongkan.'); }
+  else {
+    const [ada] = await db.query('SELECT nama, garis_lintang, garis_bujur FROM fasilitas_kesehatan');
+    const kunciAda = new Set(ada.map(r => `${String(r.nama).toLowerCase()}|${Number(r.garis_lintang)}|${Number(r.garis_bujur)}`));
+    for (let i = data.length - 1; i >= 0; i--) if (kunciAda.has(`${data[i][0].toLowerCase()}|${data[i][3]}|${data[i][4]}`)) data.splice(i, 1);
+    console.log(`Setelah dibandingkan dengan database: ${data.length} baris baru.`);
+  }
   const KOLOM = 'nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd';
   let masuk = 0;
   for (let i = 0; i < data.length; i += 500) {

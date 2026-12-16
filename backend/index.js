@@ -50,6 +50,7 @@ app.get('/api/buat-admin', async (req, res) => {
 // 2. API DAFTAR AKUN BARU (REGISTER)
 app.post('/api/register', async (req, res) => {
   const { nama_lengkap, username, telepon, tanggal_lahir, jenis_kelamin, email, password } = req.body;
+  if (!nama_lengkap || !email || !password) return res.status(400).json({ pesan: 'Nama, email, dan kata sandi wajib diisi' });
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
@@ -186,8 +187,12 @@ app.post('/api/kategori', wajibAdmin, async (req, res) => {
 
 // 6. KELOLA FASILITAS KESEHATAN (GET, POST, PUT, DELETE)
 app.get('/api/fasilitas', async (req, res) => {
-  const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
-  res.json(rows);
+  try {
+    const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat fasilitas: ' + err.message });
+  }
 });
 
 app.post('/api/fasilitas', wajibAdmin, async (req, res) => {
@@ -243,8 +248,8 @@ app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
 app.get('/api/profil/:id', async (req, res) => {
   if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
   const [rows] = await db.query(
-    `SELECT p.id, p.nama, p.username, p.email, p.telepon, m.tanggal_lahir, m.jenis_kelamin,
-            m.alergi, m.riwayat_penyakit, m.obat_obatan, m.kontak_darurat
+    `SELECT p.id, p.nama, p.username, p.email, p.telepon, m.tanggal_lahir, m.jenis_kelamin, m.golongan_darah, m.tinggi_badan,
+            m.berat_badan, m.alergi, m.riwayat_penyakit, m.obat_obatan, m.kontak_darurat
      FROM pengguna p LEFT JOIN profil_medis m ON m.id_pengguna = p.id WHERE p.id = ?`, [req.params.id]);
   if (!rows.length) return res.status(404).json({ pesan: 'Pengguna tidak ditemukan' });
   res.json(rows[0]);
@@ -252,14 +257,44 @@ app.get('/api/profil/:id', async (req, res) => {
 
 app.put('/api/profil/:id', async (req, res) => {
   if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
-  const { nama, telepon, tanggal_lahir, jenis_kelamin, alergi, riwayat_penyakit, obat_obatan, kontak_darurat } = req.body;
+  const { 
+    nama, 
+    telepon, 
+    tanggal_lahir, 
+    jenis_kelamin, 
+    golongan_darah, 
+    tinggi_badan, 
+    berat_badan, 
+    alergi, 
+    riwayat_penyakit, 
+    obat_obatan, 
+    kontak_darurat 
+  } = req.body;
   try {
     await db.execute('UPDATE pengguna SET nama=?, telepon=? WHERE id=?', [nama, telepon || '', req.params.id]);
     await db.execute(
-      `UPDATE profil_medis SET tanggal_lahir=?, jenis_kelamin=?, alergi=?, riwayat_penyakit=?, obat_obatan=?, kontak_darurat=? WHERE id_pengguna=?`,
-      [tanggal_lahir || null, jenis_kelamin || '', alergi || '', riwayat_penyakit || '', obat_obatan || '', kontak_darurat || '', req.params.id]);
+      `INSERT INTO profil_medis (id_pengguna, tanggal_lahir, jenis_kelamin, golongan_darah, tinggi_badan, berat_badan, alergi, riwayat_penyakit, obat_obatan, kontak_darurat)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE tanggal_lahir=VALUES(tanggal_lahir), jenis_kelamin=VALUES(jenis_kelamin), golongan_darah=VALUES(golongan_darah),
+         tinggi_badan=VALUES(tinggi_badan), berat_badan=VALUES(berat_badan), alergi=VALUES(alergi), riwayat_penyakit=VALUES(riwayat_penyakit),
+         obat_obatan=VALUES(obat_obatan), kontak_darurat=VALUES(kontak_darurat)`,
+      [
+        req.params.id,
+        tanggal_lahir || null,
+        jenis_kelamin || '',
+        golongan_darah || null,
+        tinggi_badan || null,
+        berat_badan || null,
+        alergi || '',
+        riwayat_penyakit || '',
+        obat_obatan || '',
+        kontak_darurat || ''
+      ]
+    );
+    console.log('Profil tersimpan untuk pengguna id', req.params.id);
     res.json({ pesan: 'Profil diperbarui' });
   } catch (err) {
+    console.error('Gagal simpan profil:', err.message);
     res.status(400).json({ pesan: 'Gagal memperbarui profil: ' + err.message });
   }
 });
@@ -279,4 +314,26 @@ app.get('/api/skrining/:idPengguna', async (req, res) => {
   res.json(rows);
 });
 
-app.listen(3000, () => console.log('Port 3000 aktif'));
+async function pastikanSkema() {
+  const [[{ nama }]] = await db.query('SELECT DATABASE() AS nama');
+  console.log('Terhubung ke database:', nama);
+  const kolom = {
+    golongan_darah: 'VARCHAR(5)',
+    tinggi_badan: 'DECIMAL(5,1)',
+    berat_badan: 'DECIMAL(5,1)'
+  };
+  const [ada] = await db.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'profil_medis'"
+  );
+  const dimiliki = new Set(ada.map(r => r.COLUMN_NAME));
+  for (const [k, tipe] of Object.entries(kolom)) {
+    if (!dimiliki.has(k)) {
+      await db.query(`ALTER TABLE profil_medis ADD COLUMN ${k} ${tipe}`);
+      console.log('Kolom ditambahkan ke profil_medis:', k);
+    }
+  }
+}
+
+pastikanSkema()
+  .catch(err => console.error('PERIKSA DATABASE:', err.message))
+  .finally(() => app.listen(3000, () => console.log('Port 3000 aktif')));
