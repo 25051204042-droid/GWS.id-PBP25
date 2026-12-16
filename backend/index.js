@@ -332,6 +332,14 @@ async function pastikanSkema() {
       console.log('Kolom ditambahkan ke profil_medis:', k);
     }
   }
+
+  const [adaArtikel] = await db.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'artikel' AND COLUMN_NAME = 'gambar'"
+  );
+  if (!adaArtikel.length) {
+    await db.query("ALTER TABLE artikel ADD COLUMN gambar VARCHAR(255) DEFAULT 'artikel-1.jpg'");
+    console.log('Kolom gambar ditambahkan ke artikel');
+  }
 }
 
 pastikanSkema()
