@@ -20,30 +20,163 @@
 </header>
 <main>
 
-<section class="py-5 bg-light"><div class="container" style="max-width:720px">
-  <h1 class="fw-bold mb-1">Profil &amp; Data Medis</h1><p class="text-muted">Isi hanya informasi yang Anda nyaman simpan.</p>
-  <form id="f" class="card border-0 shadow-sm rounded-4 p-4 row g-3 mx-0">
-    <div class="col-md-6"><label class="form-label">Nama</label><input id="nama" class="form-control" required></div>
-    <div class="col-md-6"><label class="form-label">Telepon</label><input id="telepon" class="form-control"></div>
-    <div class="col-md-6"><label class="form-label">Tanggal lahir</label><input type="date" id="tanggal_lahir" class="form-control"></div>
-    <div class="col-md-6"><label class="form-label">Jenis kelamin</label><select id="jenis_kelamin" class="form-select"><option value="">-</option><option>Laki-laki</option><option>Perempuan</option></select></div>
-    <div class="col-md-6"><label class="form-label">Golongan Darah</label><select id="golongan_darah" class="form-select"><option value="">-</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></div>
-    <div class="col-md-6"><label class="form-label">Tinggi Badan</label><input type="number" step="any" id="tinggi_badan" class="form-control" placeholder="Contoh: 164"></div>
-    <div class="col-md-6"><label class="form-label">Berat Badan</label><input type="number" step="any" id="berat_badan" class="form-control" placeholder="Contoh: 48"></div>
-    <div class="col-12"><label class="form-label">Alergi</label><textarea id="alergi" class="form-control" rows="2"></textarea></div>
-    <div class="col-12"><label class="form-label">Riwayat penyakit</label><textarea id="riwayat_penyakit" class="form-control" rows="2"></textarea></div>
-    <div class="col-12"><label class="form-label">Obat rutin</label><textarea id="obat_obatan" class="form-control" rows="2"></textarea></div>
-    <div class="col-12"><label class="form-label">Kontak darurat (nama &amp; nomor)</label><input id="kontak_darurat" class="form-control"></div>
-    <div class="col-12"><button class="btn btn-success rounded-pill px-4">Simpan</button> <span id="msg" class="ms-2 small"></span></div>
-  </form>
-</div></section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="fw-bold mb-1">Profil &amp; Data Medis</h1>
+        <p id="subjudulProfil" class="text-muted mb-0">Isi hanya informasi yang Anda nyaman simpan.</p>
+      </div>
+      <span id="msg" class="small"></span>
+    </div>
+
+    <!-- TAMPILAN DATA PENGGUNA (MUNCUL JIKA SUDAH TERSIMPAN) -->
+    <div id="tampilanProfil" class="card border-0 shadow-sm rounded-4 p-4 w-100 d-none">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+        <h4 class="fw-bold mb-0" id="v_header_nama">-</h4>
+        <button type="button" id="btnEdit" class="btn btn-outline-success rounded-pill px-4">
+          <i class="bi bi-pencil-square me-1"></i> Edit Profil
+        </button>
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Tanggal lahir</div>
+          <div class="fw-semibold" id="v_tanggal_lahir">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Jenis kelamin</div>
+          <div class="fw-semibold" id="v_jenis_kelamin">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Golongan Darah</div>
+          <div class="fw-semibold" id="v_golongan_darah">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Tinggi Badan</div>
+          <div class="fw-semibold" id="v_tinggi_badan">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Berat Badan</div>
+          <div class="fw-semibold" id="v_berat_badan">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Telepon</div>
+          <div class="fw-semibold" id="v_telepon">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Alergi</div>
+          <div class="fw-semibold" id="v_alergi">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Riwayat penyakit</div>
+          <div class="fw-semibold" id="v_riwayat_penyakit">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Obat rutin</div>
+          <div class="fw-semibold" id="v_obat_obatan">-</div>
+        </div>
+        <div class="p-3 rounded-3 bg-light">
+          <div class="small text-muted">Kontak darurat (nama &amp; nomor)</div>
+          <div class="fw-semibold" id="v_kontak_darurat">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM EDIT PROFIL -->
+    <form id="f" class="card border-0 shadow-sm rounded-4 p-4 w-100">
+      <div class="profil-grid-atas mb-3">
+        <div class="profil-kolom-kiri d-flex flex-column gap-3">
+          <div>
+            <label class="form-label">Nama</label>
+            <input id="nama" class="form-control" required>
+          </div>
+          <div>
+            <label class="form-label">Tanggal lahir</label>
+            <input type="date" id="tanggal_lahir" class="form-control">
+          </div>
+          <div>
+            <label class="form-label">Jenis kelamin</label>
+            <select id="jenis_kelamin" class="form-select">
+              <option value="">-</option>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="profil-kolom-kanan d-flex flex-column gap-3">
+          <div>
+            <label class="form-label">Golongan Darah</label>
+            <select id="golongan_darah" class="form-select">
+              <option value="">-</option>
+              <option>A</option>
+              <option>B</option>
+              <option>AB</option>
+              <option>O</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Tinggi Badan</label>
+            <input type="number" step="any" id="tinggi_badan" class="form-control" placeholder="Contoh: 164">
+          </div>
+          <div>
+            <label class="form-label">Berat Badan</label>
+            <input type="number" step="any" id="berat_badan" class="form-control" placeholder="Contoh: 48">
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Telepon</label>
+          <input id="telepon" class="form-control">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Alergi</label>
+          <textarea id="alergi" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Riwayat penyakit</label>
+          <textarea id="riwayat_penyakit" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Obat rutin</label>
+          <textarea id="obat_obatan" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Kontak darurat (nama &amp; nomor)</label>
+          <input id="kontak_darurat" class="form-control">
+        </div>
+        <div class="col-12 d-flex align-items-center gap-2">
+          <button type="submit" class="btn btn-success rounded-pill px-4">Simpan</button>
+          <button type="button" id="btnBatal" class="btn btn-outline-secondary rounded-pill px-4 d-none">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
 </main>
-<footer class="bg-dark text-white-50 py-4 mt-5">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
-    <span>&copy; 2026 GWS.id &mdash; Layanan Kesehatan Inklusif</span>
-    <span>Informasi di situs ini bukan pengganti diagnosis dokter. Darurat: <a href="tel:119" class="text-white">119</a> / <a href="tel:112" class="text-white">112</a></span>
+
+<footer id="darurat" class="emergency-strip sticky-bottom py-3 text-white" aria-label="Layanan panggilan gawat darurat">
+  <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+        <img src="logo tlp.png" alt="Telepon Darurat" class="emergency-logo">
+      </div>
+      <div>
+        <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
+        <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <a href="tel:119" class="btn btn-light btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
+      <a href="tel:112" class="btn btn-outline-light btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
+    </div>
   </div>
 </footer>
+
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
@@ -63,7 +196,54 @@ const K = [
   'kontak_darurat'
 ];
 
-// 1. Ambil data dari database (sertakan header x-user-id)
+const tampilanProfil = document.getElementById('tampilanProfil');
+const btnEdit = document.getElementById('btnEdit');
+const btnBatal = document.getElementById('btnBatal');
+
+const subjudulProfil = document.getElementById('subjudulProfil');
+
+function modeLihat(adaData) {
+  if (adaData) {
+    tampilanProfil.classList.remove('d-none');
+    f.classList.add('d-none');
+    subjudulProfil.textContent = 'Ringkasan Data';
+  } else {
+    tampilanProfil.classList.add('d-none');
+    f.classList.remove('d-none');
+    subjudulProfil.textContent = 'Isi hanya informasi yang Anda nyaman simpan.';
+  }
+}
+
+function renderRingkasan(data) {
+  const headerNama = document.getElementById('v_header_nama');
+  if (headerNama) headerNama.textContent = data.nama || '-';
+
+  K.forEach(k => {
+    const el = document.getElementById('v_' + k);
+    if (!el) return;
+    let val = data[k];
+    if (k === 'tanggal_lahir' && val) val = String(val).slice(0, 10);
+    if (k === 'tinggi_badan' && val !== '' && val !== null && val !== undefined) val = `${val} cm`;
+    if (k === 'berat_badan' && val !== '' && val !== null && val !== undefined) val = `${val} kg`;
+    el.textContent = (val !== '' && val !== null && val !== undefined) ? val : '-';
+  });
+}
+
+function punyaDataTersimpan(p) {
+  const cekField = ['tanggal_lahir', 'jenis_kelamin', 'golongan_darah', 'tinggi_badan', 'berat_badan', 'alergi', 'riwayat_penyakit', 'obat_obatan', 'kontak_darurat'];
+  return cekField.some(k => p[k] !== null && p[k] !== undefined && String(p[k]).trim() !== '');
+}
+
+btnEdit.addEventListener('click', () => {
+  btnBatal.classList.remove('d-none');
+  modeLihat(false);
+});
+
+btnBatal.addEventListener('click', () => {
+  modeLihat(true);
+});
+
+// 1. Ambil data dari database
 fetch('/api/profil/' + gwsUser.id, {
   headers: {
     'x-user-id': gwsUser.id
@@ -74,20 +254,27 @@ fetch('/api/profil/' + gwsUser.id, {
     if (!r.ok) throw new Error(data.pesan || 'Gagal memuat data');
     return data;
   })
-  .then(p => K.forEach(k => {
-    const v = p[k] ?? '';
-    document.getElementById(k).value = k === 'tanggal_lahir' && v ? String(v).slice(0, 10) : v;
-  }))
+  .then(p => {
+    K.forEach(k => {
+      const v = p[k] ?? '';
+      document.getElementById(k).value = k === 'tanggal_lahir' && v ? String(v).slice(0, 10) : v;
+    });
+    renderRingkasan(p);
+    const sudahAda = punyaDataTersimpan(p);
+    if (sudahAda) btnBatal.classList.remove('d-none');
+    modeLihat(sudahAda);
+  })
   .catch(err => {
     msg.textContent = err.message;
-    msg.className = 'ms-2 small text-danger';
+    msg.className = 'small text-danger';
+    modeLihat(false);
   });
 
 // 2. Simpan data ke database
 f.addEventListener('submit', async e => {
   e.preventDefault();
   msg.textContent = 'Menyimpan...';
-  msg.className = 'ms-2 small text-muted';
+  msg.className = 'small text-muted';
 
   const b = {};
   K.forEach(k => b[k] = document.getElementById(k).value);
@@ -106,17 +293,19 @@ f.addEventListener('submit', async e => {
 
     if (r.ok) {
       msg.textContent = 'Tersimpan.';
-      msg.className = 'ms-2 small text-success';
+      msg.className = 'small text-success';
       gwsUser.nama = b.nama;
       localStorage.setItem('gws_user', JSON.stringify(gwsUser));
+      renderRingkasan(b);
+      btnBatal.classList.remove('d-none');
+      modeLihat(true);
     } else {
-      // Tampilkan alasan gagal langsung dari server
       msg.textContent = resData.pesan || 'Gagal menyimpan.';
-      msg.className = 'ms-2 small text-danger';
+      msg.className = 'small text-danger';
     }
   } catch (err) {
     msg.textContent = 'Error koneksi: ' + err.message;
-    msg.className = 'ms-2 small text-danger';
+    msg.className = 'small text-danger';
   }
 });
 </script>

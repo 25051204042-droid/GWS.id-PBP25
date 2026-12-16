@@ -348,6 +348,14 @@ async function pastikanSkema() {
     await db.query("ALTER TABLE artikel ADD COLUMN gambar VARCHAR(255) DEFAULT 'artikel-1.jpg'");
     console.log('Kolom gambar ditambahkan ke artikel');
   }
+
+  const [adaTingkat] = await db.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'skrining_mental' AND COLUMN_NAME = 'tingkat'"
+  );
+  if (!adaTingkat.length) {
+    await db.query("ALTER TABLE skrining_mental ADD COLUMN tingkat VARCHAR(40) NOT NULL DEFAULT '' AFTER skor");
+    console.log('Kolom tingkat ditambahkan ke skrining_mental');
+  }
 }
 
 pastikanSkema()

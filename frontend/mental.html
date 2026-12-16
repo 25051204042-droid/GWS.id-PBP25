@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kesehatan Mental — GWS.id</title>
-<link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="style.css"></head>
-<body>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesehatan Mental — GWS.id</title>
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
 <header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
   <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
     <a href="index.html" class="navbar-brand brand m-0 p-0"><img src="logo_gws.id.png" alt="GWS.id" class="brand-logo"></a>
@@ -18,44 +22,213 @@
     </div>
   </div>
 </header>
-<main>
 
-<section class="py-5 bg-light"><div class="container" style="max-width:760px">
-  <span class="badge bg-success-subtle text-success rounded-pill px-3 mb-2">SKRINING MANDIRI</span>
-  <h1 class="fw-bold">Cek Kesehatan Mental</h1>
-  <p class="text-muted">Kuesioner PHQ-9 membantu mengenali gejala depresi dalam 2 minggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.</p>
-  <form id="formSkrining" class="card border-0 shadow-sm rounded-4 p-4"></form>
-  <div id="hasil" class="d-none card border-0 shadow-sm rounded-4 p-4 mt-4"></div>
-  <div id="riwayatWrap" class="d-none mt-4"><h2 class="h5 fw-bold">Riwayat skrining Anda</h2><ul id="riwayat" class="list-group"></ul></div>
-  <div class="alert alert-danger mt-4 mb-0"><strong>Butuh bantuan segera?</strong> Hubungi 119 atau 112, atau datang ke IGD terdekat (lihat <a href="faskes.html">daftar fasilitas</a>).</div>
-</div></section>
-</main>
-<footer class="bg-dark text-white-50 py-4 mt-5">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
-    <span>&copy; 2026 GWS.id &mdash; Layanan Kesehatan Inklusif</span>
-    <span>Informasi di situs ini bukan pengganti diagnosis dokter. Darurat: <a href="tel:119" class="text-white">119</a> / <a href="tel:112" class="text-white">112</a></span>
+<main class="py-5">
+  <div class="container phq-wrap">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-start justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="fw-bold fs-2 mb-1 text-dark">Skrining Kesehatan Mental (PHQ-9)</h1>
+        <p class="text-muted mb-0">
+          Kuesioner PHQ-9 membantu mengenali gejala depresi dalam 2 minggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.
+        </p>
+      </div>
+      <a href="index.html" class="btn phq-back-btn text-decoration-none flex-shrink-0 text-center">
+        &larr; Kembali ke<br>Dashboard
+      </a>
+    </div>
+
+    <div id="kotakKuesioner" class="phq-card p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center small text-muted mb-2">
+        <span id="labelPertanyaan">Pertanyaan 1 dari 9</span>
+        <span id="labelPersen">0% Selesai</span>
+      </div>
+
+      <div class="phq-progress mb-4">
+        <div id="barKemajuan" class="phq-progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <div class="mb-2">
+        <span class="phq-badge-periode">DALAM 2 MINGGU TERAKHIR</span>
+      </div>
+
+      <h2 id="teksPertanyaan" class="fw-bold fs-4 text-dark mb-4"></h2>
+
+      <div id="daftarOpsi" class="d-flex flex-column gap-3 mb-4"></div>
+
+      <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+        <button type="button" id="btnSebelumnya" class="btn btn-sm btn-outline-secondary rounded-pill px-3 invisible">
+          &larr; Sebelumnya
+        </button>
+        <span class="small text-muted">Pilih salah satu jawaban di atas</span>
+      </div>
+    </div>
+
+    <div id="kotakHasil" class="phq-card p-4 p-md-5 mt-4 d-none"></div>
+    <div id="riwayatWrap" class="d-none mt-4">
+      <h2 class="h5 fw-bold">Riwayat skrining Anda</h2>
+      <ul id="riwayat" class="list-group"></ul>
+    </div>
+    <div class="alert alert-danger mt-4 mb-0">
+      <strong>Butuh bantuan segera?</strong> Hubungi <a href="tel:119" class="alert-link">119</a> atau <a href="tel:112" class="alert-link">112</a>, atau datang ke IGD terdekat (lihat <a href="faskes.html" class="alert-link">daftar fasilitas</a>).
+    </div>
   </div>
-</footer>
+</main>
+
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
-const PERTANYAAN=["Kurang berminat atau kurang senang melakukan sesuatu","Merasa murung, sedih, atau putus asa","Sulit tidur, tidur terlalu lama, atau sering terbangun","Merasa lelah atau kurang berenergi","Nafsu makan berkurang atau makan berlebihan","Merasa buruk tentang diri sendiri atau merasa gagal","Sulit berkonsentrasi (misal membaca atau menonton)","Bergerak/berbicara sangat lambat, atau justru gelisah tak bisa diam","Muncul pikiran lebih baik mati atau menyakiti diri sendiri"];
-const PILIHAN=["Tidak pernah","Beberapa hari","Lebih dari separuh hari","Hampir setiap hari"];
-const form=document.getElementById('formSkrining');
-form.innerHTML=PERTANYAAN.map((q,i)=>`<div class="mb-3"><label class="fw-semibold mb-1">${i+1}. ${q}</label><select class="form-select" name="q${i}" required><option value="">Pilih...</option>${PILIHAN.map((p,v)=>`<option value="${v}">${p}</option>`).join('')}</select></div>`).join('')+'<button class="btn btn-success rounded-pill px-4 align-self-start">Lihat hasil</button>';
-function tingkat(s){return s<=4?['Minimal','Gejala minimal. Pertahankan pola hidup sehat.']:s<=9?['Ringan','Gejala ringan. Pantau, jaga tidur, aktivitas fisik, dan bercerita pada orang tepercaya.']:s<=14?['Sedang','Gejala sedang. Disarankan berkonsultasi dengan tenaga profesional.']:s<=19?['Cukup berat','Gejala cukup berat. Segera konsultasi ke psikolog/psikiater atau puskesmas.']:['Berat','Gejala berat. Segera cari bantuan profesional.'];}
-form.addEventListener('submit',async e=>{e.preventDefault();
-  const d=new FormData(form);let skor=0;PERTANYAAN.forEach((_,i)=>skor+=Number(d.get('q'+i)));
-  const [t,saran]=tingkat(skor);const bahaya=Number(d.get('q8'))>0;
-  const h=document.getElementById('hasil');h.classList.remove('d-none');
-  h.innerHTML=`<h2 class="h4 fw-bold">Skor: ${skor}/27 — ${t}</h2><p>${saran}</p>${bahaya?'<div class="alert alert-danger">Anda menandai pikiran menyakiti diri sendiri. Mohon segera hubungi 119, 112, atau orang terdekat. Anda tidak sendirian.</div>':''}<small class="text-muted" id="infoSimpan"></small>`;
-  h.scrollIntoView({behavior:'smooth'});
-  if(gwsUser){const info=document.getElementById('infoSimpan');try{const r=await fetch('/api/skrining',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skor,tingkat:t})});const j=await r.json().catch(()=>({}));info.textContent=r.ok?'Hasil tersimpan di akun Anda.':'Gagal menyimpan: '+(j.pesan||('status '+r.status));info.className=r.ok?'text-success':'text-danger';}catch(err){info.textContent='Gagal menyimpan: '+err.message;info.className='text-danger';}muatRiwayat();}
-  else document.getElementById('infoSimpan').innerHTML='<a href="login.html">Masuk</a> untuk menyimpan riwayat.';
-});
-async function muatRiwayat(){if(!gwsUser)return;const r=await fetch('/api/skrining/'+gwsUser.id);if(!r.ok)return;const d=await r.json();if(!d.length)return;
+const PERTANYAAN = [
+  'Kurang berminat atau kurang senang melakukan sesuatu',
+  'Merasa murung, sedih, atau putus asa',
+  'Sulit tidur, tidur terlalu lama, atau sering terbangun',
+  'Merasa lelah atau kurang berenergi',
+  'Nafsu makan berkurang atau makan berlebihan',
+  'Merasa buruk tentang diri sendiri atau merasa gagal',
+  'Sulit berkonsentrasi (misal membaca atau menonton)',
+  'Bergerak/berbicara sangat lambat, atau justru gelisah tak bisa diam',
+  'Muncul pikiran lebih baik mati atau menyakiti diri sendiri'
+];
+
+const PILIHAN = [
+  'Tidak pernah',
+  'Beberapa hari',
+  'Lebih dari separuh hari',
+  'Hampir setiap hari'
+];
+
+const jawaban = Array(PERTANYAAN.length).fill(null);
+let indeks = 0;
+
+const kotakKuesioner = document.getElementById('kotakKuesioner');
+const kotakHasil = document.getElementById('kotakHasil');
+const labelPertanyaan = document.getElementById('labelPertanyaan');
+const labelPersen = document.getElementById('labelPersen');
+const barKemajuan = document.getElementById('barKemajuan');
+const teksPertanyaan = document.getElementById('teksPertanyaan');
+const daftarOpsi = document.getElementById('daftarOpsi');
+const btnSebelumnya = document.getElementById('btnSebelumnya');
+
+function tingkat(s) {
+  return s <= 4 ? ['Minimal', 'Gejala minimal. Pertahankan pola hidup sehat.']
+    : s <= 9 ? ['Ringan', 'Gejala ringan. Pantau, jaga tidur, aktivitas fisik, dan bercerita pada orang tepercaya.']
+    : s <= 14 ? ['Sedang', 'Gejala sedang. Disarankan berkonsultasi dengan tenaga profesional.']
+    : s <= 19 ? ['Cukup berat', 'Gejala cukup berat. Segera konsultasi ke psikolog/psikiater atau puskesmas.']
+    : ['Berat', 'Gejala berat. Segera cari bantuan profesional.'];
+}
+
+function persenSelesai() {
+  const terisi = jawaban.filter(v => v !== null).length;
+  return Math.round((terisi / PERTANYAAN.length) * 100);
+}
+
+function renderPertanyaan() {
+  kotakHasil.classList.add('d-none');
+  kotakKuesioner.classList.remove('d-none');
+
+  labelPertanyaan.textContent = `Pertanyaan ${indeks + 1} dari ${PERTANYAAN.length}`;
+  const persen = persenSelesai();
+  labelPersen.textContent = `${persen}% Selesai`;
+  barKemajuan.style.width = `${persen}%`;
+
+  teksPertanyaan.textContent = PERTANYAAN[indeks];
+  btnSebelumnya.classList.toggle('invisible', indeks === 0);
+
+  daftarOpsi.innerHTML = '';
+  PILIHAN.forEach((label, skor) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'phq-option-btn' + (jawaban[indeks] === skor ? ' terpilih' : '');
+    btn.innerHTML = `<span>${label}</span><span class="phq-score-pill">+ ${skor}</span>`;
+    btn.addEventListener('click', () => {
+      jawaban[indeks] = skor;
+      if (indeks < PERTANYAAN.length - 1) {
+        indeks += 1;
+        renderPertanyaan();
+      } else {
+        selesaiSkrining();
+      }
+    });
+    daftarOpsi.appendChild(btn);
+  });
+}
+
+async function selesaiSkrining() {
+  const skor = jawaban.reduce((a, b) => a + (b ?? 0), 0);
+  const [t, saran] = tingkat(skor);
+  const bahaya = Number(jawaban[8]) > 0;
+
+  kotakKuesioner.classList.add('d-none');
+  kotakHasil.classList.remove('d-none');
+  labelPersen.textContent = '100% Selesai';
+  barKemajuan.style.width = '100%';
+
+  kotakHasil.innerHTML = `
+    <h2 class="h4 fw-bold">Skor: ${skor}/27 — ${t}</h2>
+    <p>${saran}</p>
+    ${bahaya ? '<div class="alert alert-danger">Anda menandai pikiran menyakiti diri sendiri. Mohon segera hubungi 119, 112, atau orang terdekat. Anda tidak sendirian.</div>' : ''}
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+      <button type="button" id="btnUlangi" class="btn btn-outline-secondary rounded-pill px-4">Ulangi skrining</button>
+      <small class="text-muted" id="infoSimpan"></small>
+    </div>
+  `;
+
+  document.getElementById('btnUlangi').addEventListener('click', () => {
+    for (let i = 0; i < jawaban.length; i += 1) jawaban[i] = null;
+    indeks = 0;
+    renderPertanyaan();
+  });
+
+  kotakHasil.scrollIntoView({ behavior: 'smooth' });
+
+  const info = document.getElementById('infoSimpan');
+  if (gwsUser) {
+    try {
+      const r = await fetch('/api/skrining', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-user-id': gwsUser.id
+        },
+        body: JSON.stringify({ skor, tingkat: t })
+      });
+      const j = await r.json().catch(() => ({}));
+      info.textContent = r.ok ? 'Hasil tersimpan di akun Anda.' : 'Gagal menyimpan: ' + (j.pesan || ('status ' + r.status));
+      info.className = r.ok ? 'text-success small' : 'text-danger small';
+      muatRiwayat();
+    } catch (err) {
+      info.textContent = 'Gagal menyimpan: ' + err.message;
+      info.className = 'text-danger small';
+    }
+  } else {
+    info.innerHTML = '<a href="login.html">Masuk</a> untuk menyimpan riwayat.';
+  }
+}
+
+async function muatRiwayat() {
+  if (!gwsUser) return;
+  const r = await fetch('/api/skrining/' + gwsUser.id, {
+    headers: {
+      'x-user-id': gwsUser.id
+    }
+  });
+  if (!r.ok) return;
+  const d = await r.json();
+  if (!d.length) return;
   document.getElementById('riwayatWrap').classList.remove('d-none');
-  document.getElementById('riwayat').innerHTML=d.map(x=>`<li class="list-group-item d-flex justify-content-between"><span>${new Date(x.dibuat_pada).toLocaleDateString('id-ID')}</span><span>${esc(x.tingkat)} (${x.skor}/27)</span></li>`).join('');}
+  document.getElementById('riwayat').innerHTML = d
+    .map(x => `<li class="list-group-item d-flex justify-content-between"><span>${new Date(x.dibuat_pada).toLocaleDateString('id-ID')}</span><span>${esc(x.tingkat)} (${x.skor}/27)</span></li>`)
+    .join('');
+}
+
+btnSebelumnya.addEventListener('click', () => {
+  if (indeks > 0) {
+    indeks -= 1;
+    renderPertanyaan();
+  }
+});
+
+renderPertanyaan();
 muatRiwayat();
 </script>
-</body></html>
+</body>
+</html>

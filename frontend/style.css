@@ -1,24 +1,43 @@
+/* ==========================================================================
+   1. VARIABEL TEMA (MODERN HEALTHCARE - DARK NAVY, BLUE & GREEN)
+   ========================================================================== */
 :root {
-  --black: #000000;
-  --orange: #E69F00;
-  --sky-blue: #56B4E9;
-  --bluish-green: #009E73;
-  --yellow: #F0E442;
-  --yellow-deep: #e6c929;
-  --blue: #0072B2;
-  --blue-dark: #005587;
-  --vermilion: #D55E00;
-  --reddish-purple: #CC79A7;
+  --dark-bar: #0b2540;
+  --deep-blue: #123f69;
+  --medical-blue: #1b6ca1;
+  --healthcare-green: #0f8a73;
+  --deep-green: #095c4c;
+  --soft-blue: #cbe4f2;
+  --soft-green: #dff2ea;
+  --surface: #ffffff;
+  --text-main: #223444;
 
-  --white: #ffffff;
-  --surface-soft: #e7f3ef;
-  --body: #1e293b;
-  --muted: #64748b;
-  --border: #cbd5e1;
+  --black: var(--text-main);
+  --orange: var(--healthcare-green);
+  --sky-blue: var(--medical-blue);
+  --bluish-green: var(--healthcare-green);
+  --teal-deep: var(--healthcare-green);
+  --teal-soft: var(--soft-green);
+  --hero-mist: var(--soft-blue);
+  --sage-soft: var(--soft-green);
+  --sky-soft: var(--soft-blue);
+  --cream-soft: var(--soft-green);
+  --yellow: var(--healthcare-green);
+  --yellow-deep: #0b6b59;
+  --blue: var(--medical-blue);
+  --blue-dark: var(--deep-blue);
+  --vermilion: #b83b3b;
 
-  --gws-primary: var(--bluish-green);
-  --gws-primary-dark: #006b4e;
-  --gws-navy: var(--blue-dark);
+  --white: var(--surface);
+  --surface-soft: var(--soft-blue);
+  --surface-mint: var(--soft-green);
+  --body: var(--text-main);
+  --muted: #395369;
+  --border: #9ecae3;
+
+  --gws-primary: var(--healthcare-green);
+  --gws-primary-dark: var(--dark-bar);
+  --gws-navy: var(--deep-blue);
 }
 
 body.high-contrast {
@@ -26,37 +45,322 @@ body.high-contrast {
   --black: #000000;
   --body: #000000;
   --border: #000000;
-  --bluish-green: #006b4e;
-  --blue: #004c78;
+  --bluish-green: #095c4c;
+  --blue: #0b2540;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 84px;
 }
 
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
-  color: var(--black);
-  background-color: var(--white);
+  color: var(--text-main);
+  background-color: var(--surface);
 }
 
 .container {
   width: min(1280px, 92%);
 }
 
-/* Panel Kiri dengan gradasi hijau-biru */
+/* ==========================================================================
+   2. TIPOGRAFI, FORM & TOMBOL UMUM
+   ========================================================================== */
+.subtitle-top {
+  color: var(--medical-blue);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.text-dark-navy {
+  color: var(--deep-blue);
+}
+
+.text-muted-custom {
+  color: var(--muted);
+}
+
+.link-blue-custom {
+  color: var(--medical-blue);
+  transition: color 0.2s ease;
+}
+
+.link-blue-custom:hover {
+  color: var(--deep-blue);
+  text-decoration: underline;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-main);
+  padding: 0.55rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--medical-blue);
+  background-color: var(--surface);
+  color: var(--text-main);
+  box-shadow: 0 0 0 0.2rem rgba(27, 108, 161, 0.2);
+}
+
+.form-control-custom {
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.form-control-custom::placeholder {
+  color: var(--muted);
+}
+
+.form-control-custom:focus {
+  border-color: var(--medical-blue);
+  box-shadow: 0 0 0 0.22rem rgba(27, 108, 161, 0.2);
+}
+
+input[type="date"].form-control-custom {
+  color: var(--text-main);
+}
+
+.btn-primary-custom {
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.98rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary-custom:hover,
+.btn-primary-custom:focus {
+  background-color: var(--yellow-deep);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+
+.checkbox-custom {
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.checkbox-custom:checked {
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
+}
+
+.checkbox-custom:focus {
+  border-color: var(--medical-blue);
+  box-shadow: 0 0 0 0.2rem rgba(15, 138, 115, 0.22);
+}
+
+/* ==========================================================================
+   3. NAVBAR ATAS (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
+   ========================================================================== */
+header.navbar,
+header.navbar.sticky-top,
+.navbar.bg-white,
+.navbar.bg-light {
+  z-index: 1030;
+  background-color: var(--dark-bar);
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.nav-inner {
+  min-height: 64px;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.navbar-brand.brand {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+.brand-logo {
+  height: 68px;
+  width: auto;
+  max-width: 205px;
+  object-fit: contain;
+  display: block;
+  background-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+}
+
+.nav-links {
+  gap: 1.75rem;
+}
+
+.nav-links a,
+header.navbar .nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--surface);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.2rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--healthcare-green);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-links a.active,
+.nav-links a:hover,
+header.navbar .nav-link.active,
+header.navbar .nav-link:hover {
+  color: var(--soft-green);
+  font-weight: 600;
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-mental {
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: 1px solid rgba(223, 242, 234, 0.4);
+  border-radius: 999px;
+  padding: 0.52rem 1.08rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 138, 115, 0.28);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-mental:hover {
+  background-color: var(--yellow-deep);
+  color: var(--surface);
+  border-color: var(--soft-green);
+  transform: translateY(-1px);
+}
+
+header.navbar .btn-outline-success,
+header.navbar .badge.bg-success,
+header.navbar .badge.bg-success-subtle,
+header.navbar .text-bg-success {
+  color: var(--dark-bar);
+  border: 1px solid rgba(181, 224, 208, 0.85);
+  background-color: var(--soft-blue);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+header.navbar .btn-outline-success:hover {
+  background-color: var(--soft-green);
+  border-color: var(--soft-green);
+  color: var(--dark-bar);
+  transform: translateY(-1px);
+}
+
+header.navbar .btn-outline-danger,
+header.navbar .btn-danger {
+  color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: #b83b3b;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+header.navbar .btn-outline-danger:hover,
+header.navbar .btn-danger:hover {
+  background-color: #962b2b;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+header.navbar .btn-warning {
+  background-color: var(--medical-blue);
+  border-color: var(--medical-blue);
+  color: var(--surface);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+header.navbar .btn-warning:hover {
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: var(--surface);
+  color: var(--medical-blue);
+  border: 1px solid var(--medical-blue);
+  border-radius: 10px;
+  padding: 0.54rem 1.05rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--deep-blue);
+  background-color: var(--soft-blue);
+  color: var(--deep-blue);
+  transform: translateY(-1px);
+}
+
+.btn-solid {
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: none;
+  border-radius: 10px;
+  padding: 0.54rem 1.1rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-solid:hover {
+  background-color: var(--yellow-deep);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   4. HALAMAN LOGIN & DAFTAR
+   ========================================================================== */
 .bg-image-side {
-  background: linear-gradient(145deg, var(--bluish-green) 0%, #00826b 52%, var(--blue) 100%);
+  background: linear-gradient(135deg, #d7ecf7 0%, #c5e4ed 55%, #d1ede4 100%);
   padding: 3.5rem 4.5rem;
 }
 
-/* Wadah putih agar warna hijau & biru logo_gws.id.png tetap kontras */
 .logo-card-wrap {
-  background-color: var(--white);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   padding: 2rem 2.75rem;
   border-radius: 20px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 14px 30px rgba(11, 37, 64, 0.12);
 }
 
 .login-side-logo {
@@ -67,216 +371,42 @@ body {
   display: block;
 }
 
-/* Tipografi & Warna Teks */
-.subtitle-top {
-  color: var(--bluish-green);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-}
-
-.text-dark-navy {
-  color: var(--blue-dark) !important;
-}
-
-.text-muted-custom {
-  color: var(--muted) !important;
-}
-
-.link-blue-custom {
-  color: var(--blue);
-  transition: color 0.2s ease;
-}
-
-.link-blue-custom:hover {
-  color: var(--blue-dark);
-  text-decoration: underline !important;
-}
-
-/* Input Form */
-.form-control-custom {
-  height: 46px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  color: var(--black);
-  font-size: 0.95rem;
-}
-
-.form-control-custom::placeholder {
-  color: var(--muted);
-}
-
-.form-control-custom:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 0.22rem rgba(86, 180, 233, 0.28);
-}
-
-/* Tombol Utama (Senada dengan .btn-solid) */
-.btn-primary-custom {
-  background: linear-gradient(135deg, var(--bluish-green) 0%, var(--blue) 100%);
-  color: var(--white);
-  border: none;
-  border-radius: 10px;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.98rem;
-  transition: filter 0.2s ease;
-}
-
-.btn-primary-custom:hover,
-.btn-primary-custom:focus {
-  color: var(--white);
-  filter: brightness(0.94);
-}
-
 .register-wrapper {
   max-width: 560px;
 }
 
-/* Warna checkbox saat dicentang mengikuti palet GWS.id */
-.checkbox-custom {
-  border: 1.5px solid var(--border);
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.checkbox-custom:checked {
-  background-color: var(--bluish-green);
-  border-color: var(--bluish-green);
-}
-
-.checkbox-custom:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 0.2rem rgba(86, 180, 233, 0.28);
-}
-
-/* Penyesuaian warna teks input tanggal */
-input[type="date"].form-control-custom {
-  color: var(--body);
-}
-
-/* Navbar Proporsional */
-.navbar.sticky-top {
-  z-index: 1030;
-}
-
-.nav-inner {
-  min-height: 64px;
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
-}
-
-.brand-logo {
-  height: 70px;
-  width: auto;
-  max-width: 205px;
-  object-fit: contain;
-}
-
-.nav-links {
-  gap: 1.75rem;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--body);
-  font-size: 0.96rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.nav-links a.active,
-.nav-links a:hover {
-  color: var(--blue);
-  font-weight: 600;
-}
-
-.btn-mental {
-  background: linear-gradient(135deg, rgba(0, 158, 115, 0.14), rgba(0, 114, 178, 0.14));
-  color: var(--blue-dark);
-  border: 1px solid rgba(0, 114, 178, 0.35);
-  border-radius: 999px;
-  padding: 0.54rem 1.05rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.btn-mental:hover {
-  background: linear-gradient(135deg, var(--bluish-green), var(--blue));
-  color: var(--white);
-  border-color: transparent;
-}
-
-.btn-outline {
-  background: var(--white);
-  color: var(--blue-dark);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.54rem 1.05rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.btn-outline:hover {
-  border-color: var(--blue);
-  background: var(--surface-soft);
-}
-
-.btn-solid {
-  background-color: var(--yellow);
-  color: var(--black);
-  border: none;
-  border-radius: 10px;
-  padding: 0.54rem 1.1rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.btn-solid:hover {
-  filter: brightness(0.95);
-}
-
-/* Split Banner */
+/* ==========================================================================
+   5. BERANDA: HERO SECTION (BIRU DI-GRADASI HIJAU DIKIT)
+   ========================================================================== */
 .split-banner {
-  min-height: 550px;
+  min-height: 540px;
 }
 
 .banner-left {
-  background: linear-gradient(180deg, #f4faf8 0%, var(--surface-soft) 100%);
+  background-color: var(--surface);
 }
 
 .care-photo {
   height: 100%;
-  min-height: 550px;
+  min-height: 540px;
   object-fit: cover;
+  object-position: center top;
 }
 
 .care-photo[src=""] {
   opacity: 0;
 }
 
-.badge-247 {
-  position: absolute;
-  left: 24px;
-  bottom: 22px;
-  background: linear-gradient(135deg, var(--bluish-green), var(--blue));
-  color: var(--white);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-}
-
 .banner-right {
-  background: linear-gradient(145deg, var(--bluish-green) 0%, #00826b 52%, var(--blue) 100%);
-  padding: 3.5rem 4.5rem;
+  background: linear-gradient(135deg, #d7ecf7 0%, #c6e5ec 55%, #d2ede4 100%);
+  color: var(--text-main);
+  border-left: 1px solid var(--border);
+  padding: 3.25rem 3.5rem;
 }
 
 .pulse-line {
-  top: 12px;
-  height: 75px;
+  top: 10px;
+  height: 68px;
   overflow: hidden;
 }
 
@@ -287,11 +417,11 @@ input[type="date"].form-control-custom {
 }
 
 .pulse-track {
-  stroke: rgba(255, 255, 255, 0.22);
+  stroke: rgba(27, 108, 161, 0.26);
 }
 
 .pulse-beam {
-  stroke: rgba(255, 255, 255, 0.92);
+  stroke: rgba(15, 138, 115, 0.85);
   stroke-dasharray: 180 860;
   stroke-dashoffset: 1040;
   animation: pulse-travel 3.8s linear infinite;
@@ -310,43 +440,115 @@ input[type="date"].form-control-custom {
   .pulse-beam {
     animation: none;
     stroke-dasharray: none;
-    stroke: rgba(255, 255, 255, 0.45);
+    stroke: rgba(15, 138, 115, 0.35);
   }
 }
 
+.banner-content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
 .banner-content h1 {
-  font-size: clamp(2.15rem, 3.3vw, 2.9rem);
-  line-height: 1.2;
+  font-size: clamp(2.05rem, 3vw, 2.75rem);
+  line-height: 1.22;
+  color: var(--deep-blue);
 }
 
 .banner-subtitle {
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.94);
+  font-size: 1.1rem;
+  color: var(--text-main);
 }
 
-.banner-features {
-  font-size: 0.96rem;
-  color: rgba(255, 255, 255, 0.96);
+.hero-highlight-hub {
+  width: 100%;
 }
 
-.banner-features li::before {
-  content: "✓ ";
+.banner-right .stat-value {
+  font-size: clamp(1.22rem, 1.75vw, 1.58rem);
+  font-weight: 800;
+  color: var(--deep-green);
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+}
+
+.banner-right .stats-row .col-4:nth-child(2) .stat-value {
+  color: var(--healthcare-green);
+}
+
+.banner-right .stats-row .col-4:nth-child(3) .stat-value {
+  color: var(--deep-green);
+}
+
+.banner-right .stat-label {
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--yellow);
+  letter-spacing: 0.05em;
+  color: var(--deep-blue);
 }
 
-.btn-cta-yellow {
-  background: linear-gradient(135deg, #fff066 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
-  color: var(--black);
-  border: none;
-  border-radius: 10px;
-  padding: 0.9rem 1.65rem;
-  font-size: 0.98rem;
-  font-weight: 700;
+.banner-right .search-box {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0.72rem 1rem;
+  box-shadow: 0 8px 20px rgba(18, 63, 105, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-cta-yellow:hover {
-  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+.banner-right .search-box:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--medical-blue);
+  box-shadow: 0 10px 24px rgba(27, 108, 161, 0.22);
+}
+
+.banner-right .search-icon {
+  color: var(--medical-blue);
+  margin-right: 0.7rem;
+}
+
+.banner-right .search-icon img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.banner-right .search-input {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.banner-right .search-input::placeholder {
+  color: var(--muted);
+}
+
+.banner-right .popular-label {
+  color: var(--deep-blue);
+}
+
+.topik-populer-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--deep-blue);
+  background-color: var(--surface);
+  border: 1px solid var(--medical-blue);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topik-populer-pill:hover,
+.topik-populer-pill.active {
+  transform: translateY(-2px);
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
+  color: var(--surface);
+  box-shadow: 0 6px 14px rgba(15, 138, 115, 0.26);
 }
 
 @media (max-width: 991px) {
@@ -359,93 +561,33 @@ input[type="date"].form-control-custom {
   }
 
   .banner-right {
+    border-left: none;
+    border-top: 1px solid var(--border);
     padding: 2.5rem 1.75rem;
   }
 }
 
-/* Search & Highlight Hub di dalam Banner */
-.hero-highlight-hub {
-  max-width: 620px;
+/* ==========================================================================
+   6. HALAMAN & KARTU ARTIKEL
+   ========================================================================== */
+section.bg-light {
+  background-color: #f7fbfe;
+  border-top: 1px solid #d9ebf5;
+  border-bottom: 1px solid #d9ebf5;
 }
 
-.banner-right .stat-value {
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  color: var(--yellow);
-  line-height: 1.15;
-  margin-bottom: 0.2rem;
-}
-
-.banner-right .stat-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.banner-right .search-box {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 14px;
-  padding: 0.72rem 1.05rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-}
-
-.banner-right .search-box:focus-within {
-  border-color: var(--yellow);
-  box-shadow: 0 10px 26px rgba(240, 228, 66, 0.25);
-}
-
-.banner-right .search-icon {
-  color: var(--muted);
-  margin-right: 0.7rem;
-}
-
-.banner-right .search-input {
-  font-size: 0.95rem;
-  color: var(--black);
-  outline: none;
-}
-
-.banner-right .search-input::placeholder {
-  color: var(--muted);
-}
-
-.banner-right .popular-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.banner-right .topic-pill {
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  padding: 0.28rem 0.85rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.banner-right .topic-pill:hover,
-.banner-right .topic-pill.active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
-  font-weight: 600;
-}
-
-/* Hero Banner atas dengan nuansa biru gelap & gradasi brand */
 .article-hero {
-  background: linear-gradient(135deg, #042b44 0%, var(--blue-dark) 55%, var(--blue) 100%);
+  background: linear-gradient(135deg, #d7ecf7 0%, #c6e5ec 55%, #d2ede4 100%);
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
   padding: 4.25rem 1.5rem;
 }
 
 .article-hero-badge {
   display: inline-block;
-  background-color: rgba(0, 158, 115, 0.24);
-  border: 1px solid rgba(0, 158, 115, 0.55);
-  color: #6ee7b7;
+  background-color: var(--medical-blue);
+  border: 1px solid var(--medical-blue);
+  color: var(--surface);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -456,40 +598,41 @@ input[type="date"].form-control-custom {
 .article-hero-title {
   font-size: clamp(2rem, 3.2vw, 2.65rem);
   letter-spacing: -0.02em;
-  color: var(--white);
+  color: var(--deep-blue);
 }
 
 .article-hero-subtitle {
   max-width: 650px;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--muted);
 }
 
-/* Area Daftar Artikel */
 .article-list-section {
-  background-color: #f8fafc;
+  background-color: var(--surface);
 }
 
-/* Kartu Artikel */
-.article-card {
-  background-color: var(--white);
+.article-card,
+#daftarArtikelBeranda .card {
+  background-color: var(--surface);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  border: 1px solid rgba(203, 213, 225, 0.45) !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--medical-blue);
+  box-shadow: 0 8px 22px rgba(18, 63, 105, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.article-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 32px rgba(0, 114, 178, 0.12);
+.article-card:hover,
+#daftarArtikelBeranda .card:hover {
+  transform: translateY(-6px);
+  border-color: var(--healthcare-green);
+  box-shadow: 0 16px 32px rgba(18, 63, 105, 0.14);
 }
 
-/* Thumbnail Gambar & Watermark Logo di Kanan Atas */
 .article-thumb-wrap {
   height: 215px;
-  background-color: var(--surface-soft);
+  background-color: var(--soft-blue);
   overflow: hidden;
 }
 
@@ -505,32 +648,31 @@ input[type="date"].form-control-custom {
   right: 12px;
   height: 34px;
   width: auto;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   padding: 4px 8px;
   border-radius: 6px;
   object-fit: contain;
 }
 
-/* Meta Tanggal & Badge Kategori */
 .article-date {
   font-size: 0.8rem;
   color: var(--muted);
 }
 
 .article-category-badge {
-  background-color: var(--surface-soft);
-  color: var(--bluish-green);
+  background-color: #d7ebf7;
+  color: var(--deep-blue);
+  border: 1px solid #9ecae3;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.28rem 0.75rem;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
-/* Judul, Ringkasan, dan Tautan Selengkapnya */
 .article-card-title {
   font-size: 1.12rem;
   line-height: 1.4;
-  color: var(--body);
+  color: var(--deep-blue);
 }
 
 .article-card-excerpt {
@@ -547,12 +689,12 @@ input[type="date"].form-control-custom {
   display: inline-flex;
   align-items: center;
   font-size: 0.88rem;
-  color: var(--bluish-green);
+  color: var(--medical-blue);
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .article-read-more:hover {
-  color: var(--blue);
+  color: var(--healthcare-green);
 }
 
 .article-read-more i {
@@ -563,128 +705,165 @@ input[type="date"].form-control-custom {
   transform: translateX(4px);
 }
 
-/* Layanan Kesehatan Mental */
+body.high-contrast .article-hero {
+  background: var(--black);
+  border-bottom: 2px solid var(--border);
+}
+
+body.high-contrast .article-card {
+  border: 2px solid var(--border);
+  box-shadow: none;
+}
+
+body.high-contrast .article-card-title,
+body.high-contrast .article-card-excerpt,
+body.high-contrast .article-date {
+  color: var(--black);
+}
+
+/* ==========================================================================
+   7. BAGIAN KESEHATAN MENTAL & SKRINING PHQ-9 (HIJAU DI-GRADASI BIRU DIKIT)
+   ========================================================================== */
 .mental-section {
-  background: linear-gradient(135deg, var(--bluish-green) 0%, #00826b 50%, var(--blue) 100%);
-  position: relative;
-  overflow: hidden;
+  background: linear-gradient(135deg, #d2efe3 0%, #c3e8de 55%, #cce7f0 100%);
+  border-top: 1px solid #96cfb2;
+  border-bottom: 1px solid #96cfb2;
 }
 
-.mental-section::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  top: -160px;
-  right: -120px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.mental-section .container {
-  position: relative;
-  z-index: 1;
+.mental-heading-group {
+  color: var(--text-main);
 }
 
 .mental-kicker {
-  font-size: 0.8rem;
+  display: inline-block;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
-  color: var(--yellow);
+  color: var(--surface);
+  background-color: var(--healthcare-green);
+  border: 1px solid var(--deep-green);
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
 }
 
 .mental-title {
   font-size: clamp(1.7rem, 3.2vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: -0.5px;
+  color: var(--deep-green);
 }
 
 .mental-desc {
   font-size: 1.02rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
   max-width: 540px;
 }
 
 .mental-disclaimer {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
   max-width: 540px;
 }
 
 .mental-btn-primary {
-  background-color: var(--yellow);
-  color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: 2px solid var(--deep-green);
   border-radius: 999px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 16px rgba(15, 138, 115, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .mental-btn-primary:hover {
   background-color: var(--yellow-deep);
-  border-color: var(--yellow-deep);
-  color: var(--black);
+  border-color: var(--deep-green);
+  color: var(--surface);
   transform: translateY(-2px);
 }
 
 .mental-btn-secondary {
-  background: transparent;
-  color: var(--white);
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: var(--surface);
+  color: var(--deep-green);
+  border: 2px solid var(--healthcare-green);
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .mental-btn-secondary:hover {
-  background-color: var(--white);
-  color: var(--blue-dark);
+  background-color: var(--healthcare-green);
+  border-color: var(--deep-green);
+  color: var(--surface);
+  transform: translateY(-2px);
 }
 
 .mental-btn-primary:focus-visible,
 .mental-btn-secondary:focus-visible,
 .mental-code-pill:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--healthcare-green);
   outline-offset: 3px;
 }
 
 .mental-card {
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: var(--surface);
+  border: 1.5px solid #96cfb2;
+  border-top: 4px solid var(--healthcare-green);
+  box-shadow: 0 14px 32px rgba(9, 92, 76, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mental-card-header {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
-  color: var(--bluish-green);
-  border-color: var(--border) !important;
+  color: var(--deep-green);
+  border-color: #cdebe0;
 }
 
 .mental-step-num {
   width: 42px;
   height: 42px;
-  background-color: var(--surface-soft);
-  color: var(--bluish-green);
+  background-color: var(--healthcare-green);
+  color: var(--surface);
   font-size: 0.9rem;
 }
 
+.mental-card .d-flex.flex-column.gap-4 > div:nth-child(2) .mental-step-num {
+  background-color: var(--yellow-deep);
+  color: var(--surface);
+}
+
+.mental-card .d-flex.flex-column.gap-4 > div:nth-child(3) .mental-step-num {
+  background-color: var(--deep-green);
+  color: var(--surface);
+}
+
+.mental-card p.text-muted {
+  color: var(--muted);
+}
+
 .mental-item-title {
-  color: var(--blue-dark);
+  color: var(--deep-green);
 }
 
 .mental-help-box {
-  background-color: #fff4ec;
-  border: 1px solid rgba(213, 94, 0, 0.3);
+  background: linear-gradient(90deg, #d7f0e6 0%, #c8e7e4 100%);
+  border: 1px solid #96cfb2;
 }
 
 .mental-code-pill {
-  background-color: var(--vermilion);
-  color: var(--white);
+  background-color: var(--healthcare-green);
+  color: var(--surface);
   padding: 0.4rem 1.1rem;
   border-radius: 999px;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mental-code-pill:last-child {
+  background-color: var(--deep-green);
 }
 
 .mental-code-pill:hover {
-  background-color: #b34d00;
-  color: var(--white);
+  background-color: var(--yellow-deep);
+  color: var(--surface);
+  transform: translateY(-1px);
 }
 
 body.high-contrast .mental-section {
@@ -697,99 +876,289 @@ body.high-contrast .mental-kicker {
 
 @media (max-width: 575.98px) {
   .mental-card {
-    padding: 1.5rem !important;
+    padding: 1.5rem;
   }
 }
 
-/* Dukungan High Contrast Mode */
-body.high-contrast .article-hero {
-  background: var(--black);
-  border-bottom: 2px solid var(--border);
+/* Wizard Skrining PHQ-9 */
+.phq-wrap {
+  max-width: 820px;
 }
 
-body.high-contrast .article-card {
-  border: 2px solid var(--border) !important;
+.phq-back-btn {
+  border-radius: 10px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.phq-back-btn:hover {
+  background-color: var(--soft-blue);
+  border-color: var(--medical-blue);
+  color: var(--deep-blue);
+}
+
+.phq-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(18, 63, 105, 0.08);
+}
+
+.phq-progress {
+  height: 6px;
+  background-color: var(--soft-blue);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.phq-progress-bar {
+  height: 100%;
+  background-color: var(--healthcare-green);
+  transition: width 0.25s ease;
+}
+
+.phq-badge-periode {
+  display: inline-block;
+  background-color: var(--soft-green);
+  color: var(--deep-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.phq-option-btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.phq-option-btn:hover {
+  border-color: var(--medical-blue);
+  background-color: var(--soft-blue);
+}
+
+.phq-option-btn.terpilih {
+  border-color: var(--healthcare-green);
+  background-color: var(--soft-green);
+  color: var(--deep-green);
+  font-weight: 600;
+}
+
+.phq-score-pill {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   8. LAYANAN, AKSESIBILITAS MANDIRI & TENTANG
+   ========================================================================== */
+#layanan {
+  background-color: var(--surface);
+  border-top: 1px solid #d9ebf5;
+  border-bottom: 1px solid #d9ebf5;
+}
+
+#layanan .card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 22px rgba(18, 63, 105, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+#layanan .card:hover {
+  transform: translateY(-6px);
+  border-color: var(--healthcare-green);
+  box-shadow: 0 16px 30px rgba(18, 63, 105, 0.14);
+}
+
+#layanan .card i {
+  display: inline-block;
+  color: var(--medical-blue);
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+#layanan .col-md-3:nth-child(2) .card i,
+#layanan .col-md-3:nth-child(4) .card i {
+  color: var(--healthcare-green);
+}
+
+#layanan .card:hover i {
+  color: var(--deep-blue);
+  transform: scale(1.1) translateY(-2px);
+}
+
+.mandiri-section {
+  background: linear-gradient(135deg, #d7ecf7 0%, #c6e5ec 55%, #d2ede4 100%);
+  border-top: 1px solid var(--border);
+}
+
+.mandiri-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--surface);
+  background-color: var(--medical-blue);
+  border: 1px solid var(--medical-blue);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.mandiri-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--deep-blue);
+}
+
+.mandiri-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.mandiri-feature-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px rgba(18, 63, 105, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mandiri-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(18, 63, 105, 0.14);
+}
+
+.mandiri-step-num {
+  width: 42px;
+  height: 42px;
+  background-color: var(--soft-blue);
+  color: var(--deep-blue);
+  font-size: 0.86rem;
+}
+
+.mandiri-feature-card:nth-child(2) .mandiri-step-num {
+  background-color: var(--soft-green);
+  color: var(--deep-green);
+}
+
+.mandiri-feature-card:nth-child(3) .mandiri-step-num {
+  background-color: var(--soft-blue);
+  color: var(--deep-blue);
+}
+
+.mandiri-item-title {
+  color: var(--deep-blue);
+}
+
+.tentang-section {
+  background-color: var(--surface);
+  border-top: 1px solid #d9ebf5;
+  border-bottom: 1px solid #d9ebf5;
+}
+
+.tentang-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--medical-blue);
+  border-radius: 20px;
+  padding: 2rem 2.25rem;
+  box-shadow: 0 10px 24px rgba(18, 63, 105, 0.08);
+}
+
+body.high-contrast .mandiri-section,
+body.high-contrast .tentang-section {
+  background-color: var(--white);
+}
+
+body.high-contrast .mandiri-feature-card {
+  border: 2px solid var(--border);
   box-shadow: none;
 }
 
-body.high-contrast .article-card-title,
-body.high-contrast .article-card-excerpt,
-body.high-contrast .article-date {
-  color: var(--black);
+@media (min-width: 768px) {
+  #f .profil-grid-atas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  #f .profil-kolom-kiri,
+  #f .profil-kolom-kanan {
+    flex: 1 1 calc(50% - 0.75rem);
+    min-width: 0;
+  }
 }
 
-/* Emergency Call Strip */
-.emergency-strip {
-  background: linear-gradient(90deg, #003e63 0%, var(--blue-dark) 55%, #004c78 100%);
+/* ==========================================================================
+   9. EFEK TIMBUL SAAT SCROLL (SCROLL REVEAL)
+   ========================================================================== */
+.efek-timbul {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.emergency-strip.sticky-bottom {
-  z-index: 1020;
+.efek-timbul.terlihat {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-.emergency-icon {
-  width: 42px;
-  height: 42px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  overflow: hidden;
-  padding: 0;
+@media (prefers-reduced-motion: reduce) {
+  .efek-timbul,
+  .efek-timbul.terlihat {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #layanan .card:hover,
+  .article-card:hover,
+  .mandiri-feature-card:hover,
+  .topik-populer-pill:hover,
+  #layanan .card:hover i {
+    transform: none;
+  }
 }
 
-.emergency-logo {
-  width: 95px;
-  height: 95px;
-  object-fit: contain;
-  display: block;
-  transform: translateY(1.7px);
-}
-
-.emergency-title {
-  font-size: 1rem;
-  line-height: 1.25;
-}
-
-.emergency-desc {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.btn-emergency-primary {
-  color: var(--blue-dark);
-  padding: 0.5rem 1rem;
-}
-
-.btn-emergency-primary:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
-}
-
-.btn-emergency-secondary {
-  padding: 0.5rem 1rem;
-}
-
-.btn-emergency-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-}
-
-/* Navbar Admin */
+/* ==========================================================================
+   10. PANEL ADMIN
+   ========================================================================== */
 .navbar-admin {
-  background: linear-gradient(135deg, var(--gws-primary) 0%, var(--gws-primary-dark) 100%);
+  background-color: var(--dark-bar);
   padding: 0.85rem 1.5rem;
 }
 
-/* Kartu Statistik */
 .stat-card {
+  background-color: var(--surface);
   border-radius: 16px;
-  border: 1px solid rgba(13, 138, 106, 0.12);
+  border: 1px solid var(--border);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(16, 42, 67, 0.08) !important;
+  box-shadow: 0 10px 24px rgba(18, 63, 105, 0.12);
 }
 
 .stat-icon {
@@ -802,14 +1171,13 @@ body.high-contrast .article-date {
   font-size: 1.4rem;
 }
 
-/* Tab Navigasi */
 .nav-tabs {
-  border-bottom: 2px solid #dce6e3;
+  border-bottom: 2px solid var(--soft-blue);
   gap: 0.5rem;
 }
 
 .nav-tabs .nav-link {
-  color: #52606d;
+  color: var(--muted);
   border: none;
   border-bottom: 3px solid transparent;
   border-radius: 8px 8px 0 0;
@@ -818,62 +1186,47 @@ body.high-contrast .article-date {
 }
 
 .nav-tabs .nav-link:hover {
-  color: var(--gws-primary);
-  background-color: rgba(13, 138, 106, 0.05);
+  color: var(--medical-blue);
+  background-color: var(--soft-blue);
 }
 
 .nav-tabs .nav-link.active {
-  color: var(--gws-primary);
-  background-color: var(--white);
-  border-bottom: 3px solid var(--gws-primary);
+  color: var(--deep-blue);
+  background-color: var(--surface);
+  border-bottom: 3px solid var(--healthcare-green);
 }
 
-/* Card & Form Admin */
 .admin-panel .card {
-  border: 1px solid #e2e8f0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 20px rgba(18, 63, 105, 0.06);
 }
 
 .admin-panel .card-header {
-  background-color: var(--white);
-  border-bottom: 1px solid #edf2f1;
-  border-radius: 16px 16px 0 0 !important;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--soft-blue);
+  border-radius: 16px 16px 0 0;
   padding: 1rem 1.25rem;
-  color: var(--gws-navy);
+  color: var(--deep-blue);
   font-weight: 700;
 }
 
-.form-control,
-.form-select {
-  border-radius: 10px;
-  border: 1px solid #d9e2ec;
-  padding: 0.55rem 0.85rem;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: var(--gws-primary);
-  box-shadow: 0 0 0 0.2rem rgba(13, 138, 106, 0.15);
-}
-
-/* Tombol Utama GWS */
 .btn-gws {
-  background-color: var(--gws-primary);
-  border-color: var(--gws-primary);
-  color: var(--white);
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
+  color: var(--surface);
   border-radius: 10px;
   padding: 0.6rem 1rem;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-gws:hover {
-  background-color: var(--gws-primary-dark);
-  border-color: var(--gws-primary-dark);
-  color: var(--white);
+  background-color: var(--yellow-deep);
+  border-color: var(--yellow-deep);
+  color: var(--surface);
 }
 
-/* Tabel Data Admin & Perapihan Kolom */
 .admin-panel .table-responsive {
   overflow-x: auto;
 }
@@ -882,7 +1235,8 @@ body.high-contrast .article-date {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #627d98;
+  color: var(--deep-blue);
+  background-color: var(--soft-blue);
   border-bottom-width: 1px;
   white-space: nowrap;
   vertical-align: middle;
@@ -890,7 +1244,7 @@ body.high-contrast .article-date {
 
 .table tbody td {
   font-size: 0.9rem;
-  color: var(--body);
+  color: var(--text-main);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -913,8 +1267,8 @@ body.high-contrast .article-date {
 }
 
 .btn-edit-faskes {
-  background-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--medical-blue);
+  color: var(--surface);
   border: none;
   border-radius: 8px;
   padding: 0.35rem 0.75rem;
@@ -925,97 +1279,63 @@ body.high-contrast .article-date {
 }
 
 .btn-edit-faskes:hover {
-  background-color: var(--yellow-deep);
-  color: var(--black);
+  background-color: var(--deep-blue);
+  color: var(--surface);
   transform: translateY(-1px);
 }
 
 .btn-lihat-web {
-  color: #00875A;
-  background-color: var(--white);
-  border: 1.5px solid #00875A;
+  color: var(--healthcare-green);
+  background-color: var(--surface);
+  border: 1.5px solid var(--healthcare-green);
   transition: all 0.25s ease;
 }
 
 .btn-lihat-web:hover {
-  color: var(--white) !important;
-  background: linear-gradient(90deg, #008a60 0%, #0b649f 100%) !important;
-  border-color: transparent !important;
+  color: var(--surface);
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
 }
 
-.mandiri-section {
-  background-color: #f8fafc;
-  border-top: 1px solid rgba(203, 213, 225, 0.45);
-  border-bottom: 1px solid rgba(203, 213, 225, 0.45);
-}
-
-.mandiri-title {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  line-height: 1.2;
-  color: var(--body);
-}
-
-.mandiri-desc {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.mandiri-feature-card {
-  border: 1px solid rgba(203, 213, 225, 0.65);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.mandiri-feature-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 114, 178, 0.08);
-}
-
-.mandiri-step-num {
-  width: 40px;
-  height: 40px;
-  background-color: var(--surface-soft);
-  color: var(--bluish-green);
-  font-size: 0.85rem;
-}
-
-.mandiri-item-title {
-  color: var(--blue-dark);
-}
-
-body.high-contrast .mandiri-section {
-  background-color: var(--white);
-}
-
-body.high-contrast .mandiri-feature-card {
-  border: 2px solid var(--border);
-  box-shadow: none;
-}
-
-/* Site Footer */
+/* ==========================================================================
+   11. FOOTER BAWAH & STRIP DARURAT (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
+   ========================================================================== */
 .site-footer {
-  background-color: var(--blue-dark);
-  background-image: none;
+  background-color: var(--dark-bar);
+  color: var(--surface);
 }
 
 .footer-top {
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+.footer-brand,
+.footer-logo-wrap {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
 .footer-logo {
-  height: 36px;
+  height: 58px;
+  max-height: 62px;
   width: auto;
+  max-width: 190px;
   object-fit: contain;
+  display: block;
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
 }
 
 .footer-tagline {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--soft-green);
   font-size: 0.78rem;
 }
 
 .footer-links a {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--surface);
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
@@ -1023,19 +1343,82 @@ body.high-contrast .mandiri-feature-card {
 }
 
 .footer-links a:hover {
-  color: var(--yellow);
+  color: var(--healthcare-green);
 }
 
 .footer-bottom {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--soft-blue);
   font-size: 0.82rem;
 }
 
-/* Emergency Call Strip */
 .emergency-strip {
-  background-color: var(--blue-dark);
-  background-image: none;
+  background-color: var(--dark-bar);
+  color: var(--surface);
   border-top: none;
+  box-shadow: 0 -4px 18px rgba(11, 37, 64, 0.35);
+}
+
+.emergency-strip.sticky-bottom {
+  z-index: 1020;
+}
+
+.emergency-icon {
+  width: 42px;
+  height: 42px;
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  padding: 0;
+}
+
+.emergency-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  transform: translateY(1.7px);
+}
+
+.emergency-title {
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--surface);
+}
+
+.emergency-desc {
+  font-size: 0.85rem;
+  color: var(--soft-blue);
+}
+
+.btn-emergency-primary {
+  background-color: var(--healthcare-green);
+  border-color: var(--healthcare-green);
+  color: var(--surface);
+  padding: 0.5rem 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-emergency-primary:hover {
+  background-color: var(--yellow-deep);
+  border-color: var(--soft-green);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.btn-emergency-secondary {
+  color: var(--surface);
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.5rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-emergency-secondary:hover {
+  background-color: var(--medical-blue);
+  border-color: var(--medical-blue);
+  color: var(--surface);
+  transform: translateY(-1px);
 }
 
 body.high-contrast .site-footer,
