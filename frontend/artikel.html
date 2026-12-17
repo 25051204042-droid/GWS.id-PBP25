@@ -23,8 +23,7 @@
         data-bs-target="#menuUtamaGws"
         aria-controls="menuUtamaGws"
         aria-expanded="false"
-        aria-label="Buka atau tutup menu navigasi"
-      >
+        aria-label="Buka atau tutup menu navigasi">
         <i class="bi bi-list fs-2 text-white" aria-hidden="true"></i>
       </button>
 
@@ -49,7 +48,7 @@
   </header>
 
     <main>
-        <!-- Hero Banner Artikel -->
+        // HERO BANER ARTIKEL
         <section class="article-hero text-center text-white">
             <div class="container">
                 <span class="article-hero-badge text-uppercase">ARTIKEL &amp; TIPS KESEHATAN</span>
@@ -60,14 +59,14 @@
             </div>
         </section>
 
-        <!-- Daftar Kartu Artikel -->
+        // KARTU ARTIKEL
         <section class="article-list-section py-5">
             <div class="container py-2">
                 
-                <!-- Area Baca Detail Artikel Penuh (Muncul saat "Baca Selengkapnya" diklik) -->
+                // BACA SELENGKAPNYA.....
                 <div id="detailArtikel" class="mb-5 d-none"></div>
 
-                <!-- Bar Pencarian & Filter Kategori -->
+                // SEARCH DAN FILTER ARTIKEL
                 <div class="row g-3 justify-content-between align-items-center mb-4">
                     <div class="col-md-5">
                         <input type="text" id="cariArtikel" class="form-control rounded-pill px-4" placeholder="Cari judul atau topik artikel...">
@@ -79,7 +78,7 @@
                     </div>
                 </div>
 
-                <!-- Wadah Grid Kartu Artikel Dinamis dari Database -->
+                // GRIP KARTU ARTIKEL
                 <div class="row g-4 justify-content-center" id="daftarArtikelContainer">
                     <p class="text-center text-muted py-4">Memuat artikel kesehatan...</p>
                 </div>
@@ -110,7 +109,7 @@
     <script src="platform.js"></script>
 
     <script>
-        // 1. Sinkronisasi Navbar Login (Pengguna / Admin)
+        // SINGKRON KAN NAVBARNTA ADMIN/ PENGGUNA
         const userLogin = JSON.parse(localStorage.getItem('gws_user'));
         const areaAuth = document.getElementById('areaAuthNavbar');
         if (userLogin && areaAuth) {
@@ -131,7 +130,7 @@
             window.location.reload();
         }
 
-        // 2. Muat Kategori & Artikel dari Database
+        // MUAT KATEGORI DAN ARTIKEL
         let semuaArtikelTerbit = [];
         let daftarKategori = [];
 
@@ -154,7 +153,7 @@
                 const res = await fetch('/api/artikel');
                 const data = await res.json();
 
-                // Hanya tampilkan artikel berstatus 'terbit'
+                // HANYA MENAMPILKAN ARTIKEL YG BERSTATUS TERBIT
                 semuaArtikelTerbit = Array.isArray(data)
                     ? data.filter(a => a.status === 'terbit')
                     : [];
@@ -180,7 +179,7 @@
                         if (cocokByNama) {
                             select.value = cocokByNama.value;
                         } else {
-                            // Jika nama kategori belum ada di dropdown, cari lewat nama_kategori
+                            // KALO KATEGORI BLM ADA DI DROPDOWN, CARI LEWAT nama_kategori
                             select.dataset.namaFilter = kategoriParam.trim().toLowerCase();
                         }
                     }

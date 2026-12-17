@@ -47,7 +47,7 @@ app.get('/api/buat-admin', async (req, res) => {
   }
 });
 
-// 2. API DAFTAR AKUN BARU (REGISTER)
+// 2. DAFTAR AKUN BARU (REGISTER)
 app.post('/api/register', async (req, res) => {
   const { nama_lengkap, username, telepon, tanggal_lahir, jenis_kelamin, email, password } = req.body;
   if (!nama_lengkap || !email || !password) return res.status(400).json({ pesan: 'Nama, email, dan kata sandi wajib diisi' });
@@ -86,7 +86,7 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-// 3. API LOGIN
+// 3. LOGIN
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -109,7 +109,7 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// 4. API KATEGORI & ARTIKEL
+// 4. KATEGORI & ARTIKEL
 app.get('/api/kategori', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM kategori');
   res.json(rows);
@@ -129,7 +129,7 @@ app.get('/api/artikel', async (req, res) => {
   }
 });
 
-// TAMBAH ARTIKEL BARU + GAMBAR
+// TAMBAH ARTIKEL + GAMBAR
 app.post('/api/artikel', wajibAdmin, upload.single('gambar'), async (req, res) => {
   const { id_penulis, id_kategori, judul, isi, tautan_sumber, status } = req.body;
   const pathGambar = req.file ? `uploads/${req.file.filename}` : 'artikel-1.jpg';
@@ -168,6 +168,7 @@ app.put('/api/artikel/:id', wajibAdmin, upload.single('gambar'), async (req, res
   }
 });
 
+// HAPUS ARTIKEL
 app.delete('/api/artikel/:id', wajibAdmin, async (req, res) => {
   await db.execute('DELETE FROM artikel WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Artikel dihapus' });
@@ -185,7 +186,7 @@ app.post('/api/kategori', wajibAdmin, async (req, res) => {
   }
 });
 
-// 6. KELOLA FASILITAS KESEHATAN (GET, POST, PUT, DELETE)
+// 6. KELOLA FASILITAS KESEHATAN
 app.get('/api/fasilitas', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
@@ -195,6 +196,7 @@ app.get('/api/fasilitas', async (req, res) => {
   }
 });
 
+// TAMBAH FASKES
 app.post('/api/fasilitas', wajibAdmin, async (req, res) => {
   const { nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd } = req.body;
   try {
@@ -208,6 +210,7 @@ app.post('/api/fasilitas', wajibAdmin, async (req, res) => {
   }
 });
 
+// EDIT FASKES
 app.put('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   const { nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd } = req.body;
   try {
@@ -226,6 +229,7 @@ app.put('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   }
 });
 
+// HAPUS FASKES
 app.delete('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   await db.execute('DELETE FROM fasilitas_kesehatan WHERE id = ?', [req.params.id]);
   res.json({ pesan: 'Fasilitas kesehatan dihapus' });
@@ -276,6 +280,7 @@ app.get('/api/profil/:id', async (req, res) => {
   res.json(rows[0]);
 });
 
+//EDIT PROFIL MEDIS
 app.put('/api/profil/:id', async (req, res) => {
   if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
   const {

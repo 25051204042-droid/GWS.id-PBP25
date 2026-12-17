@@ -72,7 +72,7 @@
     </div>
   </div>
 
-  <!-- Navigasi Tab Admin -->
+  // NAVBAR DASHBOARD ADMIN GWSIDDDDD
   <ul class="nav nav-tabs mb-3" id="adminTab" role="tablist">
     <li class="nav-item">
       <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArtikel" type="button">Kelola Artikel &amp; Kategori</button>
@@ -89,7 +89,7 @@
   </ul>
 
   <div class="tab-content">
-    <!-- TAB 1: ARTIKEL & KATEGORI -->
+    // ARTIKEL DAN KATEGORI
     <div class="tab-pane fade show active" id="tabArtikel">
       <div class="row g-4">
         <div class="col-md-5">
@@ -166,7 +166,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: FASILITAS KESEHATAN -->
+    // FASILITAS KESEHATAN
     <div class="tab-pane fade" id="tabFaskes">
       <div class="row g-4">
         <div class="col-md-4">
@@ -253,7 +253,7 @@
       </div>
     </div>
 
-    <!-- TAB: DOKTER & KONSULTAN (WhatsApp) -->
+    // DOKTER DAN KONSULTAN
     <div class="tab-pane fade" id="tabKonsultan">
       <div class="row g-4">
         <div class="col-md-4">
@@ -325,7 +325,7 @@
       </div>
     </div>
 
-    <!-- TAB 3: DATA PENGGUNA & REKAP MEDIS -->
+    // DATA PENGGUNA DAN REKAP MEDIS
     <div class="tab-pane fade" id="tabPengguna">
       <div class="card shadow-sm">
         <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -352,7 +352,7 @@
     </div>
   </div>
 
-  <!-- Modal Rekap Medis Pengguna -->
+  // REKAP MEDIS PENGGUNA
   <div class="modal fade" id="modalMedisPengguna" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content border-0 shadow">
@@ -374,7 +374,7 @@
 
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // 1. Proteksi Role Admin
+  // PROTEKSI ROLE ADMIN
   let user = null;
   try {
     user = JSON.parse(localStorage.getItem('gws_user'));
@@ -495,7 +495,7 @@
     }
   }
 
-  // 2. Muat Statistik & Daftar Pengguna + Rekap Medis
+  //  MUAT ULANG STATISTIK, DAFTAR PENGGUNA, DAN REKAP MEDIS
   async function muatRingkasan() {
     const res = await fetch('/api/admin/ringkasan', {
       headers: authHeaders()
@@ -542,7 +542,7 @@
     }).join('');
   }
 
-  // 3. Kelola Kategori & Artikel (Tambah, Edit, Hapus)
+  // KELOLA ARTIKEL DAN KATEHORI
   async function muatKategori() {
     const res = await fetch('/api/kategori');
     if (!res.ok) return;
@@ -651,7 +651,7 @@
     muatArtikel();
   }
 
-  // 4. Kelola Fasilitas Kesehatan (Tambah, Edit, Hapus)
+  // KELOLA FASKES
   async function muatFaskes() {
     const res = await fetch('/api/fasilitas');
     if (!res.ok) return;
@@ -754,7 +754,7 @@
     muatFaskes();
   }
 
-  // 5. Kelola Dokter & Konsultan (WhatsApp)
+  // KELOLA DOKTER KONSULTAN
   async function muatKonsultan() {
     const res = await fetch('/api/admin/konsultan', {
       headers: authHeaders()
@@ -840,7 +840,7 @@
     muatKonsultan();
   }
 
-  // Jalankan saat halaman dibuka
+  // JALANKAN SAT HALAMAN DIBUKA
   muatKategori();
   muatArtikel();
   muatFaskes();
