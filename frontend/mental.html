@@ -101,6 +101,11 @@
     const DASSP = ['Tidak sesuai dengan saya sama sekali', 'Sesuai dengan saya sampai tingkat tertentu', 'Sesuai dengan saya sampai batas yang dapat dipertimbangkan', 'Sangat sesuai dengan saya'];
     const SETUJU = ['Sangat tidak setuju', 'Tidak setuju', 'Netral', 'Setuju', 'Sangat setuju'];
     const NAMA_TINGKAT = ['Normal', 'Ringan', 'Sedang', 'Berat', 'Sangat berat'];
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Silakan login terlebih dahulu untuk mengikuti skrining.');
+      window.location.href = 'login.html';
+    }
 
     function tingkatDass(nilai, batas) {
       let i = 0;
@@ -404,7 +409,7 @@
     async function muatRiwayat() {
       const token = localStorage.getItem('token');
       if (!gwsUser || !token) return;
-      
+
       const r = await fetch('/api/skrining/' + gwsUser.id, {
         headers: {
           'Authorization': `Bearer ${token}`
