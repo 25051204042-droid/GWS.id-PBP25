@@ -18,6 +18,11 @@ function esc(s) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const btnDaftarMental = document.getElementById('btnDaftarMental');
+  if (btnDaftarMental) {
+    btnDaftarMental.classList.toggle('d-none', Boolean(gwsUser));
+  }
+
   const area = document.getElementById('areaAuthNavbar');
   if (!area || !gwsUser) return;
   area.innerHTML = (gwsUser.peran === 'admin'

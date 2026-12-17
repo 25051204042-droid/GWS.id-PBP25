@@ -178,9 +178,9 @@ header.navbar.sticky-top,
 }
 
 .nav-inner {
-  min-height: 64px;
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
+  min-height: 76px;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
 }
 
 .navbar-brand.brand {
@@ -190,13 +190,15 @@ header.navbar.sticky-top,
 }
 
 .brand-logo {
-  height: 68px;
+  height: 82px;
   width: auto;
-  max-width: 205px;
+  max-width: 250px;
   object-fit: contain;
   display: block;
   background-color: transparent;
   filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+  transform: scale(1.95);
+  transform-origin: left center;
 }
 
 .nav-links {
@@ -1326,6 +1328,8 @@ body.high-contrast .mandiri-feature-card {
   background-color: transparent;
   border-radius: 0;
   padding: 0;
+  transform: translateX(1px) scale(2.95);
+  transform-origin: left center;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
 }
 
