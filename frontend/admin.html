@@ -88,6 +88,9 @@
       <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabFaskes" type="button">Fasilitas Kesehatan</button>
     </li>
     <li class="nav-item">
+      <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabKonsultan" type="button">Dokter &amp; Konsultan</button>
+    </li>
+    <li class="nav-item">
       <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tabPengguna" type="button">Data Pengguna</button>
     </li>
   </ul>
@@ -248,6 +251,78 @@
                   </tr>
                 </thead>
                 <tbody id="tabelFaskes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: DOKTER & KONSULTAN (WhatsApp) -->
+    <div class="tab-pane fade" id="tabKonsultan">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center">
+              <span id="judulFormKonsultan">Tambah Dokter / Konsultan</span>
+              <span id="badgeModeKonsultan" class="badge bg-success-subtle text-success d-none">Mode Edit</span>
+            </div>
+            <div class="card-body">
+              <form id="formKonsultan">
+                <input type="hidden" id="idKonsultanEdit" value="">
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Nama Lengkap &amp; Gelar</label>
+                  <input type="text" id="konsultan_nama" class="form-control" placeholder="dr. Nama Lengkap, Sp.KJ" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Profesi</label>
+                  <select id="konsultan_profesi" class="form-select">
+                    <option value="dokter">Dokter</option>
+                    <option value="psikolog">Psikolog</option>
+                    <option value="psikiater">Psikiater</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Bidang / Spesialisasi</label>
+                  <input type="text" id="konsultan_spesialisasi" class="form-control" placeholder="Kecemasan dan stres">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Nomor WhatsApp</label>
+                  <input type="tel" id="konsultan_wa" class="form-control" placeholder="0812xxxxxxxx" required>
+                  <div class="form-text">Boleh diawali 0 atau 62. Akan disimpan dalam format 62...</div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Jam Layanan</label>
+                  <input type="text" id="konsultan_jam" class="form-control" placeholder="Senin-Jumat 09.00-17.00">
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="konsultan_aktif" checked>
+                  <label class="form-check-label small" for="konsultan_aktif">Tampilkan di halaman konsultasi</label>
+                </div>
+                <div class="d-flex gap-2 mt-3">
+                  <button type="submit" id="btnSimpanKonsultan" class="btn btn-success fw-semibold flex-grow-1">Simpan Konsultan</button>
+                  <button type="button" id="btnBatalKonsultan" onclick="resetFormKonsultan()" class="btn btn-outline-secondary d-none">Batal</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold bg-white">Daftar Dokter &amp; Konsultan</div>
+            <div class="card-body table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nama</th>
+                    <th>Profesi</th>
+                    <th>WhatsApp</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelKonsultan"></tbody>
               </table>
             </div>
           </div>
@@ -507,10 +582,94 @@
     muatFaskes();
   }
 
+  // 5. Kelola Dokter & Konsultan (WhatsApp)
+  let daftarKonsultanCache = [];
+
+  async function muatKonsultan() {
+    const res = await fetch('/api/admin/konsultan');
+    if (!res.ok) return;
+    daftarKonsultanCache = await res.json();
+    const label = { dokter: 'Dokter', psikolog: 'Psikolog', psikiater: 'Psikiater' };
+    document.getElementById('tabelKonsultan').innerHTML = daftarKonsultanCache.length
+      ? daftarKonsultanCache.map(k => `
+      <tr>
+        <td class="fw-semibold">${esc(k.nama)}<div class="small text-muted fw-normal">${esc(k.spesialisasi || '')}</div></td>
+        <td>${esc(label[k.profesi] || k.profesi)}</td>
+        <td class="small">${esc(k.nomor_wa)}</td>
+        <td>${k.aktif ? '<span class="badge bg-success">Tampil</span>' : '<span class="badge bg-secondary">Disembunyikan</span>'}</td>
+        <td>
+          <div class="aksi-faskes-group">
+            <button type="button" class="btn-edit-faskes" onclick="siapkanEditKonsultan(${k.id})">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="hapusKonsultan(${k.id})">Hapus</button>
+          </div>
+        </td>
+      </tr>`).join('')
+      : '<tr><td colspan="5" class="text-center text-muted">Belum ada dokter atau konsultan.</td></tr>';
+  }
+
+  function siapkanEditKonsultan(id) {
+    const k = daftarKonsultanCache.find(item => Number(item.id) === Number(id));
+    if (!k) return;
+    document.getElementById('idKonsultanEdit').value = k.id;
+    document.getElementById('konsultan_nama').value = k.nama || '';
+    document.getElementById('konsultan_profesi').value = k.profesi || 'dokter';
+    document.getElementById('konsultan_spesialisasi').value = k.spesialisasi || '';
+    document.getElementById('konsultan_wa').value = k.nomor_wa || '';
+    document.getElementById('konsultan_jam').value = k.jam_layanan || '';
+    document.getElementById('konsultan_aktif').checked = Boolean(k.aktif);
+    document.getElementById('judulFormKonsultan').textContent = 'Edit Dokter / Konsultan';
+    document.getElementById('badgeModeKonsultan').classList.remove('d-none');
+    document.getElementById('btnSimpanKonsultan').textContent = 'Perbarui Konsultan';
+    document.getElementById('btnBatalKonsultan').classList.remove('d-none');
+    document.getElementById('konsultan_nama').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetFormKonsultan() {
+    document.getElementById('formKonsultan').reset();
+    document.getElementById('idKonsultanEdit').value = '';
+    document.getElementById('konsultan_aktif').checked = true;
+    document.getElementById('judulFormKonsultan').textContent = 'Tambah Dokter / Konsultan';
+    document.getElementById('badgeModeKonsultan').classList.add('d-none');
+    document.getElementById('btnSimpanKonsultan').textContent = 'Simpan Konsultan';
+    document.getElementById('btnBatalKonsultan').classList.add('d-none');
+  }
+
+  document.getElementById('formKonsultan').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('idKonsultanEdit').value;
+    const payload = {
+      nama: document.getElementById('konsultan_nama').value,
+      profesi: document.getElementById('konsultan_profesi').value,
+      spesialisasi: document.getElementById('konsultan_spesialisasi').value,
+      nomor_wa: document.getElementById('konsultan_wa').value,
+      jam_layanan: document.getElementById('konsultan_jam').value,
+      aktif: document.getElementById('konsultan_aktif').checked
+    };
+    const res = await fetch(editId ? `/api/konsultan/${editId}` : '/api/konsultan', {
+      method: editId ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      resetFormKonsultan();
+      muatKonsultan();
+    } else {
+      const errData = await res.json().catch(() => ({}));
+      alert((errData.pesan || 'Gagal menyimpan data konsultan') + ' (status ' + res.status + ')');
+    }
+  });
+
+  async function hapusKonsultan(id) {
+    if (!confirm('Hapus dokter/konsultan ini?')) return;
+    await fetch(`/api/konsultan/${id}`, { method: 'DELETE' });
+    muatKonsultan();
+  }
+
   // Jalankan saat halaman dibuka
   muatKategori();
   muatArtikel();
   muatFaskes();
+  muatKonsultan();
 </script>
 </body>
 </html>

@@ -299,16 +299,23 @@ app.put('/api/profil/:id', async (req, res) => {
   }
 });
 
-// 9. SKRINING KESEHATAN MENTAL (PHQ-9)
+// 9. SKRINING KESEHATAN MENTAL (PHQ-9, GAD-7, DASS-21, Big Five)
 app.post('/api/skrining', async (req, res) => {
   const id = req.header('x-user-id');
-  const { skor, tingkat } = req.body;
+  const { skor, tingkat, jenis, detail } = req.body;
+  console.log('Data skrining diterima dari browser:', JSON.stringify(req.body));
+  const JENIS_OK = ['PHQ-9', 'GAD-7', 'DASS-21', 'Big Five'];
+  const jenisTes = JENIS_OK.includes(jenis) ? jenis : 'PHQ-9';
+  if (!Number.isFinite(Number(skor)) || !tingkat) return res.status(400).json({ pesan: 'Data skrining tidak lengkap' });
   if (!id) return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
   try {
     const [cek] = await db.query('SELECT id FROM pengguna WHERE id = ?', [id]);
     if (!cek.length) return res.status(401).json({ pesan: 'Akun tidak ditemukan di database. Keluar lalu masuk kembali.' });
-    await db.execute('INSERT INTO skrining_mental (id_pengguna, skor, tingkat) VALUES (?, ?, ?)', [id, Number(skor), tingkat]);
-    console.log('Skrining tersimpan: pengguna', id, 'skor', skor, tingkat);
+    await db.execute(
+      'INSERT INTO skrining_mental (id_pengguna, jenis, skor, tingkat, detail) VALUES (?, ?, ?, ?, ?)',
+      [id, jenisTes, Number(skor), String(tingkat).slice(0, 80), JSON.stringify(detail || {})]
+    );
+    console.log('Skrining tersimpan: pengguna', id, jenisTes, 'skor', skor, tingkat);
     res.status(201).json({ pesan: 'Hasil skrining disimpan' });
   } catch (err) {
     console.error('Gagal simpan skrining:', err.message);
@@ -318,13 +325,79 @@ app.post('/api/skrining', async (req, res) => {
 
 app.get('/api/skrining/:idPengguna', async (req, res) => {
   if (req.header('x-user-id') !== String(req.params.idPengguna)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
-  const [rows] = await db.query('SELECT * FROM skrining_mental WHERE id_pengguna = ? ORDER BY dibuat_pada DESC LIMIT 10', [req.params.idPengguna]);
-  res.json(rows);
+  try {
+    const [rows] = await db.query('SELECT * FROM skrining_mental WHERE id_pengguna = ? ORDER BY dibuat_pada DESC, id DESC LIMIT 20', [req.params.idPengguna]);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat riwayat: ' + err.message });
+  }
+});
+
+// 10. KONSULTASI VIA WHATSAPP (tenaga profesional mitra)
+function normalisasiWA(n) {
+  let d = String(n || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+
+app.get('/api/konsultan', async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT id, nama, profesi, spesialisasi, nomor_wa, jam_layanan FROM konsultan WHERE aktif = 1 ORDER BY profesi, nama');
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat daftar konsultan: ' + err.message });
+  }
+});
+
+app.get('/api/admin/konsultan', wajibAdmin, async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT * FROM konsultan ORDER BY profesi, nama');
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ pesan: 'Gagal memuat konsultan: ' + err.message });
+  }
+});
+
+app.post('/api/konsultan', wajibAdmin, async (req, res) => {
+  const { nama, profesi, spesialisasi, nomor_wa, jam_layanan, aktif } = req.body;
+  const nomor = normalisasiWA(nomor_wa);
+  if (!nama || !['dokter', 'psikolog', 'psikiater'].includes(profesi)) return res.status(400).json({ pesan: 'Nama dan profesi wajib diisi' });
+  if (nomor.length < 10 || nomor.length > 15) return res.status(400).json({ pesan: 'Nomor WhatsApp tidak valid' });
+  try {
+    await db.execute(
+      'INSERT INTO konsultan (nama, profesi, spesialisasi, nomor_wa, jam_layanan, aktif) VALUES (?, ?, ?, ?, ?, ?)',
+      [nama, profesi, spesialisasi || '', nomor, jam_layanan || '', aktif === false ? 0 : 1]
+    );
+    res.status(201).json({ pesan: 'Tenaga profesional ditambahkan' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal menambah: ' + err.message });
+  }
+});
+
+app.put('/api/konsultan/:id', wajibAdmin, async (req, res) => {
+  const { nama, profesi, spesialisasi, nomor_wa, jam_layanan, aktif } = req.body;
+  const nomor = normalisasiWA(nomor_wa);
+  if (!nama || !['dokter', 'psikolog', 'psikiater'].includes(profesi)) return res.status(400).json({ pesan: 'Nama dan profesi wajib diisi' });
+  if (nomor.length < 10 || nomor.length > 15) return res.status(400).json({ pesan: 'Nomor WhatsApp tidak valid' });
+  try {
+    const [hasil] = await db.execute(
+      'UPDATE konsultan SET nama = ?, profesi = ?, spesialisasi = ?, nomor_wa = ?, jam_layanan = ?, aktif = ? WHERE id = ?',
+      [nama, profesi, spesialisasi || '', nomor, jam_layanan || '', aktif === false ? 0 : 1, req.params.id]
+    );
+    if (hasil.affectedRows === 0) return res.status(404).json({ pesan: 'Data tidak ditemukan' });
+    res.json({ pesan: 'Data konsultan diperbarui' });
+  } catch (err) {
+    res.status(400).json({ pesan: 'Gagal memperbarui: ' + err.message });
+  }
+});
+
+app.delete('/api/konsultan/:id', wajibAdmin, async (req, res) => {
+  await db.execute('DELETE FROM konsultan WHERE id = ?', [req.params.id]);
+  res.json({ pesan: 'Tenaga profesional dihapus' });
 });
 
 async function pastikanSkema() {
-  const [[{ nama }]] = await db.query('SELECT DATABASE() AS nama');
-  console.log('Terhubung ke database:', nama);
   const kolom = {
     golongan_darah: 'VARCHAR(5)',
     tinggi_badan: 'DECIMAL(5,1)',
@@ -340,21 +413,13 @@ async function pastikanSkema() {
       console.log('Kolom ditambahkan ke profil_medis:', k);
     }
   }
-
-  const [adaArtikel] = await db.query(
-    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'artikel' AND COLUMN_NAME = 'gambar'"
+  const [adaSkrining] = await db.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'skrining_mental' AND COLUMN_NAME = 'detail'"
   );
-  if (!adaArtikel.length) {
-    await db.query("ALTER TABLE artikel ADD COLUMN gambar VARCHAR(255) DEFAULT 'artikel-1.jpg'");
-    console.log('Kolom gambar ditambahkan ke artikel');
-  }
-
-  const [adaTingkat] = await db.query(
-    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'skrining_mental' AND COLUMN_NAME = 'tingkat'"
-  );
-  if (!adaTingkat.length) {
-    await db.query("ALTER TABLE skrining_mental ADD COLUMN tingkat VARCHAR(40) NOT NULL DEFAULT '' AFTER skor");
-    console.log('Kolom tingkat ditambahkan ke skrining_mental');
+  await db.query('ALTER TABLE skrining_mental MODIFY tingkat VARCHAR(80) NOT NULL');
+  if (!adaSkrining.length) {
+    await db.query('ALTER TABLE skrining_mental ADD COLUMN detail TEXT');
+    console.log('Kolom ditambahkan ke skrining_mental: detail');
   }
 }
 

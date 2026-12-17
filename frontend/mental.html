@@ -12,7 +12,7 @@
 <header class="navbar navbar-expand-lg border-bottom py-0 sticky-top">
   <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
     <a href="index.html" class="navbar-brand brand m-0 p-0"><img src="logo_gws.id.png" alt="GWS.id" class="brand-logo"></a>
-    <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0"><a href="index.html#beranda">Beranda</a><a href="index.html#layanan">Layanan</a><a href="index.html#tentang">Tentang</a><a href="artikel.html">Informasi Kesehatan</a><a href="faskes.html">Faskes</a></nav>
+    <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0"><a href="index.html#beranda">Beranda</a><a href="index.html#layanan">Layanan</a><a href="index.html#tentang">Tentang</a><a href="artikel.html">Informasi Kesehatan</a><a href="faskes.html">Faskes</a><a href="konsultasi.html">Konsultasi</a></nav>
     <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
       <a href="mental.html" class="btn-mental text-decoration-none">Kesehatan Mental</a>
       <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
@@ -23,16 +23,15 @@
   </div>
 </header>
 
+
 <main class="py-5">
   <div class="container phq-wrap">
-    <div class="d-flex flex-column flex-sm-row align-items-sm-start justify-content-between gap-3 mb-4">
-      <div>
-        <h1 class="fw-bold fs-2 mb-1 text-dark">Skrining Kesehatan Mental (PHQ-9)</h1>
-        <p class="text-muted mb-0">
-          Kuesioner PHQ-9 membantu mengenali gejala depresi dalam 2 minggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.
-        </p>
-      </div>
+    <div class="mb-4">
+      <h1 id="judulHalaman" class="fw-bold fs-2 mb-1 text-dark">Skrining Kesehatan Mental</h1>
+      <p id="deskripsiTes" class="text-muted mb-3"></p>
+      <div id="pilihTes" class="d-flex flex-wrap gap-2" role="group" aria-label="Pilih kuesioner"></div>
     </div>
+
 
     <div id="kotakKuesioner" class="phq-card p-4 p-md-5">
       <div class="d-flex justify-content-between align-items-center small text-muted mb-2">
@@ -40,17 +39,22 @@
         <span id="labelPersen">0% Selesai</span>
       </div>
 
+
       <div class="phq-progress mb-4">
         <div id="barKemajuan" class="phq-progress-bar" style="width: 0%;"></div>
       </div>
 
+
       <div class="mb-2">
-        <span class="phq-badge-periode">DALAM 2 MINGGU TERAKHIR</span>
+        <span id="badgePeriode" class="phq-badge-periode">DALAM 2 MINGGU TERAKHIR</span>
       </div>
 
-      <h2 id="teksPertanyaan" class="fw-bold fs-4 text-dark mb-4"></h2>
+
+      <h2 id="teksPertanyaan" class="fw-bold fs-4 text-dark mb-4" aria-live="polite"></h2>
+
 
       <div id="daftarOpsi" class="d-flex flex-column gap-3 mb-4"></div>
+
 
       <div class="d-flex align-items-center justify-content-between pt-2 border-top">
         <button type="button" id="btnSebelumnya" class="btn btn-sm btn-outline-secondary rounded-pill px-3 invisible">
@@ -60,7 +64,8 @@
       </div>
     </div>
 
-    <div id="kotakHasil" class="phq-card p-4 p-md-5 mt-4 d-none"></div>
+
+    <div id="kotakHasil" class="phq-card p-4 p-md-5 mt-4 d-none" aria-live="polite"></div>
     <div id="riwayatWrap" class="d-none mt-4">
       <h2 class="h5 fw-bold">Riwayat skrining Anda</h2>
       <ul id="riwayat" class="list-group"></ul>
@@ -71,29 +76,178 @@
   </div>
 </main>
 
+
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
-const PERTANYAAN = [
-  'Kurang berminat atau kurang senang melakukan sesuatu',
-  'Merasa murung, sedih, atau putus asa',
-  'Sulit tidur, tidur terlalu lama, atau sering terbangun',
-  'Merasa lelah atau kurang berenergi',
-  'Nafsu makan berkurang atau makan berlebihan',
-  'Merasa buruk tentang diri sendiri atau merasa gagal',
-  'Sulit berkonsentrasi (misal membaca atau menonton)',
-  'Bergerak/berbicara sangat lambat, atau justru gelisah tak bisa diam',
-  'Muncul pikiran lebih baik mati atau menyakiti diri sendiri'
-];
+const FREK = ['Tidak pernah', 'Beberapa hari', 'Lebih dari separuh hari', 'Hampir setiap hari'];
+const DASSP = ['Tidak sesuai dengan saya sama sekali', 'Sesuai dengan saya sampai tingkat tertentu', 'Sesuai dengan saya sampai batas yang dapat dipertimbangkan', 'Sangat sesuai dengan saya'];
+const SETUJU = ['Sangat tidak setuju', 'Tidak setuju', 'Netral', 'Setuju', 'Sangat setuju'];
+const NAMA_TINGKAT = ['Normal', 'Ringan', 'Sedang', 'Berat', 'Sangat berat'];
 
-const PILIHAN = [
-  'Tidak pernah',
-  'Beberapa hari',
-  'Lebih dari separuh hari',
-  'Hampir setiap hari'
-];
+function tingkatDass(nilai, batas) {
+  let i = 0;
+  while (i < batas.length && nilai >= batas[i]) i += 1;
+  return NAMA_TINGKAT[i];
+}
 
-const jawaban = Array(PERTANYAAN.length).fill(null);
+const TES = {
+  'PHQ-9': {
+    judul: 'PHQ-9 (Depresi)',
+    deskripsi: 'Kuesioner PHQ-9 membantu mengenali gejala depresi dalam 2 minggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.',
+    periode: 'DALAM 2 MINGGU TERAKHIR',
+    mulai: 0,
+    pilihan: FREK,
+    pertanyaan: [
+      'Kurang berminat atau kurang senang melakukan sesuatu',
+      'Merasa murung, sedih, atau putus asa',
+      'Sulit tidur, tidur terlalu lama, atau sering terbangun',
+      'Merasa lelah atau kurang berenergi',
+      'Nafsu makan berkurang atau makan berlebihan',
+      'Merasa buruk tentang diri sendiri atau merasa gagal',
+      'Sulit berkonsentrasi (misal membaca atau menonton)',
+      'Bergerak/berbicara sangat lambat, atau justru gelisah tak bisa diam',
+      'Muncul pikiran lebih baik mati atau menyakiti diri sendiri'
+    ],
+    bahaya: j => j[8] > 0,
+    hitung(j) {
+      const s = j.reduce((a, b) => a + b, 0);
+      const [t, saran] = s <= 4 ? ['Minimal', 'Gejala minimal. Pertahankan pola hidup sehat.']
+        : s <= 9 ? ['Ringan', 'Gejala ringan. Pantau, jaga tidur, aktivitas fisik, dan bercerita pada orang tepercaya.']
+        : s <= 14 ? ['Sedang', 'Gejala sedang. Disarankan berkonsultasi dengan tenaga profesional.']
+        : s <= 19 ? ['Cukup berat', 'Gejala cukup berat. Segera konsultasi ke psikolog/psikiater atau puskesmas.']
+        : ['Berat', 'Gejala berat. Segera cari bantuan profesional.'];
+      return { skor: s, tingkat: t, maks: 27, judul: `Skor: ${s}/27 — ${t}`, isi: `<p>${saran}</p>`, detail: {} };
+    }
+  },
+
+  'GAD-7': {
+    judul: 'GAD-7 (Kecemasan)',
+    deskripsi: 'Kuesioner GAD-7 membantu mengenali gejala kecemasan dalam 2 minggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.',
+    periode: 'DALAM 2 MINGGU TERAKHIR',
+    mulai: 0,
+    pilihan: FREK,
+    pertanyaan: [
+      'Merasa gugup, cemas, atau tegang',
+      'Tidak mampu menghentikan atau mengendalikan rasa khawatir',
+      'Terlalu mengkhawatirkan berbagai hal',
+      'Sulit untuk rileks',
+      'Sangat gelisah sehingga sulit duduk diam',
+      'Mudah kesal atau mudah marah',
+      'Merasa takut seolah-olah sesuatu yang buruk akan terjadi'
+    ],
+    bahaya: () => false,
+    hitung(j) {
+      const s = j.reduce((a, b) => a + b, 0);
+      const [t, saran] = s <= 4 ? ['Minimal', 'Kecemasan minimal. Pertahankan kebiasaan yang membuat Anda tenang.']
+        : s <= 9 ? ['Ringan', 'Kecemasan ringan. Coba latihan pernapasan, olahraga ringan, dan atur waktu istirahat.']
+        : s <= 14 ? ['Sedang', 'Kecemasan sedang. Disarankan berkonsultasi dengan tenaga profesional.']
+        : ['Berat', 'Kecemasan berat. Segera cari bantuan psikolog/psikiater atau puskesmas.'];
+      return { skor: s, tingkat: t, maks: 21, judul: `Skor: ${s}/21 — ${t}`, isi: `<p>${saran}</p>`, detail: {} };
+    }
+  },
+
+  'DASS-21': {
+    judul: 'DASS-21 (Depresi, Kecemasan, Stres)',
+    deskripsi: 'Kuesioner DASS-21 mengukur depresi, kecemasan, dan stres selama seminggu terakhir. Ini alat penapisan, <strong>bukan diagnosis</strong>.',
+    periode: 'SELAMA SEMINGGU TERAKHIR',
+    mulai: 0,
+    pilihan: DASSP,
+    pertanyaan: [
+      'Saya merasa sulit untuk menenangkan diri',
+      'Saya merasa mulut saya kering',
+      'Saya tidak dapat merasakan perasaan positif sama sekali',
+      'Saya mengalami kesulitan bernapas (misalnya napas cepat atau sesak tanpa aktivitas fisik)',
+      'Saya merasa sulit untuk memulai melakukan sesuatu',
+      'Saya cenderung bereaksi berlebihan terhadap suatu situasi',
+      'Saya merasa gemetar (misalnya pada tangan)',
+      'Saya merasa banyak menghabiskan energi karena cemas',
+      'Saya khawatir pada situasi yang dapat membuat saya panik dan mempermalukan diri sendiri',
+      'Saya merasa tidak ada hal yang dapat diharapkan',
+      'Saya merasa mudah gelisah',
+      'Saya merasa sulit untuk rileks',
+      'Saya merasa sedih dan tertekan',
+      'Saya tidak sabar terhadap hal-hal yang menghalangi saya',
+      'Saya merasa hampir panik',
+      'Saya tidak antusias terhadap hal apa pun',
+      'Saya merasa tidak berharga sebagai seseorang',
+      'Saya merasa mudah tersinggung',
+      'Saya menyadari detak jantung saya tanpa aktivitas fisik',
+      'Saya merasa takut tanpa alasan yang jelas',
+      'Saya merasa hidup tidak berarti'
+    ],
+    bahaya: j => j[20] >= 2,
+    hitung(j) {
+      const jumlah = daftar => daftar.reduce((s, i) => s + j[i - 1], 0) * 2;
+      const d = jumlah([3, 5, 10, 13, 16, 17, 21]);
+      const a = jumlah([2, 4, 7, 9, 15, 19, 20]);
+      const s = jumlah([1, 6, 8, 11, 12, 14, 18]);
+      const ld = tingkatDass(d, [10, 14, 21, 28]);
+      const la = tingkatDass(a, [8, 10, 15, 20]);
+      const ls = tingkatDass(s, [15, 19, 26, 34]);
+      return {
+        skor: d + a + s,
+        tingkat: `D:${ld} A:${la} S:${ls}`,
+        maks: null,
+        judul: 'Hasil DASS-21',
+        isi: `<table class="table table-sm mb-2"><thead><tr><th>Aspek</th><th>Skor</th><th>Tingkat</th></tr></thead><tbody>
+          <tr><td>Depresi</td><td>${d}</td><td>${ld}</td></tr>
+          <tr><td>Kecemasan</td><td>${a}</td><td>${la}</td></tr>
+          <tr><td>Stres</td><td>${s}</td><td>${ls}</td></tr></tbody></table>
+          <p>Skor sudah dikalikan 2 sesuai ketentuan DASS-21. Tingkat sedang ke atas sebaiknya dikonsultasikan dengan tenaga profesional.</p>`,
+        detail: { depresi: d, kecemasan: a, stres: s }
+      };
+    }
+  },
+
+  'Big Five': {
+    judul: 'Big Five (Kepribadian)',
+    deskripsi: 'Versi singkat (BFI-10) untuk menggambarkan kecenderungan kepribadian Anda. Ini bukan penilaian kesehatan.',
+    periode: 'SAYA MELIHAT DIRI SAYA SEBAGAI ORANG YANG...',
+    mulai: 1,
+    pilihan: SETUJU,
+    pertanyaan: [
+      'pendiam',
+      'umumnya percaya pada orang lain',
+      'cenderung malas',
+      'santai dan mampu menangani stres dengan baik',
+      'memiliki sedikit minat pada seni',
+      'mudah bergaul dan suka bersosialisasi',
+      'cenderung mencari-cari kesalahan orang lain',
+      'bekerja dengan teliti dan tuntas',
+      'mudah gugup',
+      'memiliki imajinasi yang aktif'
+    ],
+    bahaya: () => false,
+    hitung(j) {
+      const n = i => j[i - 1];
+      const r = i => 6 - j[i - 1];
+      const sifat = [
+        ['Ekstraversi', r(1) + n(6), 'suka bersosialisasi dan berenergi di keramaian', 'lebih tenang dan nyaman dengan waktu sendiri'],
+        ['Keramahan', n(2) + r(7), 'kooperatif dan mudah percaya', 'kritis dan lebih berhati-hati terhadap orang lain'],
+        ['Kehati-hatian', r(3) + n(8), 'teratur, teliti, dan disiplin', 'santai, fleksibel, dan spontan'],
+        ['Neurotisisme', r(4) + n(9), 'lebih peka terhadap stres dan rasa cemas', 'cenderung tenang dan stabil secara emosi'],
+        ['Keterbukaan', r(5) + n(10), 'penasaran, kreatif, dan terbuka pada hal baru', 'praktis dan lebih menyukai hal yang familiar']
+      ];
+      const kategori = v => (v <= 4 ? 'Rendah' : v <= 7 ? 'Sedang' : 'Tinggi');
+      const baris = sifat.map(([nama, v, tinggi, rendah]) =>
+        `<tr><td>${nama}</td><td>${v}/10</td><td>${kategori(v)}</td><td class="small text-muted">${v >= 8 ? tinggi : v <= 4 ? rendah : 'di antara keduanya'}</td></tr>`
+      ).join('');
+      return {
+        skor: sifat.reduce((a, x) => a + x[1], 0),
+        tingkat: sifat.map(x => x[0].slice(0, 3) + x[1]).join(' '),
+        maks: null,
+        judul: 'Profil kepribadian Anda',
+        isi: `<table class="table table-sm mb-2"><thead><tr><th>Sifat</th><th>Skor</th><th>Tingkat</th><th>Kecenderungan</th></tr></thead><tbody>${baris}</tbody></table>
+          <p class="small text-muted mb-0">Tidak ada skor baik atau buruk. Hasil ini menggambarkan kecenderungan, bukan kondisi kesehatan.</p>`,
+        detail: Object.fromEntries(sifat.map(x => [x[0], x[1]]))
+      };
+    }
+  }
+};
+
+let tesAktif = 'PHQ-9';
+let jawaban = [];
 let indeks = 0;
 
 const kotakKuesioner = document.getElementById('kotakKuesioner');
@@ -104,41 +258,63 @@ const barKemajuan = document.getElementById('barKemajuan');
 const teksPertanyaan = document.getElementById('teksPertanyaan');
 const daftarOpsi = document.getElementById('daftarOpsi');
 const btnSebelumnya = document.getElementById('btnSebelumnya');
+const badgePeriode = document.getElementById('badgePeriode');
+const pilihTes = document.getElementById('pilihTes');
+const deskripsiTes = document.getElementById('deskripsiTes');
 
-function tingkat(s) {
-  return s <= 4 ? ['Minimal', 'Gejala minimal. Pertahankan pola hidup sehat.']
-    : s <= 9 ? ['Ringan', 'Gejala ringan. Pantau, jaga tidur, aktivitas fisik, dan bercerita pada orang tepercaya.']
-    : s <= 14 ? ['Sedang', 'Gejala sedang. Disarankan berkonsultasi dengan tenaga profesional.']
-    : s <= 19 ? ['Cukup berat', 'Gejala cukup berat. Segera konsultasi ke psikolog/psikiater atau puskesmas.']
-    : ['Berat', 'Gejala berat. Segera cari bantuan profesional.'];
-}
+function tes() { return TES[tesAktif]; }
 
 function persenSelesai() {
   const terisi = jawaban.filter(v => v !== null).length;
-  return Math.round((terisi / PERTANYAAN.length) * 100);
+  return Math.round((terisi / tes().pertanyaan.length) * 100);
+}
+
+function renderPilihanTes() {
+  pilihTes.innerHTML = Object.keys(TES).map(k => {
+    const aktif = k === tesAktif;
+    return `<button type="button" data-tes="${k}" aria-pressed="${aktif}" class="btn btn-sm rounded-pill px-3 ${aktif ? 'btn-success' : 'btn-outline-success'}">${TES[k].judul}</button>`;
+  }).join('');
+}
+
+pilihTes.addEventListener('click', e => {
+  const tombol = e.target.closest('[data-tes]');
+  if (!tombol || tombol.dataset.tes === tesAktif) return;
+  mulaiTes(tombol.dataset.tes);
+});
+
+function mulaiTes(nama) {
+  tesAktif = nama;
+  jawaban = Array(tes().pertanyaan.length).fill(null);
+  indeks = 0;
+  deskripsiTes.innerHTML = tes().deskripsi;
+  badgePeriode.textContent = tes().periode;
+  renderPilihanTes();
+  renderPertanyaan();
 }
 
 function renderPertanyaan() {
+  const t = tes();
   kotakHasil.classList.add('d-none');
   kotakKuesioner.classList.remove('d-none');
 
-  labelPertanyaan.textContent = `Pertanyaan ${indeks + 1} dari ${PERTANYAAN.length}`;
+  labelPertanyaan.textContent = `Pertanyaan ${indeks + 1} dari ${t.pertanyaan.length}`;
   const persen = persenSelesai();
   labelPersen.textContent = `${persen}% Selesai`;
   barKemajuan.style.width = `${persen}%`;
 
-  teksPertanyaan.textContent = PERTANYAAN[indeks];
+  teksPertanyaan.textContent = t.pertanyaan[indeks];
   btnSebelumnya.classList.toggle('invisible', indeks === 0);
 
   daftarOpsi.innerHTML = '';
-  PILIHAN.forEach((label, skor) => {
+  t.pilihan.forEach((label, urutan) => {
+    const nilai = urutan + t.mulai;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'phq-option-btn' + (jawaban[indeks] === skor ? ' terpilih' : '');
-    btn.innerHTML = `<span>${label}</span><span class="phq-score-pill">+ ${skor}</span>`;
+    btn.className = 'phq-option-btn' + (jawaban[indeks] === nilai ? ' terpilih' : '');
+    btn.innerHTML = `<span>${label}</span><span class="phq-score-pill">+ ${nilai}</span>`;
     btn.addEventListener('click', () => {
-      jawaban[indeks] = skor;
-      if (indeks < PERTANYAAN.length - 1) {
+      jawaban[indeks] = nilai;
+      if (indeks < t.pertanyaan.length - 1) {
         indeks += 1;
         renderPertanyaan();
       } else {
@@ -150,31 +326,26 @@ function renderPertanyaan() {
 }
 
 async function selesaiSkrining() {
-  const skor = jawaban.reduce((a, b) => a + (b ?? 0), 0);
-  const [t, saran] = tingkat(skor);
-  const bahaya = Number(jawaban[8]) > 0;
+  const t = tes();
+  const jenis = tesAktif;
+  const h = t.hitung(jawaban);
+  const bahaya = t.bahaya(jawaban);
 
   kotakKuesioner.classList.add('d-none');
   kotakHasil.classList.remove('d-none');
-  labelPersen.textContent = '100% Selesai';
-  barKemajuan.style.width = '100%';
 
   kotakHasil.innerHTML = `
-    <h2 class="h4 fw-bold">Skor: ${skor}/27 — ${t}</h2>
-    <p>${saran}</p>
-    ${bahaya ? '<div class="alert alert-danger">Anda menandai pikiran menyakiti diri sendiri. Mohon segera hubungi 119, 112, atau orang terdekat. Anda tidak sendirian.</div>' : ''}
+    <h2 class="h4 fw-bold">${h.judul}</h2>
+    ${h.isi}
+    ${bahaya ? '<div class="alert alert-danger">Anda menandai pikiran menyakiti diri sendiri atau merasa hidup tidak berarti. Mohon segera hubungi 119, 112, atau orang terdekat. Anda tidak sendirian.</div>' : ''}
     <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
       <button type="button" id="btnUlangi" class="btn btn-outline-secondary rounded-pill px-4">Ulangi skrining</button>
+      <a href="konsultasi.html" class="btn btn-success rounded-pill px-4"><i class="bi bi-whatsapp"></i> Konsultasi via WhatsApp</a>
       <small class="text-muted" id="infoSimpan"></small>
     </div>
   `;
 
-  document.getElementById('btnUlangi').addEventListener('click', () => {
-    for (let i = 0; i < jawaban.length; i += 1) jawaban[i] = null;
-    indeks = 0;
-    renderPertanyaan();
-  });
-
+  document.getElementById('btnUlangi').addEventListener('click', () => mulaiTes(jenis));
   kotakHasil.scrollIntoView({ behavior: 'smooth' });
 
   const info = document.getElementById('infoSimpan');
@@ -186,7 +357,7 @@ async function selesaiSkrining() {
           'Content-Type': 'application/json',
           'x-user-id': gwsUser.id
         },
-        body: JSON.stringify({ skor, tingkat: t })
+        body: JSON.stringify({ jenis, skor: h.skor, tingkat: h.tingkat, detail: h.detail })
       });
       const j = await r.json().catch(() => ({}));
       info.textContent = r.ok ? 'Hasil tersimpan di akun Anda.' : 'Gagal menyimpan: ' + (j.pesan || ('status ' + r.status));
@@ -201,6 +372,12 @@ async function selesaiSkrining() {
   }
 }
 
+function ringkasRiwayat(x) {
+  if (x.jenis === 'GAD-7') return `${esc(x.tingkat)} (${x.skor}/21)`;
+  if (x.jenis === 'DASS-21' || x.jenis === 'Big Five') return esc(x.tingkat);
+  return `${esc(x.tingkat)} (${x.skor}/27)`;
+}
+
 async function muatRiwayat() {
   if (!gwsUser) return;
   const r = await fetch('/api/skrining/' + gwsUser.id, {
@@ -213,7 +390,7 @@ async function muatRiwayat() {
   if (!d.length) return;
   document.getElementById('riwayatWrap').classList.remove('d-none');
   document.getElementById('riwayat').innerHTML = d
-    .map(x => `<li class="list-group-item d-flex justify-content-between"><span>${new Date(x.dibuat_pada).toLocaleDateString('id-ID')}</span><span>${esc(x.tingkat)} (${x.skor}/27)</span></li>`)
+    .map(x => `<li class="list-group-item d-flex justify-content-between gap-3"><span>${new Date(x.dibuat_pada).toLocaleDateString('id-ID')} · <strong>${esc(x.jenis || 'PHQ-9')}</strong></span><span class="text-end">${ringkasRiwayat(x)}</span></li>`)
     .join('');
 }
 
@@ -224,7 +401,7 @@ btnSebelumnya.addEventListener('click', () => {
   }
 });
 
-renderPertanyaan();
+mulaiTes('PHQ-9');
 muatRiwayat();
 </script>
 </body>

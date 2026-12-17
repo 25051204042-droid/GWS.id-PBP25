@@ -58,12 +58,23 @@ CREATE TABLE IF NOT EXISTS fasilitas_kesehatan (
   ada_igd TINYINT(1) DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS konsultan (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(120) NOT NULL,
+  profesi ENUM('dokter','psikolog','psikiater') NOT NULL,
+  spesialisasi VARCHAR(150),
+  nomor_wa VARCHAR(20) NOT NULL,
+  jam_layanan VARCHAR(100),
+  aktif TINYINT(1) DEFAULT 1
+);
+
 CREATE TABLE IF NOT EXISTS skrining_mental (
   id INT AUTO_INCREMENT PRIMARY KEY,
   id_pengguna INT NOT NULL,
   jenis VARCHAR(20) DEFAULT 'PHQ-9',
   skor INT NOT NULL,
-  tingkat VARCHAR(40) NOT NULL,
+  tingkat VARCHAR(80) NOT NULL,
+  detail TEXT,
   dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (id_pengguna) REFERENCES pengguna(id) ON DELETE CASCADE
 );

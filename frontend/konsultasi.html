@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi — GWS.id</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
+        <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+    <a href="index.html" class="navbar-brand brand m-0 p-0"><img src="logo_gws.id.png" alt="GWS.id" class="brand-logo"></a>
+    <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0"><a href="index.html#beranda">Beranda</a><a href="index.html#layanan">Layanan</a><a href="index.html#tentang">Tentang</a><a href="artikel.html">Informasi Kesehatan</a><a href="faskes.html">Faskes</a><a href="konsultasi.html" class="active">Konsultasi</a></nav>
+    <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
+      <a href="mental.html" class="btn-mental text-decoration-none">Kesehatan Mental</a>
+      <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
+        <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
+        <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="py-5"><div class="container">
+  <span class="badge bg-success-subtle text-success rounded-pill px-3 mb-2">KONSULTASI</span>
+  <h1 class="fw-bold">Konsultasi dengan Dokter atau Psikolog</h1>
+  <p class="text-muted">Pilih tenaga profesional, lalu lanjutkan percakapan lewat WhatsApp. Pesan awal sudah terisi dan bisa Anda ubah sebelum dikirim.</p>
+
+  <div class="alert alert-danger"><strong>Kondisi darurat?</strong> Jangan menunggu balasan chat. Hubungi <a href="tel:119" class="alert-link">119</a> atau <a href="tel:112" class="alert-link">112</a>, atau datang ke IGD terdekat.</div>
+
+  <div class="row g-3 mb-3 align-items-center">
+    <div class="col-md-4"><select id="profesi" class="form-select rounded-pill px-4" aria-label="Filter profesi"><option value="">Semua profesi</option><option value="dokter">Dokter</option><option value="psikolog">Psikolog</option><option value="psikiater">Psikiater</option></select></div>
+    <div class="col-md-8"><div class="form-check"><input class="form-check-input" type="checkbox" id="sertakan"><label class="form-check-label" for="sertakan">Sertakan ringkasan hasil skrining terakhir saya dalam pesan <span class="text-muted small">(opsional, hanya jika Anda login)</span></label></div></div>
+  </div>
+  <p id="infoSkrining" class="small text-muted"></p>
+
+  <div id="daftar" class="row g-4"></div>
+
+  <p class="small text-muted mt-4 mb-0">Layanan konsultasi disediakan oleh tenaga profesional mitra. Percakapan berlangsung di WhatsApp dan tunduk pada kebijakan WhatsApp serta kesepakatan Anda dengan tenaga profesional tersebut. GWS.id tidak menyimpan isi percakapan.</p>
+</div></section>
+</main>
+<footer class="bg-dark text-white-50 py-4 mt-5">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
+    <span>&copy; 2026 GWS.id &mdash; Layanan Kesehatan Inklusif</span>
+    <span>Informasi di situs ini bukan pengganti diagnosis dokter. Darurat: <a href="tel:119" class="text-white">119</a> / <a href="tel:112" class="text-white">112</a></span>
+  </div>
+</footer>
+<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+const LABEL = { dokter: 'Dokter', psikolog: 'Psikolog', psikiater: 'Psikiater' };
+const SAPAAN = { dokter: 'dr.', psikolog: '', psikiater: 'dr.' };
+let daftarKonsultan = [];
+let skriningTerakhir = null;
+
+function nomorWA(n) {
+  let d = String(n || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+
+function buatPesan(k) {
+  const pengirim = gwsUser ? gwsUser.nama : 'pengguna GWS.id';
+  let pesan = `Halo ${k.nama}, saya ${pengirim} dari GWS.id. Saya ingin berkonsultasi.`;
+  if (document.getElementById('sertakan').checked && skriningTerakhir) {
+    pesan += ` Hasil skrining terakhir saya: ${skriningTerakhir.jenis || 'PHQ-9'} - ${skriningTerakhir.tingkat}.`;
+  }
+  return pesan;
+}
+
+function tautanWA(k) {
+  return 'https://wa.me/' + nomorWA(k.nomor_wa) + '?text=' + encodeURIComponent(buatPesan(k));
+}
+
+function render() {
+  const p = document.getElementById('profesi').value;
+  const L = daftarKonsultan.filter(k => !p || k.profesi === p);
+  document.getElementById('daftar').innerHTML = L.length ? L.map(k => `
+    <div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body d-flex flex-column">
+      <span class="badge bg-success-subtle text-success rounded-pill align-self-start">${esc(LABEL[k.profesi] || k.profesi)}</span>
+      <h5 class="fw-bold mt-2">${esc(k.nama)}</h5>
+      <p class="small text-muted mb-1">${esc(k.spesialisasi || '')}</p>
+      <p class="small mb-3">Jam layanan: ${esc(k.jam_layanan || '-')}</p>
+      <div class="mt-auto d-flex gap-2">
+        <a class="btn btn-success rounded-pill flex-grow-1" target="_blank" rel="noopener" href="${tautanWA(k)}"><i class="bi bi-whatsapp"></i> Chat via WhatsApp</a>
+      </div>
+    </div></div></div>`).join('')
+    : '<p class="text-center text-muted">Belum ada tenaga profesional yang tersedia.</p>';
+}
+
+async function muatKonsultan() {
+  try {
+    const r = await fetch('/api/konsultan');
+    if (!r.ok) throw new Error('status ' + r.status);
+    daftarKonsultan = await r.json();
+    render();
+  } catch (err) {
+    document.getElementById('daftar').innerHTML = '<p class="text-danger text-center">Gagal memuat data.</p>';
+  }
+}
+
+document.getElementById('profesi').addEventListener('input', render);
+document.getElementById('sertakan').addEventListener('change', async e => {
+  const info = document.getElementById('infoSkrining');
+  if (e.target.checked && !skriningTerakhir) {
+    if (!gwsUser) { info.innerHTML = '<a href="login.html">Masuk</a> dulu agar hasil skrining bisa disertakan.'; e.target.checked = false; return; }
+    const r = await fetch('/api/skrining/' + gwsUser.id);
+    const d = r.ok ? await r.json() : [];
+    if (!d.length) { info.textContent = 'Anda belum punya riwayat skrining.'; e.target.checked = false; return; }
+    skriningTerakhir = d[0];
+  }
+  info.textContent = e.target.checked ? 'Ringkasan hasil skrining akan ditulis di pesan WhatsApp. Anda tetap bisa mengubah atau menghapusnya sebelum mengirim.' : '';
+  render();
+});
+
+muatKonsultan();
+</script>
+</body></html>
