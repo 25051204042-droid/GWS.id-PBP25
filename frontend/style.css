@@ -11,42 +11,18 @@
   --soft-green: #dff2ea;
   --surface: #ffffff;
   --text-main: #223444;
-
-  --black: var(--text-main);
-  --orange: var(--healthcare-green);
-  --sky-blue: var(--medical-blue);
-  --bluish-green: var(--healthcare-green);
-  --teal-deep: var(--healthcare-green);
-  --teal-soft: var(--soft-green);
-  --hero-mist: var(--soft-blue);
-  --sage-soft: var(--soft-green);
-  --sky-soft: var(--soft-blue);
-  --cream-soft: var(--soft-green);
-  --yellow: var(--healthcare-green);
-  --yellow-deep: #0b6b59;
-  --blue: var(--medical-blue);
-  --blue-dark: var(--deep-blue);
-  --vermilion: #b83b3b;
-
-  --white: var(--surface);
-  --surface-soft: var(--soft-blue);
-  --surface-mint: var(--soft-green);
-  --body: var(--text-main);
   --muted: #395369;
   --border: #9ecae3;
-
-  --gws-primary: var(--healthcare-green);
-  --gws-primary-dark: var(--dark-bar);
-  --gws-navy: var(--deep-blue);
+  --danger: #b83b3b;
 }
 
 body.high-contrast {
-  --white: #ffffff;
-  --black: #000000;
-  --body: #000000;
+  --surface: #ffffff;
+  --text-main: #000000;
+  --muted: #000000;
   --border: #000000;
-  --bluish-green: #095c4c;
-  --blue: #0b2540;
+  --healthcare-green: #095c4c;
+  --medical-blue: #0b2540;
 }
 
 html {
@@ -54,16 +30,18 @@ html {
   scroll-padding-top: 84px;
 }
 
+html,
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--text-main);
   background-color: var(--surface);
-}
-
-html,
-body {
   overflow-x: clip;
   max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 .container {
@@ -73,12 +51,6 @@ body {
 /* ==========================================================================
    2. TIPOGRAFI, FORM & TOMBOL UMUM
    ========================================================================== */
-.subtitle-top {
-  color: var(--medical-blue);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-}
-
 .text-dark-navy {
   color: var(--deep-blue);
 }
@@ -148,7 +120,7 @@ input[type="date"].form-control-custom {
 
 .btn-primary-custom:hover,
 .btn-primary-custom:focus {
-  background-color: var(--yellow-deep);
+  background-color: var(--deep-green);
   color: var(--surface);
   transform: translateY(-2px);
 }
@@ -171,7 +143,7 @@ input[type="date"].form-control-custom {
 }
 
 /* ==========================================================================
-   3. NAVBAR ATAS (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
+   3. NAVBAR ATAS (#0B2540)
    ========================================================================== */
 header.navbar,
 header.navbar.sticky-top {
@@ -205,8 +177,22 @@ header.navbar.sticky-top {
   display: block;
   background-color: transparent;
   filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
-  transform: scale(2.30);
+  transform: scale(2.3);
   transform-origin: left center;
+}
+
+/* Tombol Garis Tiga (Hamburger) Navbar Mobile */
+.navbar-toggler-gws {
+  padding: 0.35rem 0.55rem;
+  border-radius: 10px;
+  color: var(--surface);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-toggler-gws:hover,
+.navbar-toggler-gws:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--surface);
 }
 
 .nav-links {
@@ -248,14 +234,12 @@ header.navbar .nav-link:hover {
 
 header.navbar a,
 header.navbar .nav-link,
-header.navbar #sapaanAdmin,
-header.navbar #infoAdmin,
-header.navbar #namaAdmin {
-  color: #ffffff;
+header.navbar #sapaanAdmin {
+  color: var(--surface);
 }
 
 header.navbar .btn-outline-light:hover {
-  color: #164A78;
+  color: var(--deep-blue);
 }
 
 .nav-links a.active::after,
@@ -264,107 +248,72 @@ header.navbar .btn-outline-light:hover {
 }
 
 .btn-mental {
-  background-color: var(--healthcare-green);
+  background: linear-gradient(135deg, #139e84 0%, #0b6e5b 100%);
   color: var(--surface);
-  border: 1px solid rgba(223, 242, 234, 0.4);
+  border: 1px solid rgba(223, 242, 234, 0.45);
   border-radius: 999px;
   padding: 0.52rem 1.08rem;
   font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(15, 138, 115, 0.28);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-mental:hover {
-  background-color: var(--yellow-deep);
+  background: linear-gradient(135deg, #0f8a73 0%, #095c4c 100%);
   color: var(--surface);
-  border-color: var(--soft-green);
   transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(9, 92, 76, 0.35);
 }
 
-header.navbar .btn-outline-success,
-header.navbar .badge.bg-success,
-header.navbar .badge.bg-success-subtle,
-header.navbar .text-bg-success {
-  color: var(--dark-bar);
-  border: 1px solid rgba(181, 224, 208, 0.85);
-  background-color: var(--soft-blue);
-  font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+/* Tombol Masuk & Daftar di Navbar dengan Gradasi */
+header.navbar #areaAuthNavbar a[href*="login.html"],
+header.navbar .btn-masuk-gradasi {
+  background: linear-gradient(135deg, #e7f3f8 0%, #c8e4f2 100%) !important;
+  color: var(--deep-blue) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 2px 8px rgba(7, 24, 42, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-header.navbar .btn-outline-success:hover {
-  background-color: var(--soft-green);
-  border-color: var(--soft-green);
-  color: var(--dark-bar);
+header.navbar #areaAuthNavbar a[href*="login.html"]:hover,
+header.navbar .btn-masuk-gradasi:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #d8eef8 100%) !important;
+  color: var(--dark-bar) !important;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(7, 24, 42, 0.3);
+}
+
+header.navbar #areaAuthNavbar a[href*="masuk.html"],
+header.navbar .btn-daftar-gradasi {
+  background: linear-gradient(135deg, #16a388 0%, #247db0 100%) !important;
+  color: var(--surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 3px 10px rgba(15, 138, 115, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+header.navbar #areaAuthNavbar a[href*="masuk.html"]:hover,
+header.navbar .btn-daftar-gradasi:hover {
+  background: linear-gradient(135deg, #0f8a73 0%, #1b6591 100%) !important;
+  color: var(--surface) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(15, 138, 115, 0.42);
 }
 
 header.navbar .btn-outline-danger,
 header.navbar .btn-danger {
   color: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background-color: #b83b3b;
+  background-color: var(--danger);
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 header.navbar .btn-outline-danger:hover,
 header.navbar .btn-danger:hover {
   background-color: #962b2b;
-  border-color: rgba(255, 255, 255, 0.3);
-  color: var(--surface);
-  transform: translateY(-1px);
-}
-
-header.navbar .btn-warning {
-  background-color: var(--medical-blue);
-  border-color: var(--medical-blue);
-  color: var(--surface);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-header.navbar .btn-warning:hover {
-  background-color: var(--healthcare-green);
-  border-color: var(--healthcare-green);
-  color: var(--surface);
-  transform: translateY(-1px);
-}
-
-.btn-outline {
-  background-color: var(--surface);
-  color: var(--medical-blue);
-  border: 1px solid var(--medical-blue);
-  border-radius: 10px;
-  padding: 0.54rem 1.05rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.btn-outline:hover {
-  border-color: var(--deep-blue);
-  background-color: var(--soft-blue);
-  color: var(--deep-blue);
-  transform: translateY(-1px);
-}
-
-.btn-solid {
-  background-color: var(--healthcare-green);
-  color: var(--surface);
-  border: none;
-  border-radius: 10px;
-  padding: 0.54rem 1.1rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.btn-solid:hover {
-  background-color: var(--yellow-deep);
   color: var(--surface);
   transform: translateY(-1px);
 }
@@ -398,7 +347,7 @@ header.navbar .btn-warning:hover {
 }
 
 /* ==========================================================================
-   5. BERANDA: HERO SECTION (BIRU DI-GRADASI HIJAU DIKIT)
+   5. BERANDA: HERO SECTION
    ========================================================================== */
 .split-banner {
   min-height: 540px;
@@ -487,20 +436,18 @@ header.navbar .btn-warning:hover {
   width: 100%;
 }
 
+/* Warna hijau senada Kesehatan Mental untuk 24/7, 100%, dan Terverifikasi */
 .banner-right .stat-value {
   font-size: clamp(1.22rem, 1.75vw, 1.58rem);
   font-weight: 800;
-  color: var(--deep-green);
+  color: var(--healthcare-green) !important;
   line-height: 1.2;
   margin-bottom: 0.2rem;
 }
 
-.banner-right .stats-row .col-4:nth-child(2) .stat-value {
-  color: var(--healthcare-green);
-}
-
+.banner-right .stats-row .col-4:nth-child(2) .stat-value,
 .banner-right .stats-row .col-4:nth-child(3) .stat-value {
-  color: var(--deep-green);
+  color: var(--healthcare-green) !important;
 }
 
 .banner-right .stat-label {
@@ -530,13 +477,6 @@ header.navbar .btn-warning:hover {
   margin-right: 0.7rem;
   font-size: 1.05rem;
   line-height: 1;
-}
-
-.banner-right .search-icon img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  display: block;
 }
 
 .banner-right .search-input {
@@ -730,7 +670,7 @@ section.bg-light {
 }
 
 body.high-contrast .article-hero {
-  background: var(--black);
+  background: var(--text-main);
   border-bottom: 2px solid var(--border);
 }
 
@@ -742,11 +682,11 @@ body.high-contrast .article-card {
 body.high-contrast .article-card-title,
 body.high-contrast .article-card-excerpt,
 body.high-contrast .article-date {
-  color: var(--black);
+  color: var(--text-main);
 }
 
 /* ==========================================================================
-   7. BAGIAN KESEHATAN MENTAL & SKRINING PHQ-9 (HIJAU DI-GRADASI BIRU DIKIT)
+   7. BAGIAN KESEHATAN MENTAL & SKRINING PHQ-9
    ========================================================================== */
 .mental-section {
   background: linear-gradient(135deg, #d2efe3 0%, #c3e8de 55%, #cce7f0 100%);
@@ -798,7 +738,7 @@ body.high-contrast .article-date {
 }
 
 .mental-btn-primary:hover {
-  background-color: var(--yellow-deep);
+  background-color: var(--deep-green);
   border-color: var(--deep-green);
   color: var(--surface);
   transform: translateY(-2px);
@@ -850,7 +790,7 @@ body.high-contrast .article-date {
 }
 
 .mental-card .d-flex.flex-column.gap-4 > div:nth-child(2) .mental-step-num {
-  background-color: var(--yellow-deep);
+  background-color: #0c7461;
   color: var(--surface);
 }
 
@@ -885,17 +825,13 @@ body.high-contrast .article-date {
 }
 
 .mental-code-pill:hover {
-  background-color: var(--yellow-deep);
+  background-color: var(--deep-green);
   color: var(--surface);
   transform: translateY(-1px);
 }
 
 body.high-contrast .mental-section {
-  background: var(--black);
-}
-
-body.high-contrast .mental-kicker {
-  color: var(--yellow);
+  background: var(--text-main);
 }
 
 @media (max-width: 575.98px) {
@@ -992,7 +928,7 @@ body.high-contrast .mental-kicker {
 }
 
 /* ==========================================================================
-   8. LAYANAN, AKSESIBILITAS MANDIRI & TENTANG
+   8. LAYANAN, AKSESIBILITAS MANDIRI, TENTANG & FASKES
    ========================================================================== */
 #layanan {
   background-color: var(--surface);
@@ -1083,11 +1019,6 @@ body.high-contrast .mental-kicker {
   color: var(--deep-green);
 }
 
-.mandiri-feature-card:nth-child(3) .mandiri-step-num {
-  background-color: var(--soft-blue);
-  color: var(--deep-blue);
-}
-
 .mandiri-item-title {
   color: var(--deep-blue);
 }
@@ -1109,7 +1040,7 @@ body.high-contrast .mental-kicker {
 
 body.high-contrast .mandiri-section,
 body.high-contrast .tentang-section {
-  background-color: var(--white);
+  background-color: var(--surface);
 }
 
 body.high-contrast .mandiri-feature-card {
@@ -1131,9 +1062,7 @@ body.high-contrast .mandiri-feature-card {
   }
 }
 
-/* ==========================================================================
-   HALAMAN FASILITAS KESEHATAN (FASKES)
-   ========================================================================== */
+/* Fasilitas Kesehatan (Faskes) */
 .faskes-header-bar {
   background: linear-gradient(135deg, #d7ecf7 0%, #c6e5ec 55%, #d2ede4 100%);
   border: 1px solid var(--border);
@@ -1289,8 +1218,9 @@ body.high-contrast .mandiri-feature-card {
   color: var(--surface);
   transform: translateY(-1px);
 }
+
 /* ==========================================================================
-   9. EFEK TIMBUL SAAT SCROLL (SCROLL REVEAL)
+   9. EFEK TIMBUL SAAT SCROLL
    ========================================================================== */
 .efek-timbul {
   opacity: 0;
@@ -1324,7 +1254,7 @@ body.high-contrast .mandiri-feature-card {
 }
 
 /* ==========================================================================
-   10. PANEL ADMIN
+   10. PANEL ADMIN & REKAP MEDIS PENGGUNA
    ========================================================================== */
 .navbar-admin {
   background-color: var(--dark-bar);
@@ -1394,21 +1324,6 @@ body.high-contrast .mandiri-feature-card {
   font-weight: 700;
 }
 
-.btn-gws {
-  background-color: var(--healthcare-green);
-  border-color: var(--healthcare-green);
-  color: var(--surface);
-  border-radius: 10px;
-  padding: 0.6rem 1rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-gws:hover {
-  background-color: var(--yellow-deep);
-  border-color: var(--yellow-deep);
-  color: var(--surface);
-}
-
 .admin-panel .table-responsive {
   overflow-x: auto;
 }
@@ -1466,19 +1381,6 @@ body.high-contrast .mandiri-feature-card {
   transform: translateY(-1px);
 }
 
-.btn-lihat-web {
-  color: var(--healthcare-green);
-  background-color: var(--surface);
-  border: 1.5px solid var(--healthcare-green);
-  transition: all 0.25s ease;
-}
-
-.btn-lihat-web:hover {
-  color: var(--surface);
-  background-color: var(--healthcare-green);
-  border-color: var(--healthcare-green);
-}
-
 /* Rekap Data Medis Pengguna di Admin */
 .medis-modal-header {
   background: linear-gradient(135deg, #e7f3f8 0%, #eaf6f1 100%);
@@ -1497,7 +1399,7 @@ body.high-contrast .mandiri-feature-card {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #164a78;
+  color: var(--deep-blue);
   margin-bottom: 0.75rem;
 }
 
@@ -1516,27 +1418,27 @@ body.high-contrast .mandiri-feature-card {
 }
 
 .medis-label {
-  color: #5b6e7d;
+  color: var(--muted);
   font-size: 0.85rem;
   flex-shrink: 0;
 }
 
 .medis-val {
-  color: #13293d;
+  color: var(--text-main);
   font-weight: 600;
   font-size: 0.86rem;
   text-align: right;
 }
 
 .medis-note-box {
-  background-color: #ffffff;
+  background-color: var(--surface);
   border: 1px solid #e3edf2;
   border-radius: 10px;
   padding: 0.75rem 0.9rem;
 }
 
 /* ==========================================================================
-   11. FOOTER BAWAH & STRIP DARURAT (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
+   11. FOOTER BAWAH & STRIP DARURAT (#0B2540)
    ========================================================================== */
 .site-footer {
   background-color: var(--dark-bar);
@@ -1547,13 +1449,6 @@ body.high-contrast .mandiri-feature-card {
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.footer-brand,
-.footer-logo-wrap {
-  background-color: transparent;
-  border-radius: 0;
-  padding: 0;
-}
-
 .footer-logo {
   height: 58px;
   max-height: 62px;
@@ -1562,16 +1457,9 @@ body.high-contrast .mandiri-feature-card {
   object-fit: contain;
   display: block;
   background-color: transparent;
-  border-radius: 0;
-  padding: 0;
-  transform: translateX(1px) scale(2.95);
+  transform: translateX(1px) scale(2.4);
   transform-origin: left center;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
-}
-
-.footer-tagline {
-  color: var(--soft-green);
-  font-size: 0.78rem;
 }
 
 .footer-links a {
@@ -1639,7 +1527,7 @@ body.high-contrast .mandiri-feature-card {
 }
 
 .btn-emergency-primary:hover {
-  background-color: var(--yellow-deep);
+  background-color: var(--deep-green);
   border-color: var(--soft-green);
   color: var(--surface);
   transform: translateY(-1px);
@@ -1662,25 +1550,12 @@ body.high-contrast .mandiri-feature-card {
 
 body.high-contrast .site-footer,
 body.high-contrast .emergency-strip {
-  background: var(--black);
+  background: var(--text-main);
 }
 
 /* ==========================================================================
-12. PENYESUAIAN RESPONSIF (TABLET & MOBILE)
+   12. PENYESUAIAN RESPONSIF (TABLET & MOBILE)
    ========================================================================== */
-
-html,
-body {
-  overflow-x: clip;
-  max-width: 100%;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ---------- Tablet & Layar Sedang (<= 991.98px) ---------- */
 @media (max-width: 991.98px) {
   .brand-logo {
     height: 60px;
@@ -1689,9 +1564,20 @@ img {
     transform-origin: left center;
   }
 
+  header.navbar .navbar-collapse {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 0.5rem;
+    padding-top: 0.35rem;
+  }
+
   .nav-links {
-    gap: 1rem;
+    gap: 0.85rem;
     padding: 0.75rem 0;
+    align-items: flex-start;
+  }
+
+  .nav-links a::after {
+    bottom: -2px;
   }
 
   .bg-image-side {
@@ -1717,13 +1603,34 @@ img {
   }
 }
 
-/* ---------- Mobile (<= 767.98px) ---------- */
+.nav-actions {
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .nav-actions .btn-mental {
+    width: 100%;
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  #areaAuthNavbar {
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  #areaAuthNavbar .btn {
+    flex: 1 1 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+
 @media (max-width: 767.98px) {
   .container {
     width: 92%;
   }
 
-  /* 1. Perbaikan Navbar & Logo Mobile */
   .nav-inner {
     min-height: 64px;
     padding-top: 0.5rem;
@@ -1734,26 +1641,20 @@ img {
     height: 52px;
     width: auto;
     max-width: 160px;
-    transform: scale(1.7); /* Dikembalikan agak besar agar logo terlihat jelas */
+    transform: scale(1.7);
     transform-origin: left center;
   }
 
-  /* Membuat tombol navbar rapi & tidak melebar 100% secara paksa */
   header.navbar .btn-mental,
-  header.navbar .btn-outline-success,
-  header.navbar .btn-outline-danger,
-  header.navbar .btn-danger,
-  header.navbar .btn-outline,
-  header.navbar .btn-solid {
+  header.navbar #areaAuthNavbar a,
+  header.navbar .btn-danger {
     width: auto;
     font-size: 0.78rem;
     padding: 0.4rem 0.8rem;
   }
 
-  /* 2. Perbaikan Hero Section & Denyut Nadi (.pulse-line) */
   .banner-right {
     position: relative;
-    /* Padding atas diperbesar agar judul turun dan tidak menabrak denyut nadi */
     padding: 4.5rem 1.25rem 2.25rem;
   }
 
@@ -1761,7 +1662,7 @@ img {
     top: 6px;
     left: 0;
     right: 0;
-    height: 48px; /* Lebih ramping di mobile */
+    height: 48px;
     opacity: 0.85;
   }
 
@@ -1782,7 +1683,6 @@ img {
     font-size: 0.65rem;
   }
 
-  /* 3. Halaman Login & Daftar */
   .bg-image-side {
     padding: 2rem 1.25rem;
   }
@@ -1795,7 +1695,6 @@ img {
     height: 130px;
   }
 
-  /* 4. Artikel */
   .article-hero {
     padding: 2.75rem 1.25rem;
   }
@@ -1808,7 +1707,6 @@ img {
     height: 190px;
   }
 
-  /* 5. Bagian Mental & PHQ-9 */
   .mental-title {
     font-size: 1.6rem;
   }
@@ -1827,12 +1725,10 @@ img {
     padding: 0.85rem 1rem;
   }
 
-  /* 6. Tentang & Layanan */
   .tentang-card {
     padding: 1.5rem 1.25rem;
   }
 
-  /* 7. Footer */
   .footer-logo {
     transform: scale(1.6);
     max-width: 140px;
@@ -1846,10 +1742,9 @@ img {
   }
 
   .site-footer {
-    padding-bottom: 10rem;
+    padding-bottom: 8.5rem;
   }
 
-  /* 8. Emergency Strip Bawah */
   .emergency-strip .container,
   .emergency-strip .d-flex {
     flex-wrap: wrap;
@@ -1882,7 +1777,40 @@ img {
   }
 }
 
-/* ---------- Mobile Sangat Kecil (<= 420px) ---------- */
+.site-footer .footer-top .container,
+  .site-footer .footer-top .d-flex {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .site-footer .footer-logo {
+    height: 44px !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: 150px !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    margin-bottom: 0.5rem;
+    transform: translateX(0) scale(1.95) !important;
+    transform-origin: left center !important;
+  }
+
+  .site-footer .footer-links {
+    width: 100%;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .site-footer .footer-links a {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .site-footer .footer-bottom {
+    text-align: left !important;
+  }
+
 @media (max-width: 420px) {
   .banner-content h1 {
     font-size: 1.5rem;
@@ -1898,8 +1826,47 @@ img {
   }
 }
 
-@media (max-width: 767.98px) {
-  .site-footer {
-    padding-bottom: 8.5rem;
+@media (min-width: 992px) {
+  header.navbar .nav-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding-bottom: 0 !important;
+  }
+
+  header.navbar #areaAuthNavbar {
+    flex-wrap: nowrap !important;
+    width: auto !important;
+  }
+
+  header.navbar #areaAuthNavbar .btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+  }
+
+  .site-footer .footer-top .d-flex {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .site-footer .footer-logo {
+    height: 62px !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: 240px !important;
+    transform: translateX(0) scale(3.2) !important;
+    transform-origin: left center !important;
+  }
+
+  .site-footer .footer-links {
+    flex-direction: row !important;
+    width: auto !important;
+    align-items: center !important;
+    gap: 1.5rem;
+  }
+
+  .site-footer .footer-links a {
+    display: inline-block;
+    width: auto;
   }
 }

@@ -10,24 +10,38 @@
 </head>
 <body>
   <header class="navbar navbar-expand-lg py-0 sticky-top">
-    <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+    <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
         <img src="logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
-      <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
-        <a href="index.html#beranda">Beranda</a>
-        <a href="index.html#layanan">Layanan</a>
-        <a href="index.html#aksesibilitas">Tentang</a>
-        <a href="artikel.html">Informasi Kesehatan</a>
-        <a href="faskes.html">Faskes</a>
-      </nav>
+      <button
+        class="navbar-toggler navbar-toggler-gws border-0 shadow-none ms-auto"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuUtamaGws"
+        aria-controls="menuUtamaGws"
+        aria-expanded="false"
+        aria-label="Buka atau tutup menu navigasi"
+      >
+        <i class="bi bi-list fs-2 text-white" aria-hidden="true"></i>
+      </button>
 
-      <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
-        <a href="index.html#kesehatan-mental" class="btn-mental text-decoration-none">Kesehatan Mental</a>
-        <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
-          <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
-          <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+      <div class="collapse navbar-collapse" id="menuUtamaGws">
+        <nav class="nav-links d-flex flex-column flex-lg-row align-items-lg-center mx-lg-auto my-3 my-lg-0 p-0" aria-label="Navigasi utama">
+          <a href="index.html#beranda">Beranda</a>
+          <a href="index.html#layanan">Layanan</a>
+          <a href="index.html#aksesibilitas">Tentang</a>
+          <a href="artikel.html">Informasi Kesehatan</a>
+          <a href="faskes.html">Faskes</a>
+        </nav>
+
+        <div class="nav-actions d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 pb-3 pb-lg-0">
+          <a href="index.html#kesehatan-mental" class="btn-mental text-decoration-none text-center">Kesehatan Mental</a>
+          <div id="areaAuthNavbar" class="d-flex align-items-center gap-2 flex-wrap">
+            <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
+            <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+          </div>
         </div>
       </div>
     </div>

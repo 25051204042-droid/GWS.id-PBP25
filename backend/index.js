@@ -278,18 +278,18 @@ app.get('/api/profil/:id', async (req, res) => {
 
 app.put('/api/profil/:id', async (req, res) => {
   if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
-  const { 
-    nama, 
-    telepon, 
-    tanggal_lahir, 
-    jenis_kelamin, 
-    golongan_darah, 
-    tinggi_badan, 
-    berat_badan, 
-    alergi, 
-    riwayat_penyakit, 
-    obat_obatan, 
-    kontak_darurat 
+  const {
+    nama,
+    telepon,
+    tanggal_lahir,
+    jenis_kelamin,
+    golongan_darah,
+    tinggi_badan,
+    berat_badan,
+    alergi,
+    riwayat_penyakit,
+    obat_obatan,
+    kontak_darurat
   } = req.body;
   try {
     await db.execute('UPDATE pengguna SET nama=?, telepon=? WHERE id=?', [nama, telepon || '', req.params.id]);
@@ -323,21 +323,53 @@ app.put('/api/profil/:id', async (req, res) => {
 // 9. SKRINING KESEHATAN MENTAL (PHQ-9, GAD-7, DASS-21, Big Five)
 app.post('/api/skrining', async (req, res) => {
   const id = req.header('x-user-id');
-  const { skor, tingkat, jenis, detail } = req.body;
+  const { skor, tingkat, jenis, instrumen, jawaban, hasil, detail } = req.body;
   console.log('Data skrining diterima dari browser:', JSON.stringify(req.body));
   const JENIS_OK = ['PHQ-9', 'GAD-7', 'DASS-21', 'Big Five'];
-  const jenisTes = JENIS_OK.includes(jenis) ? jenis : 'PHQ-9';
-  if (!Number.isFinite(Number(skor)) || !tingkat) return res.status(400).json({ pesan: 'Data skrining tidak lengkap' });
-  if (!id) return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
+  const rawJenis = jenis || instrumen || 'PHQ-9';
+  const jenisTes = JENIS_OK.includes(rawJenis) ? rawJenis : 'PHQ-9';
+
+  if (!Number.isFinite(Number(skor)) || !tingkat) {
+    return res.status(400).json({ pesan: 'Data skrining tidak lengkap' });
+  }
+  if (!id) {
+    return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
+  }
+
   try {
     const [cek] = await db.query('SELECT id FROM pengguna WHERE id = ?', [id]);
-    if (!cek.length) return res.status(401).json({ pesan: 'Akun tidak ditemukan di database. Keluar lalu masuk kembali.' });
-    await db.execute(
-      'INSERT INTO skrining_mental (id_pengguna, jenis, skor, tingkat, detail) VALUES (?, ?, ?, ?, ?)',
-      [id, jenisTes, Number(skor), String(tingkat).slice(0, 80), JSON.stringify(detail || {})]
+    if (!cek.length) {
+      return res.status(401).json({ pesan: 'Akun tidak ditemukan di database. Keluar lalu masuk kembali.' });
+    }
+
+    const detailPayload = detail ?? jawaban ?? {};
+    const [insertRes] = await db.execute(
+      'INSERT INTO skrining_mental (id_pengguna, instrumen, skor, tingkat, hasil, detail) VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        id,
+        jenisTes,
+        Number(skor),
+        String(tingkat).slice(0, 80),
+        String(hasil || tingkat).slice(0, 120),
+        JSON.stringify(detailPayload)
+      ]
     );
+
     console.log('Skrining tersimpan: pengguna', id, jenisTes, 'skor', skor, tingkat);
-    res.status(201).json({ pesan: 'Hasil skrining disimpan' });
+    res.status(201).json({
+      pesan: 'Hasil skrining disimpan',
+      id: insertRes.insertId,
+      item: {
+        id: insertRes.insertId,
+        id_pengguna: Number(id),
+        instrumen: jenisTes,
+        jenis: jenisTes,
+        skor: Number(skor),
+        tingkat: String(tingkat).slice(0, 80),
+        hasil: String(hasil || tingkat).slice(0, 120),
+        dibuat_pada: new Date().toISOString()
+      }
+    });
   } catch (err) {
     console.error('Gagal simpan skrining:', err.message);
     res.status(500).json({ pesan: 'Gagal menyimpan skrining: ' + err.message });
@@ -434,12 +466,24 @@ async function pastikanSkema() {
       console.log('Kolom ditambahkan ke profil_medis:', k);
     }
   }
-  const [adaSkrining] = await db.query(
-    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'skrining_mental' AND COLUMN_NAME = 'detail'"
-  );
+
   await db.query('ALTER TABLE skrining_mental MODIFY tingkat VARCHAR(80) NOT NULL');
-  if (!adaSkrining.length) {
-    await db.query('ALTER TABLE skrining_mental ADD COLUMN detail TEXT');
+
+  const [kolomSkrining] = await db.query(
+    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'skrining_mental'"
+  );
+  const dimilikiSkrining = new Set(kolomSkrining.map(r => r.COLUMN_NAME));
+
+  if (!dimilikiSkrining.has('instrumen')) {
+    await db.query("ALTER TABLE skrining_mental ADD COLUMN instrumen VARCHAR(50) NOT NULL DEFAULT 'PHQ-9'");
+    console.log('Kolom ditambahkan ke skrining_mental: instrumen');
+  }
+  if (!dimilikiSkrining.has('hasil')) {
+    await db.query('ALTER TABLE skrining_mental ADD COLUMN hasil VARCHAR(120) NULL');
+    console.log('Kolom ditambahkan ke skrining_mental: hasil');
+  }
+  if (!dimilikiSkrining.has('detail')) {
+    await db.query('ALTER TABLE skrining_mental ADD COLUMN detail TEXT NULL');
     console.log('Kolom ditambahkan ke skrining_mental: detail');
   }
 }
