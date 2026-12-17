@@ -326,30 +326,29 @@
         </div>
       </div>
     </footer>
+  </main>
 
-    <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
-      <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-        <div class="d-flex align-items-center gap-3">
-          <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
-            <img src="logo tlp.png" alt="Telepon Darurat" class="emergency-logo">
-          </div>
-          <div>
-            <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
-            <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
-          </div>
+  <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
+    <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+          <i class="bi bi-telephone-fill" aria-hidden="true"></i>
         </div>
-
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-          <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
-          <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
+        <div>
+          <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
+          <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
+        <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
+      </div>
+    </div>
+  </section>
 
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
-  <script src="platform.js"></script>
   <script
     src="https://cdn.jsdelivr.net/npm/visua11y-agent@latest/dist/visua11y-agent.umd.js"
     data-visua11y-agent-lang="id"
@@ -360,6 +359,50 @@
   ></script>
 
   <script>
+    class PlatformStorage {
+      constructor(prefix = 'gws_id_platform_') {
+        this.prefix = prefix;
+      }
+
+      get(key, fallback = null) {
+        try {
+          const raw = window.localStorage.getItem(this.prefix + key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      set(key, value) {
+        try {
+          window.localStorage.setItem(this.prefix + key, JSON.stringify(value));
+        } catch (_err) {
+          // Abaikan jika storage dibatasi
+        }
+      }
+    }
+
+    const platformStorage = new PlatformStorage();
+
+    function bindNavigation(id, targetUrl) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', () => {
+        window.location.href = targetUrl;
+      });
+    }
+
+    function goToHealthInfo(params) {
+      const url = new URL('artikel.html', window.location.href);
+      Object.entries(params).forEach(([key, val]) => {
+        if (val && String(val).trim() !== '') {
+          url.searchParams.set(key, String(val).trim());
+        }
+      });
+      platformStorage.set('last_search', params);
+      window.location.href = url.toString();
+    }
+
     function aktifkanAnimasiTimbul() {
       const targetElemen = document.querySelectorAll('.efek-timbul');
       if (!targetElemen.length) return;
@@ -478,20 +521,37 @@
       }
     }
 
-    const searchForm = document.getElementById('search-form');
-    const searchInput = document.getElementById('search-input');
-    if (searchForm && searchInput) {
-      searchForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const kataKunci = searchInput.value.trim();
-        location.href = kataKunci
-          ? `artikel.html?q=${encodeURIComponent(kataKunci)}`
-          : 'artikel.html';
-      });
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      bindNavigation('btn-mental', 'mental.html');
+      bindNavigation('btn-login', 'login.html');
+      bindNavigation('btn-register', 'masuk.html');
 
-    aktifkanAnimasiTimbul();
-    muatArtikelBeranda();
+      const searchForm = document.getElementById('search-form');
+      const searchInput = document.getElementById('search-input');
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const kataKunci = searchInput.value.trim();
+          if (kataKunci) {
+            goToHealthInfo({ q: kataKunci });
+          } else {
+            platformStorage.set('last_search', { q: '' });
+            location.href = 'artikel.html';
+          }
+        });
+      }
+
+      document.querySelectorAll('.topic-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const topic = pill.dataset.topic || pill.textContent.trim();
+          if (searchInput) searchInput.value = topic;
+          goToHealthInfo({ topik: topic });
+        });
+      });
+
+      aktifkanAnimasiTimbul();
+      muatArtikelBeranda();
+    });
   </script>
 </body>
 </html>

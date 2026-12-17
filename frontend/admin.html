@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Admin — Gws.id</title>
+  <title>Dashboard Admin — GWS.id</title>
   <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
@@ -11,27 +11,20 @@
 </head>
 <body class="bg-light">
 
-<header class="navbar navbar-expand-lg bg-white border-bottom py-0 sticky-top">
+<header class="navbar navbar-expand-lg border-bottom py-2 sticky-top">
   <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
-    <!-- KIRI: Logo + Label Panel Admin -->
-    <div class="d-flex align-items-center gap-3">
-      <a href="admin.html" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+    <a href="index.html" class="navbar-brand brand m-0 p-0">
+      <img src="logo_gws.id.png" alt="GWS.id" class="brand-logo">
+    </a>
+
+    <div class="d-flex align-items-center gap-3 ms-auto flex-wrap">
+      <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3">
+        <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Lihat Website
       </a>
-      <span class="fw-semibold text-dark d-none d-sm-inline-block">Panel Admin</span>
-    </div>
-
-    <!-- KANAN: Menu & Tombol -->
-    <div class="d-flex align-items-center gap-3">
-      <nav class="nav-links d-none d-md-flex align-items-center m-0 p-0">
-        <a href="index.html#beranda" class="btn btn-lihat-web rounded-pill fw-semibold px-4">
-          <i class="bi bi-globe me-1"></i> Lihat Website
-        </a>
-      </nav>
-
-      <span id="namaAdmin" class="fw-semibold text-dark d-none d-md-inline-block"></span>
-
-      <button type="button" class="btn btn-danger fw-semibold rounded-pill px-4" onclick="logout()">Keluar</button>
+      <span id="sapaanAdmin" class="text-white fw-semibold small mb-0">Halo, Admin</span>
+      <button id="btnKeluar" type="button" class="btn btn-sm btn-danger rounded-pill px-3">
+        Keluar
+      </button>
     </div>
   </div>
 </header>
@@ -100,7 +93,6 @@
     <div class="tab-pane fade show active" id="tabArtikel">
       <div class="row g-4">
         <div class="col-md-5">
-          <!-- Form Tambah Kategori Singkat -->
           <div class="card shadow-sm mb-3">
             <div class="card-header fw-bold bg-white">Tambah Kategori Baru</div>
             <div class="card-body">
@@ -111,7 +103,6 @@
             </div>
           </div>
 
-          <!-- Form Tambah / Edit Artikel -->
           <div class="card shadow-sm">
             <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center">
               <span id="judulFormArtikel">Tambah Artikel Kesehatan</span>
@@ -196,6 +187,10 @@
                   <select id="faskes_jenis" class="form-select">
                     <option value="Rumah Sakit">Rumah Sakit</option>
                     <option value="Puskesmas">Puskesmas</option>
+                    <option value="Klinik">Klinik</option>
+                    <option value="Dokter">Dokter</option>
+                    <option value="Dokter Gigi">Dokter Gigi</option>
+                    <option value="Apotek">Apotek</option>
                     <option value="Ambulans">Ambulans</option>
                   </select>
                 </div>
@@ -330,23 +325,47 @@
       </div>
     </div>
 
-    <!-- TAB 3: DATA PENGGUNA -->
+    <!-- TAB 3: DATA PENGGUNA & REKAP MEDIS -->
     <div class="tab-pane fade" id="tabPengguna">
       <div class="card shadow-sm">
-        <div class="card-header fw-bold bg-white">Daftar Akun Terdaftar</div>
+        <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>Daftar Akun &amp; Rekap Data Medis Pengguna</span>
+          <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3">Rekap Profil Medis</span>
+        </div>
         <div class="card-body table-responsive">
-          <table class="table table-hover align-middle">
+          <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
                 <th>Nama</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Telepon</th>
+                <th>Kontak &amp; Akun</th>
                 <th>Peran</th>
+                <th>Gol. Darah</th>
+                <th>TB / BB</th>
+                <th>Catatan Medis</th>
+                <th>Rekap</th>
               </tr>
             </thead>
             <tbody id="tabelPengguna"></tbody>
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Rekap Medis Pengguna -->
+  <div class="modal fade" id="modalMedisPengguna" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header medis-modal-header">
+          <div>
+            <div class="small text-muted fw-semibold">Rekap Profil Medis Pengguna</div>
+            <h5 class="modal-title fw-bold mb-0" id="judulModalMedis">Data Medis</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4" id="isiModalMedis"></div>
+        <div class="modal-footer bg-white border-top-0 pt-0 px-4 pb-4">
+          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
         </div>
       </div>
     </div>
@@ -356,43 +375,177 @@
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script>
   // 1. Proteksi Role Admin
-  const user = JSON.parse(localStorage.getItem('gws_user'));
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem('gws_user'));
+  } catch {
+    user = null;
+  }
+
   if (!user || user.peran !== 'admin') {
     alert('Akses ditolak! Halaman ini khusus Admin.');
     window.location.href = 'login.html';
   }
-  document.getElementById('namaAdmin').textContent = `Halo, ${user.nama}`;
+
+  const elSapaan = document.getElementById('sapaanAdmin');
+  if (elSapaan && user?.nama) {
+    elSapaan.textContent = `Halo, ${user.nama}`;
+  }
 
   function logout() {
     localStorage.removeItem('gws_user');
     window.location.href = 'index.html';
   }
 
+  document.getElementById('btnKeluar')?.addEventListener('click', logout);
+
+  function authHeaders(extra = {}) {
+    return {
+      ...(user?.id ? { 'x-user-id': String(user.id) } : {}),
+      ...extra
+    };
+  }
+
+  const amanTeks = (v) =>
+    typeof esc === 'function'
+      ? esc(String(v ?? ''))
+      : String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+  function formatTanggalLahir(tgl) {
+    if (!tgl) return '-';
+    const d = new Date(tgl);
+    if (Number.isNaN(d.getTime())) return String(tgl).slice(0, 10);
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
   let daftarArtikelCache = [];
   let daftarFaskesCache = [];
+  let daftarKonsultanCache = [];
+  let daftarPenggunaCache = [];
 
-  // 2. Muat Statistik & Daftar Pengguna
+  function lihatDetailMedis(id) {
+    const u = daftarPenggunaCache.find(item => Number(item.id) === Number(id));
+    if (!u || u.peran === 'admin') return;
+
+    const tb = u.tinggi_badan ? `${amanTeks(u.tinggi_badan)} cm` : '-';
+    const bb = u.berat_badan ? `${amanTeks(u.berat_badan)} kg` : '-';
+
+    document.getElementById('judulModalMedis').textContent = u.nama || 'Data Medis Pengguna';
+    document.getElementById('isiModalMedis').innerHTML = `
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="medis-section-card h-100">
+            <div class="medis-section-title"><i class="bi bi-person-vcard me-1"></i>Identitas &amp; Kontak</div>
+            <div class="medis-row"><span class="medis-label">Username</span><span class="medis-val">${amanTeks(u.username || '-')}</span></div>
+            <div class="medis-row"><span class="medis-label">Email</span><span class="medis-val">${amanTeks(u.email || '-')}</span></div>
+            <div class="medis-row"><span class="medis-label">Telepon</span><span class="medis-val">${amanTeks(u.telepon || '-')}</span></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="medis-section-card h-100">
+            <div class="medis-section-title"><i class="bi bi-heart-pulse me-1"></i>Data Fisik Dasar</div>
+            <div class="medis-row"><span class="medis-label">Tanggal Lahir</span><span class="medis-val">${amanTeks(formatTanggalLahir(u.tanggal_lahir))}</span></div>
+            <div class="medis-row"><span class="medis-label">Jenis Kelamin</span><span class="medis-val">${amanTeks(u.jenis_kelamin || '-')}</span></div>
+            <div class="medis-row"><span class="medis-label">Golongan Darah</span><span class="medis-val">${amanTeks(u.golongan_darah || '-')}</span></div>
+            <div class="medis-row"><span class="medis-label">Tinggi / Berat</span><span class="medis-val">${tb} / ${bb}</span></div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="medis-section-card">
+            <div class="medis-section-title"><i class="bi bi-clipboard2-pulse me-1"></i>Riwayat &amp; Catatan Medis</div>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="medis-note-box h-100">
+                  <div class="small fw-bold text-danger mb-1"><i class="bi bi-exclamation-triangle me-1"></i>Alergi</div>
+                  <div class="small text-dark">${amanTeks(u.alergi || 'Tidak ada catatan alergi')}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="medis-note-box h-100">
+                  <div class="small fw-bold text-primary mb-1"><i class="bi bi-telephone-forward me-1"></i>Kontak Darurat</div>
+                  <div class="small text-dark">${amanTeks(u.kontak_darurat || 'Belum diisi')}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="medis-note-box h-100">
+                  <div class="small fw-bold text-secondary mb-1"><i class="bi bi-journal-text me-1"></i>Riwayat Penyakit</div>
+                  <div class="small text-dark">${amanTeks(u.riwayat_penyakit || 'Tidak ada riwayat tercatat')}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="medis-note-box h-100">
+                  <div class="small fw-bold text-success mb-1"><i class="bi bi-capsule me-1"></i>Obat-obatan</div>
+                  <div class="small text-dark">${amanTeks(u.obat_obatan || 'Tidak ada obat rutin tercatat')}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modalEl = document.getElementById('modalMedisPengguna');
+    if (modalEl && window.bootstrap?.Modal) {
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  }
+
+  // 2. Muat Statistik & Daftar Pengguna + Rekap Medis
   async function muatRingkasan() {
-    const res = await fetch('/api/admin/ringkasan');
+    const res = await fetch('/api/admin/ringkasan', {
+      headers: authHeaders()
+    });
+    if (!res.ok) return;
     const data = await res.json();
-    document.getElementById('statPengguna').textContent = data.total_pengguna;
-    document.getElementById('statArtikel').textContent = data.total_artikel;
-    document.getElementById('statFaskes').textContent = data.total_faskes;
+    daftarPenggunaCache = Array.isArray(data.daftar_pengguna) ? data.daftar_pengguna : [];
 
-    document.getElementById('tabelPengguna').innerHTML = data.daftar_pengguna.map(u => `
-      <tr>
-        <td>${u.nama}</td>
-        <td>${u.username || '-'}</td>
-        <td>${u.email}</td>
-        <td>${u.telepon || '-'}</td>
-        <td><span class="badge bg-${u.peran === 'admin' ? 'danger' : 'primary'}">${u.peran}</span></td>
-      </tr>
-    `).join('');
+    document.getElementById('statPengguna').textContent = data.total_pengguna ?? 0;
+    document.getElementById('statArtikel').textContent = data.total_artikel ?? 0;
+    document.getElementById('statFaskes').textContent = data.total_faskes ?? 0;
+
+    document.getElementById('tabelPengguna').innerHTML = daftarPenggunaCache.map(u => {
+      const isAdmin = u.peran === 'admin';
+      const tbBb = (u.tinggi_badan || u.berat_badan)
+        ? `${u.tinggi_badan ? `${amanTeks(u.tinggi_badan)} cm` : '-'} / ${u.berat_badan ? `${amanTeks(u.berat_badan)} kg` : '-'}`
+        : '-';
+
+      const bagianMedis = [];
+      if (u.alergi) bagianMedis.push(`<span class="text-danger fw-semibold">Alergi:</span> ${amanTeks(u.alergi)}`);
+      if (u.riwayat_penyakit) bagianMedis.push(`<span class="text-primary fw-semibold">Riwayat:</span> ${amanTeks(u.riwayat_penyakit)}`);
+      const catatanHtml = isAdmin
+        ? '<span class="text-muted">-</span>'
+        : (bagianMedis.length ? bagianMedis.join('<br>') : '<span class="text-muted">Belum ada catatan</span>');
+
+      const aksiRekapHtml = isAdmin
+        ? '<span class="text-muted small">-</span>'
+        : `<button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="lihatDetailMedis(${u.id})">Lihat Rekap</button>`;
+
+      return `
+        <tr>
+          <td class="fw-semibold">${amanTeks(u.nama)}</td>
+          <td class="small">
+            <div>${amanTeks(u.email || '-')}</div>
+            <div class="text-muted">${amanTeks(u.username || '-')} • ${amanTeks(u.telepon || '-')}</div>
+          </td>
+          <td><span class="badge bg-${isAdmin ? 'danger' : 'primary'}">${amanTeks(u.peran)}</span></td>
+          <td><span class="badge bg-light text-dark border px-2">${amanTeks(isAdmin ? '-' : (u.golongan_darah || '-'))}</span></td>
+          <td class="small text-nowrap">${isAdmin ? '-' : tbBb}</td>
+          <td class="small">${catatanHtml}</td>
+          <td class="text-nowrap">${aksiRekapHtml}</td>
+        </tr>
+      `;
+    }).join('');
   }
 
   // 3. Kelola Kategori & Artikel (Tambah, Edit, Hapus)
   async function muatKategori() {
     const res = await fetch('/api/kategori');
+    if (!res.ok) return;
     const data = await res.json();
     document.getElementById('id_kategori').innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join('');
   }
@@ -402,19 +555,21 @@
     const nama = document.getElementById('namaKategori').value;
     const res = await fetch('/api/kategori', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ nama })
     });
     if (res.ok) {
       e.target.reset();
       muatKategori();
     } else {
-      alert('Kategori sudah ada!');
+      const errData = await res.json().catch(() => ({}));
+      alert(errData.pesan || 'Kategori sudah ada!');
     }
   });
 
   async function muatArtikel() {
     const res = await fetch('/api/artikel');
+    if (!res.ok) return;
     daftarArtikelCache = await res.json();
     document.getElementById('tabelArtikel').innerHTML = daftarArtikelCache.map(a => `
       <tr>
@@ -474,6 +629,7 @@
 
     const res = await fetch(url, {
       method,
+      headers: authHeaders(),
       body: formData
     });
 
@@ -481,20 +637,24 @@
       resetFormArtikel();
       muatArtikel();
     } else {
-      const errData = await res.json();
+      const errData = await res.json().catch(() => ({}));
       alert(errData.pesan || 'Gagal menyimpan artikel');
     }
   });
 
   async function hapusArtikel(id) {
     if (!confirm('Hapus artikel ini?')) return;
-    await fetch(`/api/artikel/${id}`, { method: 'DELETE' });
+    await fetch(`/api/artikel/${id}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
     muatArtikel();
   }
 
   // 4. Kelola Fasilitas Kesehatan (Tambah, Edit, Hapus)
   async function muatFaskes() {
     const res = await fetch('/api/fasilitas');
+    if (!res.ok) return;
     daftarFaskesCache = await res.json();
 
     document.getElementById('tabelFaskes').innerHTML = daftarFaskesCache.map(f => `
@@ -518,9 +678,18 @@
     const faskes = daftarFaskesCache.find(item => Number(item.id) === Number(id));
     if (!faskes) return;
 
+    const selectJenis = document.getElementById('faskes_jenis');
+    const nilaiJenis = faskes.jenis || 'Rumah Sakit';
+    if (![...selectJenis.options].some(opt => opt.value.toLowerCase() === nilaiJenis.toLowerCase())) {
+      const optTambahan = document.createElement('option');
+      optTambahan.value = nilaiJenis;
+      optTambahan.textContent = nilaiJenis;
+      selectJenis.appendChild(optTambahan);
+    }
+
     document.getElementById('idFaskesEdit').value = faskes.id;
     document.getElementById('faskes_nama').value = faskes.nama || '';
-    document.getElementById('faskes_jenis').value = faskes.jenis || 'Rumah Sakit';
+    selectJenis.value = [...selectJenis.options].find(opt => opt.value.toLowerCase() === nilaiJenis.toLowerCase())?.value || nilaiJenis;
     document.getElementById('faskes_alamat').value = faskes.alamat || '';
     document.getElementById('faskes_lat').value = faskes.garis_lintang ?? '';
     document.getElementById('faskes_lng').value = faskes.garis_bujur ?? '';
@@ -563,7 +732,7 @@
 
     const res = await fetch(url, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
 
@@ -578,15 +747,18 @@
 
   async function hapusFaskes(id) {
     if (!confirm('Hapus fasilitas ini?')) return;
-    await fetch(`/api/fasilitas/${id}`, { method: 'DELETE' });
+    await fetch(`/api/fasilitas/${id}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
     muatFaskes();
   }
 
   // 5. Kelola Dokter & Konsultan (WhatsApp)
-  let daftarKonsultanCache = [];
-
   async function muatKonsultan() {
-    const res = await fetch('/api/admin/konsultan');
+    const res = await fetch('/api/admin/konsultan', {
+      headers: authHeaders()
+    });
     if (!res.ok) return;
     daftarKonsultanCache = await res.json();
     const label = { dokter: 'Dokter', psikolog: 'Psikolog', psikiater: 'Psikiater' };
@@ -647,7 +819,7 @@
     };
     const res = await fetch(editId ? `/api/konsultan/${editId}` : '/api/konsultan', {
       method: editId ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(payload)
     });
     if (res.ok) {
@@ -661,7 +833,10 @@
 
   async function hapusKonsultan(id) {
     if (!confirm('Hapus dokter/konsultan ini?')) return;
-    await fetch(`/api/konsultan/${id}`, { method: 'DELETE' });
+    await fetch(`/api/konsultan/${id}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
     muatKonsultan();
   }
 

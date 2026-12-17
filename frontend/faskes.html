@@ -1,78 +1,292 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fasilitas Kesehatan — GWS.id</title>
-    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas Kesehatan — GWS.id</title>
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="navbar navbar-expand-lg border-bottom py-0 sticky-top">
-        <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
-    <a href="index.html" class="navbar-brand brand m-0 p-0"><img src="logo_gws.id.png" alt="GWS.id" class="brand-logo"></a>
-    <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0"><a href="index.html#beranda">Beranda</a><a href="index.html#layanan">Layanan</a><a href="index.html#tentang">Tentang</a><a href="artikel.html">Informasi Kesehatan</a><a href="faskes.html" class="active">Faskes</a></nav>
-    <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
-      <a href="mental.html" class="btn-mental text-decoration-none">Kesehatan Mental</a>
-      <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
-        <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
-        <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+  <header class="navbar navbar-expand-lg border-bottom py-0 sticky-top">
+    <div class="container nav-inner d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="navbar-brand brand m-0 p-0">
+        <img src="logo_gws.id.png" alt="GWS.id" class="brand-logo">
+      </a>
+      <nav class="nav-links d-none d-lg-flex align-items-center m-0 p-0">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#layanan">Layanan</a>
+        <a href="index.html#tentang">Tentang</a>
+        <a href="artikel.html">Informasi Kesehatan</a>
+        <a href="faskes.html" class="active">Faskes</a>
+      </nav>
+      <div class="nav-actions d-flex align-items-center gap-2 flex-wrap">
+        <a href="mental.html" class="btn-mental text-decoration-none">Kesehatan Mental</a>
+        <div id="areaAuthNavbar" class="d-flex align-items-center gap-2">
+          <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Masuk</a>
+          <a href="masuk.html" class="btn btn-warning rounded-pill px-4 fw-semibold">Daftar</a>
+        </div>
       </div>
     </div>
-  </div>
-</header>
-<main>
+  </header>
 
-<section class="py-5"><div class="container">
-  <h1 class="fw-bold">Fasilitas Kesehatan Terdekat</h1>
-  <p class="text-muted">Cari rumah sakit, puskesmas, klinik, atau apotek. Gunakan lokasi Anda untuk mengurutkan berdasarkan jarak.</p>
-  <div class="row g-3 mb-4">
-    <div class="col-md-5"><input id="cari" class="form-control rounded-pill px-4" placeholder="Cari nama atau alamat..."></div>
-    <div class="col-md-3"><select id="jenis" class="form-select rounded-pill px-4"><option value="">Semua jenis</option></select></div>
-    <div class="col-md-2 d-flex align-items-center"><div class="form-check"><input type="checkbox" id="igd" class="form-check-input"><label for="igd" class="form-check-label">Ada IGD</label></div></div>
-    <div class="col-md-2"><button id="btnLokasi" class="btn btn-outline-success rounded-pill w-100">Lokasi saya</button></div>
-  </div>
-  <div id="daftar" class="row g-4"></div>
-</div></section>
-<section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
-  <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-    <div class="d-flex align-items-center gap-3">
-      <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
-        <img src="logo tlp.png" alt="Telepon Darurat" class="emergency-logo">
-      </div>
-      <div>
-        <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
-        <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
-      </div>
-    </div>
+  <main>
+    <section class="py-5">
+      <div class="container">
+        <div class="faskes-header-bar mb-4">
+          <h1 class="fw-bold faskes-page-title mb-1">Fasilitas Kesehatan Terdekat</h1>
+          <p class="faskes-page-subtitle mb-0">Cari rumah sakit, puskesmas, klinik, atau apotek. Gunakan lokasi Anda untuk mengurutkan berdasarkan jarak.</p>
+        </div>
 
-    <div class="d-flex align-items-center gap-2 flex-wrap">
-      <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
-      <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
-    </div>
-  </div>
-</section>
-</main>
-<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-<script src="app.js"></script>
-<script>
-let data=[],posisi=null;
-function jarak(a,b,c,d){const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
-function render(){
-  const q=cari.value.toLowerCase(),j=jenis.value;
-  let L=data.filter(f=>(!q||(f.nama+' '+f.alamat).toLowerCase().includes(q))&&(!j||f.jenis===j)&&(!igd.checked||f.ada_igd));
-  if(posisi){L=L.map(f=>({...f,km:jarak(posisi.lat,posisi.lng,+f.garis_lintang,+f.garis_bujur)})).sort((a,b)=>a.km-b.km);}
-  daftar.innerHTML=L.length?L.map(f=>`<div class="col-md-6 col-lg-4"><div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body">
-    <span class="badge bg-success-subtle text-success rounded-pill">${esc(f.jenis)}</span>${f.ada_igd?' <span class="badge bg-danger rounded-pill">IGD</span>':''}
-    <h5 class="fw-bold mt-2">${esc(f.nama)}</h5><p class="small text-muted mb-1">${esc(f.alamat)}</p>
-    <p class="small mb-1">Jam: ${esc(f.jam_buka)||'-'}</p>${f.km!==undefined?`<p class="small mb-1">±${f.km.toFixed(1)} km dari Anda</p>`:''}
-    <div class="d-flex gap-2 mt-3">${f.telepon?`<a class="btn btn-sm btn-success rounded-pill" href="tel:${esc(f.telepon)}">Telepon</a>`:''}
-    <a class="btn btn-sm btn-outline-secondary rounded-pill" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${f.garis_lintang},${f.garis_bujur}">Peta</a></div>
-  </div></div></div>`).join(''):'<p class="text-center text-muted">Tidak ada fasilitas yang cocok.</p>';
-}
-fetch('/api/fasilitas').then(r=>r.json()).then(d=>{data=d;[...new Set(d.map(f=>f.jenis))].forEach(x=>jenis.innerHTML+=`<option>${esc(x)}</option>`);render();}).catch(()=>daftar.innerHTML='<p class="text-danger text-center">Gagal memuat data.</p>');
-[cari,jenis,igd].forEach(e=>e.addEventListener('input',render));
-btnLokasi.onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{posisi={lat:p.coords.latitude,lng:p.coords.longitude};render();},()=>alert('Izin lokasi ditolak.'));
-</script>
-</body></html>
+        <div class="faskes-filter-box mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+              <input id="cari" class="form-control rounded-pill px-4" placeholder="Cari nama atau alamat...">
+            </div>
+            <div class="col-md-3">
+              <select id="jenis" class="form-select rounded-pill px-4">
+                <option value="">Semua jenis</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-center">
+              <div class="form-check mb-0">
+                <input type="checkbox" id="igd" class="form-check-input checkbox-custom">
+                <label for="igd" class="form-check-label fw-medium text-dark-navy">Ada IGD</label>
+              </div>
+            </div>
+            <div class="col-md-2">
+              <button id="btnLokasi" type="button" class="faskes-btn-lokasi rounded-pill w-100">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Lokasi saya
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="daftar" class="row g-4"></div>
+      </div>
+    </section>
+
+    <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
+      <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
+            <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
+          <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+  (() => {
+    let data = [];
+    let posisi = null;
+
+    const elCari = document.getElementById('cari');
+    const elJenis = document.getElementById('jenis');
+    const elIgd = document.getElementById('igd');
+    const elBtnLokasi = document.getElementById('btnLokasi');
+    const elDaftar = document.getElementById('daftar');
+
+    const URUTAN_PRIORITAS = ['Rumah Sakit', 'Puskesmas', 'Klinik', 'Dokter', 'Dokter Gigi', 'Apotek'];
+
+    const aman = (v) =>
+      typeof esc === 'function'
+        ? esc(String(v ?? ''))
+        : String(v ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+    function jarak(a, b, c, d) {
+      const R = 6371;
+      const r = (x) => (x * Math.PI) / 180;
+      const dl = r(c - a);
+      const dn = r(d - b);
+      const h =
+        Math.sin(dl / 2) ** 2 +
+        Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    function deteksiJenisDariNama(nama) {
+      const n = String(nama || '').trim().toLowerCase();
+      if (!n) return '';
+      if (/^(drg\.?|dokter\s*gigi)\b/.test(n) || /\bdrg\.?\b/.test(n)) return 'Dokter Gigi';
+      if (/^(dr\.?|dokter|praktek\s*dr\.?|praktik\s*dr\.?)\b/.test(n) || /\bdr\.\s*[a-z]/.test(n)) return 'Dokter';
+      if (/\b(puskesmas|pustu|puskemas)\b/.test(n)) return 'Puskesmas';
+      if (/\b(apotek|apotik|pharmacy|kimia\s*farma|k24|century|guardian)\b/.test(n)) return 'Apotek';
+      if (/\b(klinik|clinic|balai\s*pengobatan|medical\s*center|pratama|utama)\b/.test(n)) return 'Klinik';
+      if (/\b(rumah\s*sakit|rsu|rsud|hospital)\b/.test(n) || /^rs(\s+|\.)/i.test(n)) return 'Rumah Sakit';
+      return '';
+    }
+
+    function ambilJenis(f) {
+      const raw = String(f.jenis ?? f.kategori ?? f.tipe ?? '').trim();
+      const lower = raw.toLowerCase();
+      if (raw && lower !== 'umum' && lower !== 'fasilitas') {
+        return raw;
+      }
+      return deteksiJenisDariNama(f.nama) || raw || 'Umum';
+    }
+
+    function punyaIgd(f) {
+      const v = f.ada_igd ?? f.igd ?? f.has_igd;
+      return (
+        v === true ||
+        v === 1 ||
+        v === '1' ||
+        String(v).toLowerCase() === 'true' ||
+        String(v).toLowerCase() === 'ya'
+      );
+    }
+
+    function render() {
+      if (!elDaftar) return;
+
+      const q = (elCari?.value || '').trim().toLowerCase();
+      const j = (elJenis?.value || '').trim().toLowerCase();
+      const hanyaIgd = Boolean(elIgd?.checked);
+
+      let list = data.filter((f) => {
+        const nama = String(f.nama || '').toLowerCase();
+        const alamat = String(f.alamat || '').toLowerCase();
+        const jenisItem = ambilJenis(f).toLowerCase();
+
+        const cocokCari = !q || nama.includes(q) || alamat.includes(q);
+        const cocokJenis = !j || jenisItem === j;
+        const cocokIgd = !hanyaIgd || punyaIgd(f);
+
+        return cocokCari && cocokJenis && cocokIgd;
+      });
+
+      if (posisi) {
+        list = list
+          .map((f) => ({
+            ...f,
+            km: jarak(posisi.lat, posisi.lng, Number(f.garis_lintang), Number(f.garis_bujur)),
+          }))
+          .sort((a, b) => a.km - b.km);
+      }
+
+      if (!list.length) {
+        elDaftar.innerHTML =
+          '<div class="col-12"><p class="text-center text-muted-custom py-4 mb-0">Tidak ada fasilitas yang cocok.</p></div>';
+        return;
+      }
+
+      elDaftar.innerHTML = list
+        .map((f) => {
+          const jenisLabel = ambilJenis(f) || 'Umum';
+          const isIgd = punyaIgd(f);
+          const jamBuka = String(f.jam_buka || '').trim() || '-';
+          const alamat = String(f.alamat || '').trim() || 'Alamat belum tersedia';
+          const hasKoord =
+            f.garis_lintang !== undefined &&
+            f.garis_bujur !== undefined &&
+            f.garis_lintang !== '' &&
+            f.garis_bujur !== '';
+          const mapsUrl = hasKoord
+            ? `https://www.google.com/maps?q=${encodeURIComponent(f.garis_lintang)},${encodeURIComponent(f.garis_bujur)}`
+            : `https://www.google.com/maps?q=${encodeURIComponent(`${f.nama || ''} ${alamat}`)}`;
+
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="faskes-card">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-1.5 mb-2">
+                    <span class="faskes-badge-jenis">${aman(jenisLabel)}</span>
+                    ${isIgd ? '<span class="faskes-badge-igd"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>IGD</span>' : ''}
+                  </div>
+                  <h5 class="faskes-title">${aman(f.nama)}</h5>
+                  <p class="faskes-meta"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>${aman(alamat)}</p>
+                  <p class="faskes-meta"><i class="bi bi-clock me-1" aria-hidden="true"></i>Jam: ${aman(jamBuka)}</p>
+                  ${
+                    f.km !== undefined && !Number.isNaN(f.km)
+                      ? `<p class="faskes-jarak mb-0"><i class="bi bi-signpost-2 me-1" aria-hidden="true"></i>±${f.km.toFixed(1)} km dari Anda</p>`
+                      : ''
+                  }
+                </div>
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                  ${
+                    f.telepon
+                      ? `<a class="faskes-btn-telpon rounded-pill" href="tel:${aman(f.telepon)}"><i class="bi bi-telephone-fill" aria-hidden="true"></i>Telepon</a>`
+                      : ''
+                  }
+                  <a class="faskes-btn-peta rounded-pill" target="_blank" rel="noopener" href="${mapsUrl}"><i class="bi bi-map" aria-hidden="true"></i>Peta</a>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    fetch('/api/fasilitas')
+      .then((r) => r.json())
+      .then((d) => {
+        data = Array.isArray(d) ? d : [];
+        const semuaJenis = [...new Set(data.map(ambilJenis).filter(Boolean))];
+        const jenisUnik = [
+          ...URUTAN_PRIORITAS.filter((k) =>
+            semuaJenis.some((x) => x.toLowerCase() === k.toLowerCase())
+          ),
+          ...semuaJenis
+            .filter((x) => !URUTAN_PRIORITAS.some((k) => x.toLowerCase() === k.toLowerCase()))
+            .sort((a, b) => a.localeCompare(b, 'id'))
+        ];
+
+        if (elJenis) {
+          elJenis.innerHTML = '<option value="">Semua jenis</option>';
+          jenisUnik.forEach((x) => {
+            const opt = document.createElement('option');
+            opt.value = x;
+            opt.textContent = x;
+            elJenis.appendChild(opt);
+          });
+        }
+        render();
+      })
+      .catch(() => {
+        if (elDaftar) {
+          elDaftar.innerHTML =
+            '<div class="col-12"><p class="text-danger text-center py-4 mb-0">Gagal memuat data.</p></div>';
+        }
+      });
+
+    elCari?.addEventListener('input', render);
+    elJenis?.addEventListener('change', render);
+    elIgd?.addEventListener('change', render);
+
+    if (elBtnLokasi) {
+      elBtnLokasi.onclick = () => {
+        if (!navigator.geolocation) {
+          alert('Browser tidak mendukung geolokasi.');
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (p) => {
+            posisi = { lat: p.coords.latitude, lng: p.coords.longitude };
+            render();
+          },
+          () => alert('Izin lokasi ditolak.')
+        );
+      };
+    }
+  })();
+  </script>
+</body>
+</html>

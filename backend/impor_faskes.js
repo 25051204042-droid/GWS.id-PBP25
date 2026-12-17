@@ -4,7 +4,7 @@ const [, , berkas, ...opsi] = process.argv;
 const DRY = opsi.includes('--dry');
 const RESET = opsi.includes('--reset');
 if (!berkas) {
-  console.log('Pemakaian: node backend/impor_faskes.js <file.csv> [--dry] [--reset]');
+  console.log('Pemakaian: node impor_faskes.js <file.csv> [--dry] [--reset]');
   process.exit(1);
 }
 
@@ -52,8 +52,55 @@ const angka = v => {
   const n = Number(String(v).trim().replace(',', '.'));
   return Number.isFinite(n) ? n : null;
 };
-const JENIS = { hospital: 'Rumah Sakit', clinic: 'Klinik', pharmacy: 'Apotek', doctors: 'Dokter', dentist: 'Dokter Gigi', health_post: 'Puskesmas' };
+
+const JENIS = {
+  hospital: 'Rumah Sakit',
+  'rumah sakit': 'Rumah Sakit',
+  'rumah sakit umum': 'Rumah Sakit',
+  'rumah sakit khusus': 'Rumah Sakit',
+  rsu: 'Rumah Sakit',
+  rsud: 'Rumah Sakit',
+  rs: 'Rumah Sakit',
+  clinic: 'Klinik',
+  klinik: 'Klinik',
+  'balai pengobatan': 'Klinik',
+  pharmacy: 'Apotek',
+  apotek: 'Apotek',
+  apotik: 'Apotek',
+  doctors: 'Dokter',
+  doctor: 'Dokter',
+  dokter: 'Dokter',
+  'praktik dokter': 'Dokter',
+  dentist: 'Dokter Gigi',
+  'dokter gigi': 'Dokter Gigi',
+  health_post: 'Puskesmas',
+  puskesmas: 'Puskesmas',
+  pustu: 'Puskesmas'
+};
+
 const bool = v => /^(1|ya|y|true|ada|yes)$/i.test(String(v || '').trim());
+
+function deteksiDariNama(nama) {
+  const n = String(nama || '').trim().toLowerCase();
+  if (!n) return '';
+  if (/^(drg\.?|dokter\s*gigi)\b/.test(n) || /\bdrg\.?\b/.test(n)) return 'Dokter Gigi';
+  if (/^(dr\.?|dokter|praktek\s*dr\.?|praktik\s*dr\.?)\b/.test(n) || /\bdr\.\s*[a-z]/.test(n)) return 'Dokter';
+  if (/\b(puskesmas|pustu|puskemas)\b/.test(n)) return 'Puskesmas';
+  if (/\b(apotek|apotik|pharmacy|kimia\s*farma|k24|century|guardian)\b/.test(n)) return 'Apotek';
+  if (/\b(klinik|clinic|balai\s*pengobatan|medical\s*center|pratama|utama)\b/.test(n)) return 'Klinik';
+  if (/\b(rumah\s*sakit|rsu|rsud|hospital)\b/.test(n) || /^rs(\s+|\.)/i.test(n)) return 'Rumah Sakit';
+  return '';
+}
+
+function normalisasiJenis(raw, nama) {
+  const bersih = String(raw || '').trim();
+  const kunci = bersih.toLowerCase().replace(/\s+/g, ' ');
+  if (JENIS[kunci]) return JENIS[kunci];
+  if (bersih && kunci !== 'fasilitas' && kunci !== 'umum' && kunci !== 'yes' && kunci !== 'true') {
+    return bersih;
+  }
+  return deteksiDariNama(nama) || 'Umum';
+}
 
 function petakanKolom(header) {
   const peta = {};
@@ -75,7 +122,9 @@ async function main() {
 
   const data = [];
   const sudahAda = new Set();
+  const rekapJenis = {};
   let dilewati = 0;
+
   for (const r of baris.slice(1)) {
     const ambil = k => (peta[k] === undefined ? '' : (r[peta[k]] || '').trim());
     const nama = ambil('nama');
@@ -83,7 +132,8 @@ async function main() {
     const lat = angka(ambil('garis_lintang'));
     const lng = angka(ambil('garis_bujur'));
     const koordinatValid = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-    const jenis = JENIS[ambil('jenis').toLowerCase()] || ambil('jenis') || 'Fasilitas';
+    const jenis = normalisasiJenis(ambil('jenis'), nama);
+    rekapJenis[jenis] = (rekapJenis[jenis] || 0) + 1;
     const alamat = ambil('alamat') || ambil('jalan');
     const kunci = `${nama.toLowerCase()}|${lat}|${lng}`;
     if (sudahAda.has(kunci)) { dilewati++; continue; }
@@ -100,17 +150,23 @@ async function main() {
     ]);
   }
   console.log(`Terbaca ${data.length} baris valid, ${dilewati} dilewati (nama kosong atau duplikat).`);
+  console.log('Rekap jenis:', rekapJenis);
   console.log('Contoh:', data.slice(0, 3));
   if (DRY) return console.log('Mode --dry: tidak ada data yang ditulis.');
 
   const db = require('./database');
-  if (RESET) { await db.query('DELETE FROM fasilitas_kesehatan'); console.log('Tabel dikosongkan.'); }
-  else {
+  if (RESET) {
+    await db.query('DELETE FROM fasilitas_kesehatan');
+    console.log('Tabel dikosongkan.');
+  } else {
     const [ada] = await db.query('SELECT nama, garis_lintang, garis_bujur FROM fasilitas_kesehatan');
     const kunciAda = new Set(ada.map(r => `${String(r.nama).toLowerCase()}|${Number(r.garis_lintang)}|${Number(r.garis_bujur)}`));
-    for (let i = data.length - 1; i >= 0; i--) if (kunciAda.has(`${data[i][0].toLowerCase()}|${data[i][3]}|${data[i][4]}`)) data.splice(i, 1);
+    for (let i = data.length - 1; i >= 0; i--) {
+      if (kunciAda.has(`${data[i][0].toLowerCase()}|${data[i][3]}|${data[i][4]}`)) data.splice(i, 1);
+    }
     console.log(`Setelah dibandingkan dengan database: ${data.length} baris baru.`);
   }
+
   const KOLOM = 'nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd';
   let masuk = 0;
   for (let i = 0; i < data.length; i += 500) {

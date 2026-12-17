@@ -231,16 +231,37 @@ app.delete('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   res.json({ pesan: 'Fasilitas kesehatan dihapus' });
 });
 
-// 7. DATA PENGGUNA & REKAP SKRINING MENTAL UNTUK ADMIN
+// 7. DATA PENGGUNA & REKAP DATA MEDIS UNTUK ADMIN
 app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
   try {
     const [[{ total_pengguna }]] = await db.query('SELECT COUNT(*) AS total_pengguna FROM pengguna');
     const [[{ total_artikel }]] = await db.query('SELECT COUNT(*) AS total_artikel FROM artikel');
     const [[{ total_faskes }]] = await db.query('SELECT COUNT(*) AS total_faskes FROM fasilitas_kesehatan');
-    const [daftar_pengguna] = await db.query('SELECT id, nama, username, email, telepon, peran, dibuat_pada FROM pengguna ORDER BY dibuat_pada DESC');
+    const [daftar_pengguna] = await db.query(`
+      SELECT
+        p.id,
+        p.nama,
+        p.username,
+        p.email,
+        p.telepon,
+        p.peran,
+        p.dibuat_pada,
+        m.tanggal_lahir,
+        m.jenis_kelamin,
+        m.golongan_darah,
+        m.tinggi_badan,
+        m.berat_badan,
+        m.alergi,
+        m.riwayat_penyakit,
+        m.obat_obatan,
+        m.kontak_darurat
+      FROM pengguna p
+      LEFT JOIN profil_medis m ON m.id_pengguna = p.id
+      ORDER BY p.dibuat_pada DESC, p.id DESC
+    `);
     res.json({ total_pengguna, total_artikel, total_faskes, daftar_pengguna });
   } catch (err) {
-    res.status(500).json({ pesan: 'Gagal memuat ringkasan' });
+    res.status(500).json({ pesan: 'Gagal memuat ringkasan: ' + err.message });
   }
 });
 

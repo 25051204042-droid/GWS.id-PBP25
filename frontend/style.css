@@ -60,6 +60,12 @@ body {
   background-color: var(--surface);
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .container {
   width: min(1280px, 92%);
 }
@@ -168,13 +174,13 @@ input[type="date"].form-control-custom {
    3. NAVBAR ATAS (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
    ========================================================================== */
 header.navbar,
-header.navbar.sticky-top,
-.navbar.bg-white,
-.navbar.bg-light {
+header.navbar.sticky-top {
+  position: sticky;
+  top: 0;
   z-index: 1030;
   background-color: var(--dark-bar);
   border-bottom: none;
-  box-shadow: none;
+  box-shadow: 0 4px 18px rgba(11, 37, 64, 0.35);
 }
 
 .nav-inner {
@@ -199,7 +205,7 @@ header.navbar.sticky-top,
   display: block;
   background-color: transparent;
   filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
-  transform: scale(1.95);
+  transform: scale(2.30);
   transform-origin: left center;
 }
 
@@ -238,6 +244,18 @@ header.navbar .nav-link.active,
 header.navbar .nav-link:hover {
   color: var(--soft-green);
   font-weight: 600;
+}
+
+header.navbar a,
+header.navbar .nav-link,
+header.navbar #sapaanAdmin,
+header.navbar #infoAdmin,
+header.navbar #namaAdmin {
+  color: #ffffff;
+}
+
+header.navbar .btn-outline-light:hover {
+  color: #164A78;
 }
 
 .nav-links a.active::after,
@@ -360,11 +378,11 @@ header.navbar .btn-warning:hover {
 }
 
 .logo-card-wrap {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #123f69 0%, #0f8a73 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   padding: 2rem 2.75rem;
   border-radius: 20px;
-  box-shadow: 0 14px 30px rgba(11, 37, 64, 0.12);
+  box-shadow: 0 14px 30px rgba(11, 37, 64, 0.16);
 }
 
 .login-side-logo {
@@ -510,6 +528,8 @@ header.navbar .btn-warning:hover {
 .banner-right .search-icon {
   color: var(--medical-blue);
   margin-right: 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .banner-right .search-icon img {
@@ -1112,6 +1132,164 @@ body.high-contrast .mandiri-feature-card {
 }
 
 /* ==========================================================================
+   HALAMAN FASILITAS KESEHATAN (FASKES)
+   ========================================================================== */
+.faskes-header-bar {
+  background: linear-gradient(135deg, #d7ecf7 0%, #c6e5ec 55%, #d2ede4 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+}
+
+.faskes-filter-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 6px 18px rgba(18, 63, 105, 0.06);
+}
+
+.faskes-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--medical-blue);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 8px 20px rgba(18, 63, 105, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.faskes-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--healthcare-green);
+  box-shadow: 0 14px 28px rgba(18, 63, 105, 0.13);
+}
+
+.faskes-badge-igd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--soft-green);
+  color: var(--deep-green);
+  border: 1px solid #96cfb2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+#jenis.form-select {
+  color: var(--text-main);
+  background-color: var(--surface);
+}
+
+.faskes-badge-jenis {
+  display: inline-block;
+  background-color: var(--soft-blue);
+  color: var(--deep-blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  min-height: 22px;
+}
+
+.faskes-title {
+  color: var(--deep-blue);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.35rem 0 0.4rem;
+}
+
+.faskes-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
+}
+
+.faskes-btn-lokasi {
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.faskes-btn-lokasi:hover {
+  background-color: var(--deep-green);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.faskes-btn-peta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--soft-blue);
+  color: var(--deep-blue);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.38rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.faskes-btn-peta:hover {
+  background-color: var(--medical-blue);
+  border-color: var(--medical-blue);
+  color: var(--surface);
+}
+
+.faskes-page-title {
+  color: var(--deep-blue);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.faskes-page-subtitle {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.faskes-jarak {
+  color: var(--healthcare-green);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.faskes-btn-telpon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--healthcare-green);
+  color: var(--surface);
+  border: 1px solid var(--healthcare-green);
+  padding: 0.38rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.faskes-btn-telpon:hover {
+  background-color: var(--deep-green);
+  border-color: var(--deep-green);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+/* ==========================================================================
    9. EFEK TIMBUL SAAT SCROLL (SCROLL REVEAL)
    ========================================================================== */
 .efek-timbul {
@@ -1301,6 +1479,62 @@ body.high-contrast .mandiri-feature-card {
   border-color: var(--healthcare-green);
 }
 
+/* Rekap Data Medis Pengguna di Admin */
+.medis-modal-header {
+  background: linear-gradient(135deg, #e7f3f8 0%, #eaf6f1 100%);
+  border-bottom: 1px solid #d5e6ed;
+}
+
+.medis-section-card {
+  background-color: #f8fbfd;
+  border: 1px solid #e2eef4;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+
+.medis-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #164a78;
+  margin-bottom: 0.75rem;
+}
+
+.medis-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed #e6eff4;
+}
+
+.medis-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.medis-label {
+  color: #5b6e7d;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.medis-val {
+  color: #13293d;
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-align: right;
+}
+
+.medis-note-box {
+  background-color: #ffffff;
+  border: 1px solid #e3edf2;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
 /* ==========================================================================
    11. FOOTER BAWAH & STRIP DARURAT (BIRU GELAP PEKAT #0B2540 TANPA GARIS)
    ========================================================================== */
@@ -1357,15 +1591,15 @@ body.high-contrast .mandiri-feature-card {
   font-size: 0.82rem;
 }
 
-.emergency-strip {
+.emergency-strip,
+.emergency-strip.sticky-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 1020;
   background-color: var(--dark-bar);
   color: var(--surface);
   border-top: none;
   box-shadow: 0 -4px 18px rgba(11, 37, 64, 0.35);
-}
-
-.emergency-strip.sticky-bottom {
-  z-index: 1020;
 }
 
 .emergency-icon {
@@ -1374,16 +1608,15 @@ body.high-contrast .mandiri-feature-card {
   background-color: var(--healthcare-green);
   color: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
 }
 
-.emergency-logo {
-  width: 95px;
-  height: 95px;
-  object-fit: contain;
-  display: block;
-  transform: translateY(1.7px);
+.emergency-icon i {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .emergency-title {
@@ -1438,7 +1671,7 @@ body.high-contrast .emergency-strip {
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -1628,9 +1861,8 @@ img {
     height: 36px;
   }
 
-  .emergency-logo {
-    width: 75px;
-    height: 75px;
+  .emergency-icon i {
+    font-size: 1rem;
   }
 
   .emergency-title {
