@@ -1,0 +1,14 @@
+# Abaikan folder dependensi
+node_modules/
+backend/node_modules/
+
+# Abaikan file rahasia/environment
+.env
+.env.local
+.env.*
+backend/.env
+
+# Abaikan file sistem/sampah
+.DS_Store
+Thumbs.db
+*.log
