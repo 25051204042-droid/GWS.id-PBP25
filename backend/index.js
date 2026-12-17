@@ -1,19 +1,17 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
-const multer = require('multer');
-const bcrypt = require('bcrypt');
+const multer = require('multer'); //buat upload gambar artikel
+const bcrypt = require('bcrypt'); //buat password biar jdi teks acak
 const db = require('./database');
 const app = express();
+const jwt = require('jsonwebtoken'); // membuat dan ferivikasi token pengguna
 
 app.use(express.json());
 
-const jwt = require('jsonwebtoken');
+const JWT_SECRET = process.env.JWT_SECRET 
 
-// Sebaiknya simpan di file .env (process.env.JWT_SECRET)
-const JWT_SECRET = process.env.JWT_SECRET || 'ganti_dengan_kunci_rahasia_panjang_dan_acak_123!';
-
-// Middleware Pengguna: Verifikasi token JWT untuk semua pengguna yang login
+// Middleware Pengguna Login
 function wajibLogin(req, res, next) {
   const authHeader = req.header('Authorization');
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -23,14 +21,14 @@ function wajibLogin(req, res, next) {
   const token = authHeader.split(' ')[1];
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded; // Berisi { id, peran, nama } dari payload token
+    req.user = decoded;
     next();
   } catch (err) {
     return res.status(401).json({ pesan: 'Token tidak valid atau sudah kedaluwarsa' });
   }
 }
 
-// Middleware Admin: Cek req.user.peran dari token yang sudah diverifikasi
+// Middleware Admin Login
 function wajibAdmin(req, res, next) {
   wajibLogin(req, res, () => {
     if (req.user.peran !== 'admin') {
@@ -105,6 +103,7 @@ app.post('/api/register', async (req, res) => {
 
     res.status(201).json({
       pesan: 'Pendaftaran berhasil!',
+      token,
       user: {
         id: userId,
         nama: nama_lengkap,
@@ -143,6 +142,7 @@ app.post('/api/login', async (req, res) => {
 
     res.json({
       pesan: 'Login berhasil',
+      token,
       user: { id: user.id, nama: user.nama, username: user.username, email: user.email, peran: user.peran }
     });
   } catch (err) {
