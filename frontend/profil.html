@@ -204,133 +204,135 @@
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
-if (!gwsUser) location.href = 'login.html';
+  const token = localStorage.getItem('token');
+  if (!gwsUser || !token) location.href = 'login.html';
 
-const K = [
-  'nama',
-  'telepon',
-  'tanggal_lahir',
-  'jenis_kelamin',
-  'golongan_darah',
-  'tinggi_badan',
-  'berat_badan',
-  'alergi',
-  'riwayat_penyakit',
-  'obat_obatan',
-  'kontak_darurat'
-];
+  const K = [
+    'nama',
+    'telepon',
+    'tanggal_lahir',
+    'jenis_kelamin',
+    'golongan_darah',
+    'tinggi_badan',
+    'berat_badan',
+    'alergi',
+    'riwayat_penyakit',
+    'obat_obatan',
+    'kontak_darurat'
+  ];
 
-const tampilanProfil = document.getElementById('tampilanProfil');
-const btnEdit = document.getElementById('btnEdit');
-const btnBatal = document.getElementById('btnBatal');
+  const tampilanProfil = document.getElementById('tampilanProfil');
+  const btnEdit = document.getElementById('btnEdit');
+  const btnBatal = document.getElementById('btnBatal');
 
-const subjudulProfil = document.getElementById('subjudulProfil');
+  const subjudulProfil = document.getElementById('subjudulProfil');
 
-function modeLihat(adaData) {
-  if (adaData) {
-    tampilanProfil.classList.remove('d-none');
-    f.classList.add('d-none');
-    subjudulProfil.textContent = 'Ringkasan Data';
-  } else {
-    tampilanProfil.classList.add('d-none');
-    f.classList.remove('d-none');
-    subjudulProfil.textContent = 'Isi hanya informasi yang Anda nyaman simpan.';
+  function modeLihat(adaData) {
+    if (adaData) {
+      tampilanProfil.classList.remove('d-none');
+      f.classList.add('d-none');
+      subjudulProfil.textContent = 'Ringkasan Data';
+    } else {
+      tampilanProfil.classList.add('d-none');
+      f.classList.remove('d-none');
+      subjudulProfil.textContent = 'Isi hanya informasi yang Anda nyaman simpan.';
+    }
   }
-}
 
-function renderRingkasan(data) {
-  const headerNama = document.getElementById('v_header_nama');
-  if (headerNama) headerNama.textContent = data.nama || '-';
+  function renderRingkasan(data) {
+    const headerNama = document.getElementById('v_header_nama');
+    if (headerNama) headerNama.textContent = data.nama || '-';
 
-  K.forEach(k => {
-    const el = document.getElementById('v_' + k);
-    if (!el) return;
-    let val = data[k];
-    if (k === 'tanggal_lahir' && val) val = String(val).slice(0, 10);
-    if (k === 'tinggi_badan' && val !== '' && val !== null && val !== undefined) val = `${val} cm`;
-    if (k === 'berat_badan' && val !== '' && val !== null && val !== undefined) val = `${val} kg`;
-    el.textContent = (val !== '' && val !== null && val !== undefined) ? val : '-';
-  });
-}
-
-function punyaDataTersimpan(p) {
-  const cekField = ['tanggal_lahir', 'jenis_kelamin', 'golongan_darah', 'tinggi_badan', 'berat_badan', 'alergi', 'riwayat_penyakit', 'obat_obatan', 'kontak_darurat'];
-  return cekField.some(k => p[k] !== null && p[k] !== undefined && String(p[k]).trim() !== '');
-}
-
-btnEdit.addEventListener('click', () => {
-  btnBatal.classList.remove('d-none');
-  modeLihat(false);
-});
-
-btnBatal.addEventListener('click', () => {
-  modeLihat(true);
-});
-
-// 1. Ambil data dari database
-fetch('/api/profil/' + gwsUser.id, {
-  headers: {
-    'x-user-id': gwsUser.id
-  }
-})
-  .then(async r => {
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.pesan || 'Gagal memuat data');
-    return data;
-  })
-  .then(p => {
     K.forEach(k => {
-      const v = p[k] ?? '';
-      document.getElementById(k).value = k === 'tanggal_lahir' && v ? String(v).slice(0, 10) : v;
+      const el = document.getElementById('v_' + k);
+      if (!el) return;
+      let val = data[k];
+      if (k === 'tanggal_lahir' && val) val = String(val).slice(0, 10);
+      if (k === 'tinggi_badan' && val !== '' && val !== null && val !== undefined) val = `${val} cm`;
+      if (k === 'berat_badan' && val !== '' && val !== null && val !== undefined) val = `${val} kg`;
+      el.textContent = (val !== '' && val !== null && val !== undefined) ? val : '-';
     });
-    renderRingkasan(p);
-    const sudahAda = punyaDataTersimpan(p);
-    if (sudahAda) btnBatal.classList.remove('d-none');
-    modeLihat(sudahAda);
-  })
-  .catch(err => {
-    msg.textContent = err.message;
-    msg.className = 'small text-danger';
+  }
+
+  function punyaDataTersimpan(p) {
+    const cekField = ['tanggal_lahir', 'jenis_kelamin', 'golongan_darah', 'tinggi_badan', 'berat_badan', 'alergi', 'riwayat_penyakit', 'obat_obatan', 'kontak_darurat'];
+    return cekField.some(k => p[k] !== null && p[k] !== undefined && String(p[k]).trim() !== '');
+  }
+
+  btnEdit.addEventListener('click', () => {
+    btnBatal.classList.remove('d-none');
     modeLihat(false);
   });
 
-// 2. Simpan data ke database
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  msg.textContent = 'Menyimpan...';
-  msg.className = 'small text-muted';
+  btnBatal.addEventListener('click', () => {
+    modeLihat(true);
+  });
 
-  const b = {};
-  K.forEach(k => b[k] = document.getElementById(k).value);
-
-  try {
-    const r = await fetch('/api/profil/' + gwsUser.id, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-user-id': gwsUser.id
-      },
-      body: JSON.stringify(b)
+  // 1. Ambil data dari database
+  fetch('/api/profil/' + gwsUser.id, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+    .then(async r => {
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.pesan || 'Gagal memuat data');
+      return data;
+    })
+    .then(p => {
+      K.forEach(k => {
+        const v = p[k] ?? '';
+        document.getElementById(k).value = k === 'tanggal_lahir' && v ? String(v).slice(0, 10) : v;
+      });
+      renderRingkasan(p);
+      const sudahAda = punyaDataTersimpan(p);
+      if (sudahAda) btnBatal.classList.remove('d-none');
+      modeLihat(sudahAda);
+    })
+    .catch(err => {
+      msg.textContent = err.message;
+      msg.className = 'small text-danger';
+      modeLihat(false);
     });
 
-    const resData = await r.json();
+  // 2. Simpan data ke database
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.textContent = 'Menyimpan...';
+    msg.className = 'small text-muted';
 
-    if (r.ok) {
-      msg.textContent = 'Tersimpan.';
-      msg.className = 'small text-success';
-      gwsUser.nama = b.nama;
-      localStorage.setItem('gws_user', JSON.stringify(gwsUser));
-      renderRingkasan(b);
-      btnBatal.classList.remove('d-none');
-      modeLihat(true);
-    } else {
-      msg.textContent = resData.pesan || 'Gagal menyimpan.';
+    const b = {};
+    K.forEach(k => b[k] = document.getElementById(k).value);
+
+    try {
+      const r = await fetch('/api/profil/' + gwsUser.id, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(b)
+      });
+
+      const resData = await r.json();
+
+      if (r.ok) {
+        msg.textContent = 'Tersimpan.';
+        msg.className = 'small text-success';
+        gwsUser.nama = b.nama;
+        localStorage.setItem('gws_user', JSON.stringify(gwsUser));
+        renderRingkasan(b);
+        btnBatal.classList.remove('d-none');
+        modeLihat(true);
+      } else {
+        msg.textContent = resData.pesan || 'Gagal menyimpan.';
+        msg.className = 'small text-danger';
+      }
+    } catch (err) {
+      msg.textContent = 'Error koneksi: ' + err.message;
       msg.className = 'small text-danger';
     }
-  } catch (err) {
-    msg.textContent = 'Error koneksi: ' + err.message;
-    msg.className = 'small text-danger';
-  }
-});
+  });
 </script>
-</body></html>
+</body>
+</html>

@@ -72,7 +72,7 @@
     </div>
   </div>
 
-  // NAVBAR DASHBOARD ADMIN GWSIDDDDD
+  <!-- NAVBAR DASHBOARD ADMIN GWSIDDDDD -->
   <ul class="nav nav-tabs mb-3" id="adminTab" role="tablist">
     <li class="nav-item">
       <button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#tabArtikel" type="button">Kelola Artikel &amp; Kategori</button>
@@ -89,7 +89,7 @@
   </ul>
 
   <div class="tab-content">
-    // ARTIKEL DAN KATEGORI
+    <!-- ARTIKEL DAN KATEGORI -->
     <div class="tab-pane fade show active" id="tabArtikel">
       <div class="row g-4">
         <div class="col-md-5">
@@ -166,7 +166,7 @@
       </div>
     </div>
 
-    // FASILITAS KESEHATAN
+    <!-- FASILITAS KESEHATAN -->
     <div class="tab-pane fade" id="tabFaskes">
       <div class="row g-4">
         <div class="col-md-4">
@@ -253,7 +253,7 @@
       </div>
     </div>
 
-    // DOKTER DAN KONSULTAN
+    <!-- DOKTER DAN KONSULTAN -->
     <div class="tab-pane fade" id="tabKonsultan">
       <div class="row g-4">
         <div class="col-md-4">
@@ -325,7 +325,7 @@
       </div>
     </div>
 
-    // DATA PENGGUNA DAN REKAP MEDIS
+    <!-- DATA PENGGUNA DAN REKAP MEDIS -->
     <div class="tab-pane fade" id="tabPengguna">
       <div class="card shadow-sm">
         <div class="card-header fw-bold bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -352,7 +352,7 @@
     </div>
   </div>
 
-  // REKAP MEDIS PENGGUNA
+  <!-- REKAP MEDIS PENGGUNA -->
   <div class="modal fade" id="modalMedisPengguna" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content border-0 shadow">
@@ -382,7 +382,9 @@
     user = null;
   }
 
-  if (!user || user.peran !== 'admin') {
+  const token = localStorage.getItem('token');
+
+   if (!user || !token || user.peran !== 'admin') {
     alert('Akses ditolak! Halaman ini khusus Admin.');
     window.location.href = 'login.html';
   }
@@ -393,6 +395,7 @@
   }
 
   function logout() {
+    localStorage.removeItem('token');
     localStorage.removeItem('gws_user');
     window.location.href = 'index.html';
   }
@@ -400,8 +403,9 @@
   document.getElementById('btnKeluar')?.addEventListener('click', logout);
 
   function authHeaders(extra = {}) {
+    const t = localStorage.getItem('token');
     return {
-      ...(user?.id ? { 'x-user-id': String(user.id) } : {}),
+      ...(user?.id ? { 'Authorization': `Bearer ${t}` } : {}),
       ...extra
     };
   }
@@ -612,7 +616,6 @@
     const editId = document.getElementById('edit_id_artikel').value;
 
     const formData = new FormData();
-    formData.append('id_penulis', user.id);
     formData.append('id_kategori', document.getElementById('id_kategori').value);
     formData.append('judul', document.getElementById('judul').value);
     formData.append('isi', document.getElementById('isi').value);

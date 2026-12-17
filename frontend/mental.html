@@ -366,13 +366,14 @@
       kotakHasil.scrollIntoView({ behavior: 'smooth' });
 
       const info = document.getElementById('infoSimpan');
-      if (gwsUser) {
+      const token = localStorage.getItem('token');
+      if (gwsUser && token) {
         try {
           const r = await fetch('/api/skrining', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'x-user-id': gwsUser.id
+              'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify({ jenis, instrumen: jenis, skor: h.skor, tingkat: h.tingkat, detail: h.detail })
           });
@@ -401,10 +402,12 @@
     }
 
     async function muatRiwayat() {
-      if (!gwsUser) return;
+      const token = localStorage.getItem('token');
+      if (!gwsUser || !token) return;
+      
       const r = await fetch('/api/skrining/' + gwsUser.id, {
         headers: {
-          'x-user-id': gwsUser.id
+          'Authorization': `Bearer ${token}`
         }
       });
       if (!r.ok) return;

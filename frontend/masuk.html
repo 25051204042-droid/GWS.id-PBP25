@@ -13,14 +13,14 @@
     <div class="container-fluid p-0">
         <div class="row g-0 min-vh-100">
             
-            <!-- Kiri (Background Gradasi + Logo) -->
+            <!-- Kiri -->
             <div class="col-lg-6 d-none d-lg-flex bg-image-side position-relative align-items-center justify-content-center">
                 <div class="logo-card-wrap">
                     <img src="logo_gws.id.png" alt="Logo GWS.id" height="250px" class="login-side-logo">
                 </div>
             </div>
             
-            <!-- Kanan (Form Pendaftaran 2 Kolom) -->
+            <!-- Kanan -->
             <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-sm-5 bg-white">
                 <div class="register-wrapper w-100">
                     <p class="subtitle-top fw-bold text-uppercase mb-1">BUAT AKUN BARU</p>
@@ -114,10 +114,7 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Script Pendaftaran & Toggle Password -->
     <script>
         // Fitur ikon mata untuk lihat/sembunyikan kata sandi
         document.querySelectorAll('.toggle-password').forEach(btn => {
@@ -167,6 +164,7 @@
 
                 if (response.ok) {
                 // 1. Simpan sesi login ke browser
+                localStorage.setItem('token', data.token);
                 localStorage.setItem('gws_user', JSON.stringify(data.user));
                 // 2. Langsung pindah ke beranda
                 window.location.href = 'index.html';

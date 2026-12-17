@@ -8,15 +8,43 @@ const app = express();
 
 app.use(express.json());
 
-// MIDDLEWARE ADMIN (sementara: header x-user-id dicek ke database)
-async function wajibAdmin(req, res, next) {
-  const id = req.header('x-user-id');
-  if (!id) return res.status(401).json({ pesan: 'Harus login' });
-  const [rows] = await db.query('SELECT peran FROM pengguna WHERE id = ?', [id]);
-  if (!rows.length || rows[0].peran !== 'admin') return res.status(403).json({ pesan: 'Khusus admin' });
-  next();
+const jwt = require('jsonwebtoken');
+
+// Sebaiknya simpan di file .env (process.env.JWT_SECRET)
+const JWT_SECRET = process.env.JWT_SECRET || 'ganti_dengan_kunci_rahasia_panjang_dan_acak_123!';
+
+// Middleware Pengguna: Verifikasi token JWT untuk semua pengguna yang login
+function wajibLogin(req, res, next) {
+  const authHeader = req.header('Authorization');
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ pesan: 'Harus login (token tidak ditemukan)' });
+  }
+
+  const token = authHeader.split(' ')[1];
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.user = decoded; // Berisi { id, peran, nama } dari payload token
+    next();
+  } catch (err) {
+    return res.status(401).json({ pesan: 'Token tidak valid atau sudah kedaluwarsa' });
+  }
 }
+
+// Middleware Admin: Cek req.user.peran dari token yang sudah diverifikasi
+function wajibAdmin(req, res, next) {
+  wajibLogin(req, res, () => {
+    if (req.user.peran !== 'admin') {
+      return res.status(403).json({ pesan: 'Khusus admin' });
+    }
+    next();
+  });
+}
+
 app.use(express.static(path.join(__dirname, '../frontend')));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+});
 
 // KONFIGURASI PENYIMPANAN GAMBAR UPLOAD
 const uploadDir = path.join(__dirname, '../frontend/uploads');
@@ -68,6 +96,13 @@ app.post('/api/register', async (req, res) => {
     );
 
     await conn.commit();
+
+    const token = jwt.sign(
+    { id: userId, peran: 'pengguna', nama: nama_lengkap },
+    JWT_SECRET,
+    { expiresIn: '7d' } // Token berlaku 7 hari
+    );
+
     res.status(201).json({
       pesan: 'Pendaftaran berhasil!',
       user: {
@@ -100,6 +135,12 @@ app.post('/api/login', async (req, res) => {
     const cocok = await bcrypt.compare(password, user.kata_sandi_hash);
     if (!cocok) return res.status(401).json({ pesan: 'Kata sandi salah' });
 
+    const token = jwt.sign(
+    { id: user.id, peran: user.peran, nama: user.nama },
+    JWT_SECRET,
+    { expiresIn: '7d' }
+    );
+
     res.json({
       pesan: 'Login berhasil',
       user: { id: user.id, nama: user.nama, username: user.username, email: user.email, peran: user.peran }
@@ -131,7 +172,8 @@ app.get('/api/artikel', async (req, res) => {
 
 // TAMBAH ARTIKEL + GAMBAR
 app.post('/api/artikel', wajibAdmin, upload.single('gambar'), async (req, res) => {
-  const { id_penulis, id_kategori, judul, isi, tautan_sumber, status } = req.body;
+  const { id_kategori, judul, isi, tautan_sumber, status } = req.body;
+  const id_penulis = req.user.id; // <-- Diambil dari JWT
   const pathGambar = req.file ? `uploads/${req.file.filename}` : 'artikel-1.jpg';
 
   try {
@@ -270,8 +312,9 @@ app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
 });
 
 // 8. PROFIL MEDIS PENGGUNA
-app.get('/api/profil/:id', async (req, res) => {
-  if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+app.get('/api/profil/:id', wajibLogin, async (req, res) => {
+  if (String(req.user.id) !== String(req.params.id)) {
+    return res.status(403).json({ pesan: 'Bukan akun Anda' });}
   const [rows] = await db.query(
     `SELECT p.id, p.nama, p.username, p.email, p.telepon, m.tanggal_lahir, m.jenis_kelamin, m.golongan_darah, m.tinggi_badan,
             m.berat_badan, m.alergi, m.riwayat_penyakit, m.obat_obatan, m.kontak_darurat
@@ -280,9 +323,10 @@ app.get('/api/profil/:id', async (req, res) => {
   res.json(rows[0]);
 });
 
-//EDIT PROFIL MEDIS
-app.put('/api/profil/:id', async (req, res) => {
-  if (req.header('x-user-id') !== String(req.params.id)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+//EDIT PROFIL
+app.put('/api/profil/:id', wajibLogin, async (req, res) => {
+  if (String(req.user.id) !== String(req.params.id)) {
+    return res.status(403).json({ pesan: 'Bukan akun Anda' });}
   const {
     nama,
     telepon,
@@ -326,9 +370,9 @@ app.put('/api/profil/:id', async (req, res) => {
 });
 
 // 9. SKRINING KESEHATAN MENTAL (PHQ-9, GAD-7, DASS-21, Big Five)
-app.post('/api/skrining', async (req, res) => {
-  const id = req.header('x-user-id');
-  const { skor, tingkat, jenis, instrumen, jawaban, hasil, detail } = req.body;
+app.post('/api/skrining', wajibLogin, async (req, res) => {
+  const id = req.user.id; // <-- Diambil dari JWT, pasti valid
+  const { skor, tingkat, jenis, instrumen, jawaban, hasil, detail } = req.body
   console.log('Data skrining diterima dari browser:', JSON.stringify(req.body));
   const JENIS_OK = ['PHQ-9', 'GAD-7', 'DASS-21', 'Big Five'];
   const rawJenis = jenis || instrumen || 'PHQ-9';
@@ -336,9 +380,6 @@ app.post('/api/skrining', async (req, res) => {
 
   if (!Number.isFinite(Number(skor)) || !tingkat) {
     return res.status(400).json({ pesan: 'Data skrining tidak lengkap' });
-  }
-  if (!id) {
-    return res.status(401).json({ pesan: 'Harus login untuk menyimpan hasil' });
   }
 
   try {
@@ -381,8 +422,9 @@ app.post('/api/skrining', async (req, res) => {
   }
 });
 
-app.get('/api/skrining/:idPengguna', async (req, res) => {
-  if (req.header('x-user-id') !== String(req.params.idPengguna)) return res.status(403).json({ pesan: 'Bukan akun Anda' });
+app.get('/api/skrining/:idPengguna', wajibLogin, async (req, res) => {
+  if (String(req.user.id) !== String(req.params.idPengguna)) {
+    return res.status(403).json({ pesan: 'Bukan akun Anda' });}
   try {
     const [rows] = await db.query('SELECT * FROM skrining_mental WHERE id_pengguna = ? ORDER BY dibuat_pada DESC, id DESC LIMIT 20', [req.params.idPengguna]);
     res.json(rows);
