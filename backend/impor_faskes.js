@@ -1,5 +1,6 @@
-const fs = require('fs');
+require('dotenv').config();
 
+const fs = require('fs');
 const [, , berkas, ...opsi] = process.argv;
 const DRY = opsi.includes('--dry');
 const RESET = opsi.includes('--reset');

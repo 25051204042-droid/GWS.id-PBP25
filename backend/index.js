@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
@@ -9,7 +11,7 @@ const jwt = require('jsonwebtoken'); // membuat dan ferivikasi token pengguna
 
 app.use(express.json());
 
-const JWT_SECRET = process.env.JWT_SECRET 
+const JWT_SECRET = process.env.JWT_SECRET
 
 // Middleware Pengguna Login
 function wajibLogin(req, res, next) {
