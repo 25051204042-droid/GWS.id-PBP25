@@ -1827,10 +1827,40 @@ body.high-contrast .emergency-strip {
 }
 
 @media (min-width: 992px) {
+  header.navbar .nav-inner {
+    position: relative;
+  }
+
+  header.navbar #menuUtamaGws.navbar-collapse {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Paksa Beranda–Faskes beneran di tengah, tanpa geser tombol kanan */
+  header.navbar #menuUtamaGws .nav-links {
+    position: absolute;
+    left: 45%;
+    transform: translateX(-50%);
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 !important;
+    gap: 1.15rem;
+    white-space: nowrap;
+  }
+
+  header.navbar .nav-links a {
+    white-space: nowrap;
+  }
+
   header.navbar .nav-actions {
     flex-direction: row !important;
     align-items: center !important;
     padding-bottom: 0 !important;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   header.navbar #areaAuthNavbar {
@@ -1868,5 +1898,13 @@ body.high-contrast .emergency-strip {
   .site-footer .footer-links a {
     display: inline-block;
     width: auto;
+  }
+}
+
+/* Pengaman di layar laptop agak sempit (992px - 1280px) biar gak nabrak .nav-actions */
+@media (min-width: 992px) and (max-width: 1280px) {
+  header.navbar #menuUtamaGws .nav-links {
+    gap: 0.65rem;
+    font-size: 0.92rem;
   }
 }
