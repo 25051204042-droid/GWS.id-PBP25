@@ -10,10 +10,11 @@
     <script src="app.js"></script>
 </head>
 <body>
+  <!-- Header & navigasi utama (sama di semua halaman) -->
   <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
       <button
@@ -48,7 +49,7 @@
   </header>
 
     <main>
-        <!-- HERO BANER ARTIKEL -->
+        <!-- Banner judul halaman artikel -->
         <section class="article-hero text-center text-white">
             <div class="container">
                 <span class="article-hero-badge text-uppercase">ARTIKEL &amp; TIPS KESEHATAN</span>
@@ -59,14 +60,13 @@
             </div>
         </section>
 
-        <!-- KARTU ARTIKEL -->
+        <!-- Area baca lengkap, pencarian, filter, dan daftar kartu artikel -->
         <section class="article-list-section py-5">
             <div class="container py-2">
-                
-                <!-- BACA SELENGKAPNYA..... -->
+                <!-- Wadah isi artikel lengkap saat diklik -->
                 <div id="detailArtikel" class="mb-5 d-none"></div>
 
-                <!-- SEARCH DAN FILTER ARTIKEL -->
+                <!-- Kolom cari & pilih kategori -->
                 <div class="row g-3 justify-content-between align-items-center mb-4">
                     <div class="col-md-5">
                         <input type="text" id="cariArtikel" class="form-control rounded-pill px-4" placeholder="Cari judul atau topik artikel...">
@@ -78,28 +78,29 @@
                     </div>
                 </div>
 
-                <!-- GRIP KARTU ARTIKEL -->
+                <!-- Grid kartu artikel (diisi otomatis dari JS) -->
                 <div class="row g-4 justify-content-center" id="daftarArtikelContainer">
                     <p class="text-center text-muted py-4">Memuat artikel kesehatan...</p>
                 </div>
-
             </div>
         </section>
+
+        <!-- Bar panggilan darurat yang menempel di bawah layar -->
         <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
             <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-3">
-                <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
-                    <i class="bi bi-telephone-fill" aria-hidden="true"></i>
-                </div>
-                <div>
-                    <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
-                    <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
-                </div>
+                    <div class="emergency-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="emergency-title fw-bold">Butuh bantuan darurat?</div>
+                        <div class="emergency-desc">Hubungi layanan gawat darurat nasional</div>
+                    </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
-                <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
+                    <a href="tel:119" class="btn btn-sm fw-bold btn-emergency-primary">Telepon 119</a>
+                    <a href="tel:112" class="btn btn-sm fw-semibold btn-emergency-secondary">Telepon 112</a>
                 </div>
             </div>
         </section>
@@ -109,7 +110,7 @@
     <script src="platform.js"></script>
 
     <script>
-        // SINGKRON KAN NAVBARNTA ADMIN/ PENGGUNA
+        // Sesuaikan tombol kanan atas navbar kalau user/admin sudah login
         const userLogin = JSON.parse(localStorage.getItem('gws_user'));
         const areaAuth = document.getElementById('areaAuthNavbar');
         if (userLogin && areaAuth) {
@@ -130,10 +131,11 @@
             window.location.reload();
         }
 
-        // MUAT KATEGORI DAN ARTIKEL
+        // Penyimpanan data kategori & artikel yang sudah terbit
         let semuaArtikelTerbit = [];
         let daftarKategori = [];
 
+        // Ambil daftar kategori dari server untuk isi dropdown filter
         async function muatKategori() {
             try {
                 const res = await fetch('/api/kategori');
@@ -148,12 +150,12 @@
             }
         }
 
+        // Ambil artikel, saring yang berstatus "terbit", lalu terapkan filter/parameter URL
         async function muatArtikel() {
             try {
                 const res = await fetch('/api/artikel');
                 const data = await res.json();
 
-                // HANYA MENAMPILKAN ARTIKEL YG BERSTATUS TERBIT
                 semuaArtikelTerbit = Array.isArray(data)
                     ? data.filter(a => a.status === 'terbit')
                     : [];
@@ -179,7 +181,7 @@
                         if (cocokByNama) {
                             select.value = cocokByNama.value;
                         } else {
-                            // KALO KATEGORI BLM ADA DI DROPDOWN, CARI LEWAT nama_kategori
+                            // Cadangan kalau nama kategori belum ada di opsi dropdown
                             select.dataset.namaFilter = kategoriParam.trim().toLowerCase();
                         }
                     }
@@ -196,6 +198,7 @@
             }
         }
 
+        // Gambar kartu-kartu artikel di layar
         function renderArtikel(daftar) {
             const container = document.getElementById('daftarArtikelContainer');
             if (daftar.length === 0) {
@@ -214,7 +217,7 @@
                     <div class="col-md-6 col-lg-4">
                         <article class="card article-card h-100 border-0">
                             <div class="article-thumb-wrap position-relative">
-                               <img src="${esc(gambarArtikel)}" onerror="this.onerror=null;this.src='fotogws.jpeg'" class="card-img-top article-thumb" alt="${esc(artikel.judul)}">
+                                <img src="${esc(gambarArtikel)}" onerror="this.onerror=null;this.src='fotogws.jpeg'" class="card-img-top article-thumb" alt="${esc(artikel.judul)}">
                                 <img src="logo_gws.id.png" class="article-watermark" alt="GWS.id">
                             </div>
                             <div class="card-body d-flex flex-column p-4">
@@ -240,6 +243,7 @@
             }).join('');
         }
 
+        // Buka isi lengkap artikel di bagian atas daftar
         function bukaDetailArtikel(id) {
             const artikel = semuaArtikelTerbit.find(a => a.id === id);
             const wadah = document.getElementById('detailArtikel');
@@ -271,11 +275,13 @@
             wadah.scrollIntoView({ behavior: 'smooth' });
         }
 
+        // Tutup detail artikel dan bersihkan parameter URL
         function tutupDetailArtikel() {
             document.getElementById('detailArtikel').classList.add('d-none');
             window.history.replaceState({}, '', 'artikel.html');
         }
 
+        // Saring artikel berdasarkan kata kunci dan kategori yang dipilih
         function filterDaftarArtikel() {
             const kataKunci = document.getElementById('cariArtikel').value.toLowerCase();
             const select = document.getElementById('filterKategori');
@@ -296,12 +302,14 @@
             renderArtikel(hasil);
         }
 
+        // Jalankan filter otomatis saat mengetik atau ganti kategori
         document.getElementById('cariArtikel').addEventListener('input', filterDaftarArtikel);
         document.getElementById('filterKategori').addEventListener('change', e => {
             delete e.target.dataset.namaFilter;
             filterDaftarArtikel();
         });
 
+        // Mulai muat kategori dulu, baru muat artikel
         (async () => {
             await muatKategori();
             await muatArtikel();

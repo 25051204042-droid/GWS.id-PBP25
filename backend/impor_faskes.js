@@ -1,6 +1,8 @@
+// Muat variabel lingkungan dari file .env ke process.env
 require('dotenv').config();
 
 const fs = require('fs');
+// Ambil argumen CLI: <file.csv> serta flag opsional --dry dan --reset
 const [, , berkas, ...opsi] = process.argv;
 const DRY = opsi.includes('--dry');
 const RESET = opsi.includes('--reset');
@@ -9,6 +11,7 @@ if (!berkas) {
   process.exit(1);
 }
 
+// Daftar nama kolom alternatif di CSV agar fleksibel saat dipetakan ke tabel DB
 const ALIAS = {
   nama: ['nama', 'namafaskes', 'namarumahsakit', 'namafasilitas', 'name', 'rumahsakit', 'faskes'],
   jenis: ['jenis', 'jenisfaskes', 'tipe', 'type', 'amenity', 'kategori'],
@@ -21,6 +24,7 @@ const ALIAS = {
   ada_igd: ['adaigd', 'igd', 'emergency', 'gawatdarurat']
 };
 
+// Parser CSV manual: hapus BOM, deteksi pemisah (, atau ;), dan dukung tanda kutip ganda
 function parseCSV(teks) {
   teks = teks.replace(/^\uFEFF/, '');
   const baris1 = teks.split(/\r?\n/, 1)[0];
@@ -47,6 +51,7 @@ function parseCSV(teks) {
   return hasil;
 }
 
+// Normalisasi string header/alias & konversi koordinat (mendukung koma desimal)
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const angka = v => {
   if (v === undefined || v === null || String(v).trim() === '') return null;
@@ -54,6 +59,7 @@ const angka = v => {
   return Number.isFinite(n) ? n : null;
 };
 
+// Kamus penyeragaman jenis fasilitas kesehatan (termasuk istilah OSM/Inggris)
 const JENIS = {
   hospital: 'Rumah Sakit',
   'rumah sakit': 'Rumah Sakit',
@@ -79,8 +85,10 @@ const JENIS = {
   pustu: 'Puskesmas'
 };
 
+// Konversi nilai boolean teks ke flag IGD
 const bool = v => /^(1|ya|y|true|ada|yes)$/i.test(String(v || '').trim());
 
+// Tebak jenis faskes dari pola nama jika kolom jenis kosong/umum
 function deteksiDariNama(nama) {
   const n = String(nama || '').trim().toLowerCase();
   if (!n) return '';
@@ -103,6 +111,7 @@ function normalisasiJenis(raw, nama) {
   return deteksiDariNama(nama) || 'Umum';
 }
 
+// Cocokkan indeks kolom header CSV dengan target kolom database
 function petakanKolom(header) {
   const peta = {};
   header.forEach((h, i) => {
@@ -115,6 +124,7 @@ function petakanKolom(header) {
 }
 
 async function main() {
+  // Baca & validasi header CSV
   const baris = parseCSV(fs.readFileSync(berkas, 'utf8'));
   if (baris.length < 2) throw new Error('CSV kosong atau tidak punya baris data.');
   const peta = petakanKolom(baris[0]);
@@ -122,10 +132,11 @@ async function main() {
   console.log('Pemetaan kolom:', Object.fromEntries(Object.entries(peta).map(([k, i]) => [k, baris[0][i]])));
 
   const data = [];
-  const sudahAda = new Set();
+  const sudahAda = new Set(); // Deduplikasi internal CSV berdasarkan nama + koordinat
   const rekapJenis = {};
   let dilewati = 0;
 
+  // Bersihkan, validasi, dan potong panjang tiap baris sesuai batas kolom DB
   for (const r of baris.slice(1)) {
     const ambil = k => (peta[k] === undefined ? '' : (r[peta[k]] || '').trim());
     const nama = ambil('nama');
@@ -147,6 +158,7 @@ async function main() {
       koordinatValid ? lng : 0,
       ambil('telepon').slice(0, 30),
       ambil('jam_buka').slice(0, 80),
+      // Jika kolom IGD tidak ada di CSV, defaultkan 1 untuk Rumah Sakit
       peta.ada_igd !== undefined ? (bool(ambil('ada_igd')) ? 1 : 0) : (/rumah\s*sakit|^rs\b|hospital/i.test(jenis + ' ' + nama) ? 1 : 0)
     ]);
   }
@@ -155,11 +167,13 @@ async function main() {
   console.log('Contoh:', data.slice(0, 3));
   if (DRY) return console.log('Mode --dry: tidak ada data yang ditulis.');
 
+  // Koneksi DB baru dimuat setelah --dry agar simulasi tidak butuh DB aktif
   const db = require('./database');
   if (RESET) {
     await db.query('DELETE FROM fasilitas_kesehatan');
     console.log('Tabel dikosongkan.');
   } else {
+    // Saring baris yang sudah ada di database agar tidak duplikat
     const [ada] = await db.query('SELECT nama, garis_lintang, garis_bujur FROM fasilitas_kesehatan');
     const kunciAda = new Set(ada.map(r => `${String(r.nama).toLowerCase()}|${Number(r.garis_lintang)}|${Number(r.garis_bujur)}`));
     for (let i = data.length - 1; i >= 0; i--) {
@@ -168,6 +182,7 @@ async function main() {
     console.log(`Setelah dibandingkan dengan database: ${data.length} baris baru.`);
   }
 
+  // Insert batch per 500 baris untuk menjaga ukuran query tetap aman
   const KOLOM = 'nama, jenis, alamat, garis_lintang, garis_bujur, telepon, jam_buka, ada_igd';
   let masuk = 0;
   for (let i = 0; i < data.length; i += 500) {

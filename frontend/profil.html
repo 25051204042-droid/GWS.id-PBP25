@@ -5,10 +5,11 @@
 <link rel="stylesheet" href="bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="style.css"></head>
 <body>
+<!-- Header & navigasi utama -->
 <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
       <button
@@ -46,6 +47,7 @@
 
 <section class="py-5 bg-light">
   <div class="container">
+    <!-- Judul halaman & status simpan/error -->
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <div>
         <h1 class="fw-bold mb-1">Profil &amp; Data Medis</h1>
@@ -54,7 +56,7 @@
       <span id="msg" class="small"></span>
     </div>
 
-    <!-- TAMPILAN DATA PENGGUNA (MUNCUL JIKA SUDAH TERSIMPAN) -->
+    <!-- Mode baca: ringkasan profil & data medis yang sudah tersimpan -->
     <div id="tampilanProfil" class="card border-0 shadow-sm rounded-4 p-4 w-100 d-none">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
         <h4 class="fw-bold mb-0" id="v_header_nama">-</h4>
@@ -107,7 +109,7 @@
       </div>
     </div>
 
-    <!-- FORM EDIT PROFIL -->
+    <!-- Mode edit: form ubah profil & data medis -->
     <form id="f" class="card border-0 shadow-sm rounded-4 p-4 w-100">
       <div class="profil-grid-atas mb-3">
         <div class="profil-kolom-kiri d-flex flex-column gap-3">
@@ -182,6 +184,7 @@
 </section>
 </main>
 
+<!-- Bar panggilan darurat yang menempel di bawah layar -->
 <footer id="darurat" class="emergency-strip sticky-bottom py-3 text-white" aria-label="Layanan panggilan gawat darurat">
   <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
     <div class="d-flex align-items-center gap-3">
@@ -204,9 +207,11 @@
 <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 <script>
+  // Wajib login dulu; kalau belum ada sesi/token, lempar ke halaman login
   const token = localStorage.getItem('token');
   if (!gwsUser || !token) location.href = 'login.html';
 
+  // Daftar field profil & data medis yang disinkronkan antara form dan tampilan ringkasan
   const K = [
     'nama',
     'telepon',
@@ -224,9 +229,9 @@
   const tampilanProfil = document.getElementById('tampilanProfil');
   const btnEdit = document.getElementById('btnEdit');
   const btnBatal = document.getElementById('btnBatal');
-
   const subjudulProfil = document.getElementById('subjudulProfil');
 
+  // Tukar tampilan antara mode baca (ringkasan) dan mode edit (form)
   function modeLihat(adaData) {
     if (adaData) {
       tampilanProfil.classList.remove('d-none');
@@ -239,6 +244,7 @@
     }
   }
 
+  // Tampilkan nilai profil ke kartu ringkasan (tambah satuan cm/kg bila ada)
   function renderRingkasan(data) {
     const headerNama = document.getElementById('v_header_nama');
     if (headerNama) headerNama.textContent = data.nama || '-';
@@ -254,11 +260,13 @@
     });
   }
 
+  // Cek apakah user sudah pernah mengisi minimal satu data medis/profil tambahan
   function punyaDataTersimpan(p) {
     const cekField = ['tanggal_lahir', 'jenis_kelamin', 'golongan_darah', 'tinggi_badan', 'berat_badan', 'alergi', 'riwayat_penyakit', 'obat_obatan', 'kontak_darurat'];
     return cekField.some(k => p[k] !== null && p[k] !== undefined && String(p[k]).trim() !== '');
   }
 
+  // Tombol edit & batal untuk pindah antar mode
   btnEdit.addEventListener('click', () => {
     btnBatal.classList.remove('d-none');
     modeLihat(false);
@@ -268,7 +276,7 @@
     modeLihat(true);
   });
 
-  // 1. Ambil data dari database
+  // Ambil data profil dari server lalu isi form & tentukan mode awal
   fetch('/api/profil/' + gwsUser.id, {
     headers: {
       'Authorization': `Bearer ${token}`
@@ -295,7 +303,7 @@
       modeLihat(false);
     });
 
-  // 2. Simpan data ke database
+  // Simpan perubahan profil ke database & perbarui nama di localStorage
   f.addEventListener('submit', async e => {
     e.preventDefault();
     msg.textContent = 'Menyimpan...';

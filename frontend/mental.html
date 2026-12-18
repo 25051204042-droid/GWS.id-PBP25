@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-light">
+  <!-- Header & navigasi utama -->
   <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
       <button
@@ -49,12 +50,14 @@
 
   <main class="py-5">
     <div class="container phq-wrap">
+      <!-- Judul halaman & tombol pilih jenis tes -->
       <div class="mb-4">
         <h1 id="judulHalaman" class="fw-bold fs-2 mb-1 text-dark">Skrining Kesehatan Mental</h1>
         <p id="deskripsiTes" class="text-muted mb-3"></p>
         <div id="pilihTes" class="d-flex flex-wrap gap-2" role="group" aria-label="Pilih kuesioner"></div>
       </div>
 
+      <!-- Kartu pertanyaan skrining (progress bar, opsi jawaban, navigasi) -->
       <div id="kotakKuesioner" class="phq-card p-4 p-md-5">
         <div class="d-flex justify-content-between align-items-center small text-muted mb-2">
           <span id="labelPertanyaan">Pertanyaan 1 dari 9</span>
@@ -81,13 +84,16 @@
         </div>
       </div>
 
+      <!-- Wadah hasil tes (muncul setelah pertanyaan terakhir dijawab) -->
       <div id="kotakHasil" class="phq-card p-4 p-md-5 mt-4 d-none" aria-live="polite"></div>
 
+      <!-- Daftar riwayat skrining yang tersimpan di akun -->
       <div id="riwayatWrap" class="d-none mt-4">
         <h2 class="h5 fw-bold">Riwayat skrining Anda</h2>
         <ul id="riwayat" class="list-group"></ul>
       </div>
 
+      <!-- Info kontak darurat -->
       <div class="alert alert-danger mt-4 mb-0">
         <strong>Butuh bantuan segera?</strong> Hubungi <a href="tel:119" class="alert-link">119</a> atau <a href="tel:112" class="alert-link">112</a>, atau datang ke IGD terdekat (lihat <a href="faskes.html" class="alert-link">daftar fasilitas</a>).
       </div>
@@ -97,6 +103,7 @@
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
   <script>
+    // Pilihan jawaban yang dipakai berulang antar-tes & cek login awal
     const FREK = ['Tidak pernah', 'Beberapa hari', 'Lebih dari separuh hari', 'Hampir setiap hari'];
     const DASSP = ['Tidak sesuai dengan saya sama sekali', 'Sesuai dengan saya sampai tingkat tertentu', 'Sesuai dengan saya sampai batas yang dapat dipertimbangkan', 'Sangat sesuai dengan saya'];
     const SETUJU = ['Sangat tidak setuju', 'Tidak setuju', 'Netral', 'Setuju', 'Sangat setuju'];
@@ -107,12 +114,14 @@
       window.location.href = 'login.html';
     }
 
+    // Ubah skor DASS-21 jadi label tingkat sesuai batas nilai
     function tingkatDass(nilai, batas) {
       let i = 0;
       while (i < batas.length && nilai >= batas[i]) i += 1;
       return NAMA_TINGKAT[i];
     }
 
+    // Bank soal & rumus hitung untuk tiap kuesioner (PHQ-9, GAD-7, DASS-21, Big Five)
     const TES = {
       'PHQ-9': {
         judul: 'PHQ-9 (Depresi)',
@@ -268,6 +277,7 @@
       }
     };
 
+    // Status tes yang sedang berjalan & referensi elemen UI
     let tesAktif = 'PHQ-9';
     let jawaban = [];
     let indeks = 0;
@@ -286,11 +296,13 @@
 
     function tes() { return TES[tesAktif]; }
 
+    // Hitung persentase soal yang sudah dijawab
     function persenSelesai() {
       const terisi = jawaban.filter(v => v !== null).length;
       return Math.round((terisi / tes().pertanyaan.length) * 100);
     }
 
+    // Gambar tombol pilihan kuesioner & tangani perpindahan tes
     function renderPilihanTes() {
       pilihTes.innerHTML = Object.keys(TES).map(k => {
         const aktif = k === tesAktif;
@@ -304,6 +316,7 @@
       mulaiTes(tombol.dataset.tes);
     });
 
+    // Reset jawaban dan mulai kuesioner dari soal pertama
     function mulaiTes(nama) {
       tesAktif = nama;
       jawaban = Array(tes().pertanyaan.length).fill(null);
@@ -314,6 +327,7 @@
       renderPertanyaan();
     }
 
+    // Tampilkan satu soal beserta tombol jawabannya
     function renderPertanyaan() {
       const t = tes();
       kotakHasil.classList.add('d-none');
@@ -347,6 +361,7 @@
       });
     }
 
+    // Hitung hasil akhir, tampilkan peringatan bila perlu, lalu simpan ke server
     async function selesaiSkrining() {
       const t = tes();
       const jenis = tesAktif;
@@ -395,6 +410,7 @@
       }
     }
 
+    // Format label & ringkasan tiap baris riwayat skrining
     function namaInstrumen(x) {
       return x.instrumen || x.jenis || 'PHQ-9';
     }
@@ -406,6 +422,7 @@
       return `${esc(x.tingkat)} (${x.skor}/27)`;
     }
 
+    // Ambil dan tampilkan riwayat skrining milik user yang login
     async function muatRiwayat() {
       const token = localStorage.getItem('token');
       if (!gwsUser || !token) return;
@@ -424,6 +441,7 @@
         .join('');
     }
 
+    // Kembali ke soal sebelumnya saat tombol Sebelumnya diklik
     btnSebelumnya.addEventListener('click', () => {
       if (indeks > 0) {
         indeks -= 1;
@@ -431,6 +449,7 @@
       }
     });
 
+    // Mulai tes default & muat riwayat saat halaman dibuka
     mulaiTes('PHQ-9');
     muatRiwayat();
   </script>

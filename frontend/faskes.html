@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header & navigasi utama (sama di semua halaman) -->
   <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
       <button
@@ -50,11 +51,13 @@
   <main>
     <section class="py-5">
       <div class="container">
+        <!-- Judul & deskripsi halaman faskes -->
         <div class="faskes-header-bar mb-4">
           <h1 class="fw-bold faskes-page-title mb-1">Fasilitas Kesehatan Terdekat</h1>
           <p class="faskes-page-subtitle mb-0">Cari rumah sakit, puskesmas, klinik, atau apotek. Gunakan lokasi Anda untuk mengurutkan berdasarkan jarak.</p>
         </div>
 
+        <!-- Panel cari, filter jenis, centang IGD, dan tombol lokasi -->
         <div class="faskes-filter-box mb-4">
           <div class="row g-3 align-items-center">
             <div class="col-md-5">
@@ -79,10 +82,12 @@
           </div>
         </div>
 
+        <!-- Tempat kartu fasilitas kesehatan muncul (diisi JS) -->
         <div id="daftar" class="row g-4"></div>
       </div>
     </section>
 
+    <!-- Bar panggilan darurat yang menempel di bawah layar -->
     <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
       <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div class="d-flex align-items-center gap-3">
@@ -107,6 +112,7 @@
   <script src="app.js"></script>
   <script>
   (() => {
+    // Simpan data faskes dari server & koordinat GPS user (kalau diizinkan)
     let data = [];
     let posisi = null;
 
@@ -118,6 +124,7 @@
 
     const URUTAN_PRIORITAS = ['Rumah Sakit', 'Puskesmas', 'Klinik', 'Dokter', 'Dokter Gigi', 'Apotek'];
 
+    // Amankan teks supaya tidak memicu XSS saat masuk ke innerHTML
     const aman = (v) =>
       typeof esc === 'function'
         ? esc(String(v ?? ''))
@@ -128,6 +135,7 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
 
+    // Hitung jarak lurus dua titik koordinat (dalam km) pakai rumus Haversine
     function jarak(a, b, c, d) {
       const R = 6371;
       const r = (x) => (x * Math.PI) / 180;
@@ -139,6 +147,7 @@
       return 2 * R * Math.asin(Math.sqrt(h));
     }
 
+    // Tebak jenis faskes dari nama kalau field jenis di database kosong/umum
     function deteksiJenisDariNama(nama) {
       const n = String(nama || '').trim().toLowerCase();
       if (!n) return '';
@@ -151,6 +160,7 @@
       return '';
     }
 
+    // Ambil label jenis faskes yang paling rapi
     function ambilJenis(f) {
       const raw = String(f.jenis ?? f.kategori ?? f.tipe ?? '').trim();
       const lower = raw.toLowerCase();
@@ -160,6 +170,7 @@
       return deteksiJenisDariNama(f.nama) || raw || 'Umum';
     }
 
+    // Cek apakah faskes punya layanan IGD
     function punyaIgd(f) {
       const v = f.ada_igd ?? f.igd ?? f.has_igd;
       return (
@@ -171,6 +182,7 @@
       );
     }
 
+    // Saring, urutkan berdasarkan jarak (jika ada lokasi), lalu gambar kartu faskes
     function render() {
       if (!elDaftar) return;
 
@@ -251,6 +263,7 @@
         .join('');
     }
 
+    // Ambil data faskes dari API & isi dropdown jenis sesuai urutan prioritas
     fetch('/api/fasilitas')
       .then((r) => r.json())
       .then((d) => {
@@ -283,10 +296,12 @@
         }
       });
 
+    // Update daftar otomatis saat input cari, jenis, atau centang IGD berubah
     elCari?.addEventListener('input', render);
     elJenis?.addEventListener('change', render);
     elIgd?.addEventListener('change', render);
 
+    // Minta lokasi GPS user untuk mengurutkan faskes dari yang terdekat
     if (elBtnLokasi) {
       elBtnLokasi.onclick = () => {
         if (!navigator.geolocation) {

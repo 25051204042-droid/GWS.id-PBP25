@@ -61,7 +61,7 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// 1. BUAT AKUN ADMIN PERTAMA
+// BUAT AKUN ADMIN PERTAMA
 app.get('/api/buat-admin', async (req, res) => {
   try {
     const hash = await bcrypt.hash('admin123', 10);
@@ -75,7 +75,7 @@ app.get('/api/buat-admin', async (req, res) => {
   }
 });
 
-// 2. DAFTAR AKUN BARU (REGISTER)
+// DAFTAR AKUN BARU (REGISTER)
 app.post('/api/register', async (req, res) => {
   const { nama_lengkap, username, telepon, tanggal_lahir, jenis_kelamin, email, password } = req.body;
   if (!nama_lengkap || !email || !password) return res.status(400).json({ pesan: 'Nama, email, dan kata sandi wajib diisi' });
@@ -122,7 +122,7 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-// 3. LOGIN
+// LOGIN
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -152,7 +152,7 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// 4. KATEGORI & ARTIKEL
+// KATEGORI & ARTIKEL
 app.get('/api/kategori', async (req, res) => {
   const [rows] = await db.query('SELECT * FROM kategori');
   res.json(rows);
@@ -218,7 +218,7 @@ app.delete('/api/artikel/:id', wajibAdmin, async (req, res) => {
   res.json({ pesan: 'Artikel dihapus' });
 });
 
-// 5. TAMBAH KATEGORI BARU
+// TAMBAH KATEGORI BARU
 app.post('/api/kategori', wajibAdmin, async (req, res) => {
   const { nama } = req.body;
   if (!nama) return res.status(400).json({ pesan: 'Nama kategori wajib diisi' });
@@ -230,7 +230,7 @@ app.post('/api/kategori', wajibAdmin, async (req, res) => {
   }
 });
 
-// 6. KELOLA FASILITAS KESEHATAN
+// KELOLA FASILITAS KESEHATAN
 app.get('/api/fasilitas', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM fasilitas_kesehatan ORDER BY id DESC');
@@ -279,7 +279,7 @@ app.delete('/api/fasilitas/:id', wajibAdmin, async (req, res) => {
   res.json({ pesan: 'Fasilitas kesehatan dihapus' });
 });
 
-// 7. DATA PENGGUNA & REKAP DATA MEDIS UNTUK ADMIN
+// DATA PENGGUNA & REKAP DATA MEDIS UNTUK ADMIN
 app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
   try {
     const [[{ total_pengguna }]] = await db.query('SELECT COUNT(*) AS total_pengguna FROM pengguna');
@@ -313,7 +313,7 @@ app.get('/api/admin/ringkasan', wajibAdmin, async (req, res) => {
   }
 });
 
-// 8. PROFIL MEDIS PENGGUNA
+// PROFIL MEDIS PENGGUNA
 app.get('/api/profil/:id', wajibLogin, async (req, res) => {
   if (String(req.user.id) !== String(req.params.id)) {
     return res.status(403).json({ pesan: 'Bukan akun Anda' });}
@@ -371,7 +371,7 @@ app.put('/api/profil/:id', wajibLogin, async (req, res) => {
   }
 });
 
-// 9. SKRINING KESEHATAN MENTAL (PHQ-9, GAD-7, DASS-21, Big Five)
+// SKRINING KESEHATAN MENTAL (PHQ-9, GAD-7, DASS-21, Big Five)
 app.post('/api/skrining', wajibLogin, async (req, res) => {
   const id = req.user.id; // <-- Diambil dari JWT, pasti valid
   const { skor, tingkat, jenis, instrumen, jawaban, hasil, detail } = req.body
@@ -435,7 +435,7 @@ app.get('/api/skrining/:idPengguna', wajibLogin, async (req, res) => {
   }
 });
 
-// 10. KONSULTASI VIA WHATSAPP (tenaga profesional mitra)
+// KONSULTASI VIA WHATSAPP (tenaga profesional mitra)
 function normalisasiWA(n) {
   let d = String(n || '').replace(/\D/g, '');
   if (d.startsWith('0')) d = '62' + d.slice(1);

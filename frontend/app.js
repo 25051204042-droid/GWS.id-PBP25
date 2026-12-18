@@ -1,3 +1,4 @@
+// Cek user yang sedang login, kirim ID user otomatis saat akses API, fungsi keluar, dan amankan teks
 const gwsUser = JSON.parse(localStorage.getItem('gws_user') || 'null');
 
 const _fetchAsli = window.fetch.bind(window);
@@ -17,6 +18,7 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Kasih tanda aktif di menu atas sesuai halaman atau bagian yang lagi dibuka
 function perbaruiNavbarAktif() {
   const links = document.querySelectorAll('.nav-links a');
   if (!links.length) return;
@@ -28,31 +30,21 @@ function perbaruiNavbarAktif() {
 
   if (halamanSekarang === 'index.html') {
     const targetHash = hashSekarang || '#beranda';
-    const cocokHash = [...links].find(link => {
-      const href = link.getAttribute('href') || '';
-      return href.endsWith(targetHash);
-    });
+    const cocokHash = [...links].find(link => (link.getAttribute('href') || '').endsWith(targetHash));
     if (cocokHash) {
       cocokHash.classList.add('active');
       return;
     }
   }
 
-  const cocokHalaman = [...links].find(link => {
-    const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
-    return href === halamanSekarang;
-  });
-
-  if (cocokHalaman) {
-    cocokHalaman.classList.add('active');
-  }
+  const cocokHalaman = [...links].find(link => (link.getAttribute('href') || '').split('#')[0].toLowerCase() === halamanSekarang);
+  if (cocokHalaman) cocokHalaman.classList.add('active');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Atur tombol kanan atas: sembunyikan tombol daftar & tampilkan nama user/admin + tombol Keluar kalau sudah login
   const btnDaftarMental = document.getElementById('btnDaftarMental');
-  if (btnDaftarMental) {
-    btnDaftarMental.classList.toggle('d-none', Boolean(gwsUser));
-  }
+  if (btnDaftarMental) btnDaftarMental.classList.toggle('d-none', Boolean(gwsUser));
 
   const area = document.getElementById('areaAuthNavbar');
   if (area && gwsUser) {
@@ -67,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   perbaruiNavbarAktif();
   window.addEventListener('hashchange', perbaruiNavbarAktif);
 
+  // Khusus HP/tablet: menu otomatis nutup sendiri habis diklik
   const menuCollapseEl = document.getElementById('menuUtamaGws');
   if (menuCollapseEl && window.bootstrap?.Collapse) {
     menuCollapseEl.querySelectorAll('a').forEach(link => {
@@ -79,14 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Khusus beranda: tanda aktif di menu atas ikut pindah otomatis pas halaman di-scroll
   const halamanSekarang = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (halamanSekarang === 'index.html') {
     const links = document.querySelectorAll('.nav-links a');
     links.forEach(link => {
       link.addEventListener('click', () => {
-        const href = link.getAttribute('href') || '';
-        const idxHash = href.indexOf('#');
-        if (idxHash !== -1) {
+        if ((link.getAttribute('href') || '').includes('#')) {
           links.forEach(item => item.classList.remove('active'));
           link.classList.add('active');
         }
@@ -105,9 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
           sedangKlikNav = true;
           clearTimeout(timerKlik);
-          timerKlik = setTimeout(() => {
-            sedangKlikNav = false;
-          }, 700);
+          timerKlik = setTimeout(() => { sedangKlikNav = false; }, 700);
         });
       });
 
@@ -117,10 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let aktifId = '#beranda';
 
         for (const sec of sectionTargets) {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top <= batasAtas) {
-            aktifId = '#' + sec.id;
-          }
+          if (sec.getBoundingClientRect().top <= batasAtas) aktifId = '#' + sec.id;
         }
 
         const cocok = [...links].find(l => (l.getAttribute('href') || '').endsWith(aktifId));

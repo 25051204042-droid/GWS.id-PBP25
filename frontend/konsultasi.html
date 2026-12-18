@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header & navigasi utama -->
   <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="index.html" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="GWS.id" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="GWS.id" class="brand-logo">
       </a>
 
       <button
@@ -50,6 +51,7 @@
   <main>
     <section class="py-5">
       <div class="container">
+        <!-- Judul & peringatan darurat -->
         <span class="badge bg-success-subtle text-success rounded-pill px-3 mb-2">KONSULTASI</span>
         <h1 class="fw-bold">Konsultasi dengan Dokter atau Psikolog</h1>
         <p class="text-muted">
@@ -62,6 +64,7 @@
           <a href="tel:112" class="alert-link">112</a>, atau datang ke IGD terdekat.
         </div>
 
+        <!-- Filter profesi & opsi ikutkan hasil skrining -->
         <div class="row g-3 mb-3 align-items-center">
           <div class="col-md-4">
             <select id="profesi" class="form-select rounded-pill px-4" aria-label="Filter profesi">
@@ -82,10 +85,11 @@
           </div>
         </div>
 
+        <!-- Status/info hasil skrining & daftar kartu konsultan (diisi JS) -->
         <p id="infoSkrining" class="small text-muted"></p>
-
         <div id="daftar" class="row g-4"></div>
 
+        <!-- Catatan privasi konsultasi WhatsApp -->
         <p class="small text-muted mt-4 mb-0">
           Layanan konsultasi disediakan oleh tenaga profesional mitra. Percakapan berlangsung di WhatsApp dan tunduk pada kebijakan WhatsApp serta kesepakatan Anda dengan tenaga profesional tersebut. GWS.id tidak menyimpan isi percakapan.
         </p>
@@ -96,10 +100,12 @@
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
   <script>
+    // Label tampilan profesi & penampung data dari server
     const LABEL = { dokter: 'Dokter', psikolog: 'Psikolog', psikiater: 'Psikiater' };
     let daftarKonsultan = [];
     let skriningTerakhir = null;
 
+    // Rapikan nomor HP ke format internasional WhatsApp (62...)
     function nomorWA(n) {
       let d = String(n || '').replace(/\D/g, '');
       if (d.startsWith('0')) d = '62' + d.slice(1);
@@ -107,6 +113,7 @@
       return d;
     }
 
+    // Susun teks pembuka chat (tambah hasil skrining jika dicentang)
     function buatPesan(k) {
       const pengirim = gwsUser ? gwsUser.nama : 'pengguna GWS.id';
       let pesan = `Halo ${k.nama}, saya ${pengirim} dari GWS.id. Saya ingin berkonsultasi.`;
@@ -116,10 +123,12 @@
       return pesan;
     }
 
+    // Buat link wa.me siap buka dengan pesan terisi
     function tautanWA(k) {
       return 'https://wa.me/' + nomorWA(k.nomor_wa) + '?text=' + encodeURIComponent(buatPesan(k));
     }
 
+    // Saring konsultan sesuai profesi lalu gambar kartunya
     function render() {
       const p = document.getElementById('profesi').value;
       const list = daftarKonsultan.filter(k => !p || k.profesi === p);
@@ -146,6 +155,7 @@
         : '<p class="text-center text-muted">Belum ada tenaga profesional yang tersedia.</p>';
     }
 
+    // Ambil daftar tenaga profesional dari server
     async function muatKonsultan() {
       try {
         const r = await fetch('/api/konsultan');
@@ -157,8 +167,10 @@
       }
     }
 
+    // Filter ulang saat profesi diganti
     document.getElementById('profesi').addEventListener('input', render);
 
+    // Cek login & ambil riwayat skrining terakhir saat checkbox dicentang
     document.getElementById('sertakan').addEventListener('change', async e => {
       const info = document.getElementById('infoSkrining');
       if (e.target.checked && !skriningTerakhir) {
@@ -182,6 +194,7 @@
       render();
     });
 
+    // Muat data awal saat halaman dibuka
     muatKonsultan();
   </script>
 </body>

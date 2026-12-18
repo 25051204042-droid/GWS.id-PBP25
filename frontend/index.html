@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header & navigasi utama -->
   <header class="navbar navbar-expand-lg py-0 sticky-top">
     <div class="container nav-inner d-flex align-items-center justify-content-between gap-2">
       <a href="#beranda" class="navbar-brand brand m-0 p-0 d-inline-flex align-items-center gap-2 text-decoration-none">
-        <img src="logo_gws.id.png" alt="logo" class="brand-logo">
+        <img src="foto/logo_gws.id.png" alt="logo" class="brand-logo">
       </a>
 
       <button
@@ -48,10 +49,11 @@
   </header>
 
   <main>
+    <!-- Banner utama: foto, statistik, pencarian, dan topik populer -->
     <section id="beranda" class="container-fluid p-0 overflow-hidden">
       <div class="row g-0 split-banner">
         <div class="col-lg-6 banner-left position-relative d-flex align-items-center justify-content-center overflow-hidden">
-          <img src="fotogws.jpeg" alt="foto dokter" class="care-photo w-100">
+          <img src="foto/fotogws.jpeg" alt="foto dokter" class="care-photo w-100">
         </div>
 
         <div class="col-lg-6 banner-right position-relative d-flex flex-column justify-content-center">
@@ -107,6 +109,7 @@
       </div>
     </section>
 
+    <!-- Daftar artikel terbaru (diisi otomatis dari API) -->
     <section class="py-5 bg-light">
       <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-3">
@@ -119,6 +122,7 @@
       </div>
     </section>
 
+    <!-- Layanan skrining & konsultasi kesehatan mental -->
     <section id="kesehatan-mental" class="mental-section py-5">
       <div class="container py-3">
         <div class="row align-items-center g-4 g-lg-5">
@@ -202,6 +206,7 @@
       </div>
     </section>
 
+    <!-- Menu cepat fitur utama GWS.id -->
     <section id="layanan" class="py-5">
       <div class="container">
         <div class="text-center mb-4">
@@ -249,6 +254,7 @@
       </div>
     </section>
 
+    <!-- Penjelasan fitur aksesibilitas -->
     <section id="aksesibilitas" class="mandiri-section py-5">
       <div class="container py-2">
         <div class="row align-items-center g-4 g-lg-5">
@@ -305,6 +311,7 @@
       </div>
     </section>
 
+    <!-- Info singkat platform -->
     <section id="tentang" class="tentang-section py-5">
       <div class="container" style="max-width:860px">
         <div class="tentang-card efek-timbul text-center">
@@ -314,12 +321,13 @@
       </div>
     </section>
 
+    <!-- Footer situs -->
     <footer class="site-footer text-white pt-5">
       <div class="container">
         <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4 pb-4 footer-top">
           <div class="d-flex align-items-center gap-3">
             <div class="footer-logo-box rounded-3 px-2 py-1 d-inline-flex align-items-center">
-              <img src="logo_gws.id.png" alt="Logo GWS.id" class="footer-logo">
+              <img src="foto/logo_gws.id.png" alt="Logo GWS.id" class="footer-logo">
             </div>
           </div>
 
@@ -339,6 +347,7 @@
     </footer>
   </main>
 
+  <!-- Bar panggilan darurat yang menempel di bawah layar -->
   <section id="darurat" class="emergency-strip sticky-bottom py-3" aria-label="Layanan panggilan gawat darurat">
     <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
       <div class="d-flex align-items-center gap-3">
@@ -360,6 +369,7 @@
 
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
+  <!-- Widget aksesibilitas pihak ketiga (Visually Agent) -->
   <script
     src="https://cdn.jsdelivr.net/npm/visua11y-agent@latest/dist/visua11y-agent.umd.js"
     data-visua11y-agent-lang="id"
@@ -370,6 +380,7 @@
   ></script>
 
   <script>
+    // Simpan riwayat pencarian/preferensi ringan di localStorage
     class PlatformStorage {
       constructor(prefix = 'gws_id_platform_') {
         this.prefix = prefix;
@@ -388,13 +399,14 @@
         try {
           window.localStorage.setItem(this.prefix + key, JSON.stringify(value));
         } catch (_err) {
-          // Abaikan jika storage dibatasi
+          // Abaikan kalau browser memblokir penyimpanan
         }
       }
     }
 
     const platformStorage = new PlatformStorage();
 
+    // Hubungkan ID tombol ke halaman tujuan saat diklik
     function bindNavigation(id, targetUrl) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -403,6 +415,7 @@
       });
     }
 
+    // Arahkan ke halaman artikel sambil membawa kata kunci/filter pencarian
     function goToHealthInfo(params) {
       const url = new URL('artikel.html', window.location.href);
       Object.entries(params).forEach(([key, val]) => {
@@ -414,6 +427,7 @@
       window.location.href = url.toString();
     }
 
+    // Munculkan kartu/elemen secara halus saat masuk ke layar
     function aktifkanAnimasiTimbul() {
       const targetElemen = document.querySelectorAll('.efek-timbul');
       if (!targetElemen.length) return;
@@ -444,6 +458,7 @@
       });
     }
 
+    // Hitung 5 kategori artikel terbanyak untuk ditampilkan sebagai topik populer
     function renderTopikPopuler(daftarArtikel) {
       const wadah = document.getElementById('topikPopuler');
       if (!wadah) return;
@@ -472,6 +487,7 @@
       }).join('');
     }
 
+    // Ambil artikel terbit dari server lalu tampilkan maksimal 6 kartu di beranda
     async function muatArtikelBeranda() {
       const wadah = document.getElementById('daftarArtikelBeranda');
       if (!wadah) return;
@@ -532,6 +548,7 @@
       }
     }
 
+    // Jalankan event pencarian, klik topik, animasi, dan muat artikel saat halaman siap
     document.addEventListener('DOMContentLoaded', () => {
       bindNavigation('btn-mental', 'mental.html');
       bindNavigation('btn-login', 'login.html');
