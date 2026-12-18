@@ -1,0 +1,10 @@
+# Folder dependensi (bisa di-install ulang dengan npm install)
+node_modules/
+
+# File rahasia / environment variable
+.env
+
+# File log & sistem operasi
+*.log
+.DS_Store
+Thumbs.db
