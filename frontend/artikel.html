@@ -115,7 +115,6 @@
         data-visua11y-agent-position="bottom-right"
         data-visua11y-agent-offset="24,90"
         data-visua11y-agent-size="medium"
-        defer
     ></script>
 
     <script>
@@ -281,7 +280,21 @@
                     </div>
                 </article>
             `;
-            wadah.scrollIntoView({ behavior: 'smooth' });
+
+            // Gunakan window.scrollTo ke posisi atas agar bar & widget tidak terpotong
+            const posisiAtas = wadah.getBoundingClientRect().top + window.scrollY - 90;
+            window.scrollTo({ top: Math.max(0, posisiAtas), behavior: 'smooth' });
+
+            // Jika widget visua11y sempat tersembunyi/tertutup, paksa tampil kembali
+            setTimeout(() => {
+                const widget = document.querySelector('[id*="visua11y"], [class*="visua11y"]');
+                if (widget) {
+                    widget.style.display = 'block';
+                    widget.style.visibility = 'visable';
+                    widget.style.opacity = '1';
+                    widget.style.zIndex = '10050';
+                }
+            }, 100);
         }
 
         // Tutup detail artikel dan bersihkan parameter URL
