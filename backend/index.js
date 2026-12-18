@@ -11,6 +11,7 @@ const jwt = require('jsonwebtoken'); // membuat dan ferivikasi token pengguna
 
 app.use(express.json());
 
+// Validasi JWT_SECRET saat server start
 const JWT_SECRET = process.env.JWT_SECRET
 
 // Middleware Pengguna Login
