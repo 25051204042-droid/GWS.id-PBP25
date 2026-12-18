@@ -148,8 +148,9 @@ app.post('/api/login', async (req, res) => {
       user: { id: user.id, nama: user.nama, username: user.username, email: user.email, peran: user.peran }
     });
   } catch (err) {
-    res.status(500).json({ pesan: 'Terjadi kesalahan server' });
-  }
+  console.error('DETAIL ERROR LOGIN:', err); // <-- Tambahkan baris ini
+  res.status(500).json({ pesan: 'Terjadi kesalahan server: ' + err.message });
+}
 });
 
 // KATEGORI & ARTIKEL
