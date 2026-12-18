@@ -569,7 +569,7 @@ section.bg-light {
   right: 12px;
   height: 34px;
   width: auto;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: var(--dark-bar);
   padding: 4px 8px;
   border-radius: 6px;
   object-fit: contain;
